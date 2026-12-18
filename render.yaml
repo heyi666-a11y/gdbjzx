@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: gdbjzx-space
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: 27年科创赛/web
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: AI_BASE_URL
+        value: https://api.deepseek.com
+      - key: AI_MODEL
+        value: deepseek-chat
+      - key: AI_API_KEY
+        sync: false
