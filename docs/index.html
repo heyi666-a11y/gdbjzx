@@ -3,153 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>智考云枢 · AI 教学演示视频</title>
-<meta name="description" content="智考云枢：浏览器直连大模型，一键生成教学演示视频并导出 MP4。纯静态部署，无需服务器。">
+<title>智考云枢 · AI 微课影像工坊</title>
+<meta name="description" content="输入一个主题，由大模型编排分镜，浏览器逐帧渲染并混入配乐，导出 1080p 教学短片。纯静态，无需服务器。">
 <style>
   :root{
-    --bg:#050a14; --panel:rgba(13,28,50,.72); --line:rgba(122,190,255,.14);
-    --text:#eaf3ff; --muted:#93aecb; --cyan:#3ddcff; --violet:#8b7cff; --mint:#5df0bd;
+    --ink:#04070e;
+    --ink-2:#070d1a;
+    --paper:#f4f8ff;
+    --muted:#8fa5c2;
+    --cyan:#5ee7ff;
+    --violet:#a78bfa;
+    --gold:#ffd28a;
+    --line:rgba(140,190,255,.14);
+    --glass:rgba(11,22,40,.62);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    background:
-      radial-gradient(1200px 600px at 12% -10%, rgba(61,220,255,.16), transparent 60%),
-      radial-gradient(900px 500px at 92% 108%, rgba(139,124,255,.14), transparent 60%),
-      linear-gradient(160deg,#050a14,#081226 55%,#0b1630);
-    color:var(--text);
-    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-    min-height:100vh;
+    margin:0;color:var(--paper);
+    font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
-  .wrap{max-width:1280px;margin:0 auto;padding:28px 24px 64px}
-  header{display:flex;align-items:center;gap:14px;padding:6px 0 26px}
-  .logo{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(127,228,255,.55);display:grid;place-items:center}
-  .logo i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:block}
-  .brand b{display:block;font-size:19px;letter-spacing:.5px}
-  .brand span{font-size:13px;color:var(--muted)}
-  .badge{margin-left:auto;font-size:12px;color:#9fe8ff;border:1px solid rgba(127,228,255,.28);padding:6px 12px;border-radius:999px;background:rgba(10,26,46,.6)}
-  .hero{margin:6px 0 26px}
-  .hero h1{margin:0 0 12px;font-size:clamp(26px,3.4vw,40px);line-height:1.25;letter-spacing:.5px}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#8defff,#8b7cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{margin:0;color:var(--muted);font-size:15px;max-width:760px;line-height:1.8}
-  .grid{display:grid;grid-template-columns:1.55fr .9fr;gap:20px;align-items:start}
-  @media (max-width:980px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 26px 60px rgba(2,8,20,.45)}
-  .card h2{margin:0 0 6px;font-size:16px;letter-spacing:.4px}
-  .card .sub{margin:0 0 16px;font-size:13px;color:var(--muted)}
-  textarea{
-    width:100%;min-height:96px;resize:vertical;border-radius:14px;border:1px solid rgba(122,190,255,.18);
-    background:rgba(6,16,30,.72);color:var(--text);padding:14px 16px;font-size:15px;line-height:1.7;font-family:inherit;outline:none;
+  /* 极光背景 */
+  .aurora{position:fixed;inset:-20% -10%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.75}
+  .aurora span{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;animation:drift 26s ease-in-out infinite}
+  .aurora .a1{width:52vw;height:52vw;left:-6vw;top:-14vw;background:radial-gradient(circle at 30% 30%,rgba(94,231,255,.55),transparent 62%)}
+  .aurora .a2{width:46vw;height:46vw;right:-8vw;top:6vh;background:radial-gradient(circle at 60% 40%,rgba(167,139,250,.5),transparent 62%);animation-delay:-8s}
+  .aurora .a3{width:60vw;height:60vw;left:18vw;bottom:-30vw;background:radial-gradient(circle at 50% 50%,rgba(255,210,138,.22),transparent 65%);animation-delay:-16s}
+  @keyframes drift{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    33%{transform:translate3d(4vw,3vh,0) scale(1.08)}
+    66%{transform:translate3d(-3vw,-2vh,0) scale(.96)}
   }
-  textarea:focus{border-color:rgba(61,220,255,.55);box-shadow:0 0 0 3px rgba(61,220,255,.12)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-  .chip{border:1px solid rgba(122,190,255,.2);background:rgba(12,26,46,.7);color:#c6ddf5;font-size:13px;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.18s}
-  .chip:hover{border-color:rgba(61,220,255,.55);color:#fff;transform:translateY(-1px)}
-  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  button.primary{
-    border:0;cursor:pointer;padding:12px 24px;border-radius:12px;font-size:15px;font-weight:700;color:#04101f;
-    background:linear-gradient(135deg,#7fe8ff,#59d2ff 45%,#9d8bff);
-    box-shadow:0 12px 30px rgba(61,220,255,.28);transition:.18s
-  }
-  button.primary:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(61,220,255,.36)}
-  button.primary:disabled{opacity:.55;cursor:progress;transform:none}
-  .ghost{border:1px solid rgba(122,190,255,.24);background:rgba(10,24,42,.7);color:#cfe6ff;border-radius:10px;padding:9px 14px;font-size:13px;cursor:pointer;transition:.18s}
-  .ghost:hover{border-color:rgba(61,220,255,.5);color:#fff}
-  .state{font-size:13px;color:var(--muted)}
-  .state.ok{color:var(--mint)}
-  .state.err{color:#ff9aa8}
-  .stage{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid rgba(122,190,255,.16);background:#04070f}
-  canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#04070f}
-  .controls{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid rgba(122,190,255,.1);background:rgba(6,14,26,.8)}
-  .controls .icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(122,190,255,.22);background:rgba(12,28,48,.8);cursor:pointer;color:#d7ecff}
-  .controls .icon:hover{border-color:rgba(61,220,255,.55);color:#fff}
-  .controls input[type=range]{flex:1;accent-color:#3ddcff}
-  .time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:88px;text-align:right}
-  .toggles{display:flex;gap:14px;padding:10px 14px 14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-  .toggles label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-  .scenes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto}
-  .scenes li{border:1px solid rgba(122,190,255,.12);background:rgba(8,20,36,.6);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.16s}
-  .scenes li:hover,.scenes li.active{border-color:rgba(61,220,255,.45);background:rgba(14,32,56,.8)}
-  .scenes .no{font-size:12px;color:#7fe4ff;font-variant-numeric:tabular-nums}
-  .scenes .name{font-size:14px;font-weight:600;margin:2px 0 4px}
-  .scenes .nar{font-size:12px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .empty{color:var(--muted);font-size:13px;line-height:1.8}
-  footer{margin-top:26px;color:#6f8aa8;font-size:12px;line-height:1.9;text-align:center}
-  footer a{color:#8fd8ff;text-decoration:none}
+  /* 噪点 */
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:30px 28px 80px}
+
+  header.top{display:flex;align-items:center;gap:16px;padding:10px 0 40px}
+  .mark{width:44px;height:44px;border-radius:14px;position:relative;display:grid;place-items:center;
+    background:linear-gradient(150deg,rgba(94,231,255,.22),rgba(167,139,250,.16));
+    border:1px solid rgba(150,220,255,.35);box-shadow:0 0 34px rgba(94,231,255,.22) inset}
+  .mark::before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));
+    box-shadow:0 0 18px rgba(94,231,255,.8)}
+  .mark::after{content:"";position:absolute;inset:7px;border:1px solid rgba(150,220,255,.4);border-radius:50%}
+  .brand b{display:block;font-size:18px;letter-spacing:.16em;font-weight:700}
+  .brand span{display:block;font-size:12px;letter-spacing:.22em;color:var(--muted);margin-top:4px}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .pill{font-size:12px;letter-spacing:.06em;color:#bfe9ff;border:1px solid rgba(120,220,255,.28);
+    background:rgba(9,22,40,.55);padding:7px 14px;border-radius:999px;backdrop-filter:blur(10px)}
+  .dot{width:6px;height:6px;border-radius:50%;background:#5df0bd;box-shadow:0 0 10px #5df0bd;display:inline-block;margin-right:6px}
+
+  .hero{padding:12px 0 44px;max-width:900px}
+  .eyebrow{font-size:12px;letter-spacing:.34em;color:rgba(160,205,240,.72);margin-bottom:22px}
+  h1{margin:0;font-size:clamp(34px,5.2vw,64px);line-height:1.14;font-weight:800;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(100deg,#d9f6ff 8%,var(--cyan) 42%,var(--violet) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .line2{display:block;margin-top:6px;font-size:.52em;font-weight:500;letter-spacing:.01em;color:rgba(196,216,240,.68)}
+  .hero p{margin:26px 0 0;font-size:15px;line-height:2;color:var(--muted);max-width:720px}
+  .hero p b{color:#dcecff;font-weight:600}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.78fr);gap:22px;align-items:start}
+  @media (max-width:1020px){.layout{grid-template-columns:1fr}}
+
+  .panel{position:relative;border-radius:24px;border:1px solid var(--line);
+    background:linear-gradient(170deg,rgba(13,26,46,.78),rgba(7,14,26,.72));
+    backdrop-filter:blur(18px);box-shadow:0 40px 90px rgba(1,6,16,.6);overflow:hidden}
+  .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+    background:linear-gradient(140deg,rgba(94,231,255,.4),transparent 34%,transparent 66%,rgba(167,139,250,.34));
+    -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .panel-h{display:flex;align-items:baseline;gap:12px;padding:22px 24px 0}
+  .panel-h h2{margin:0;font-size:15px;letter-spacing:.14em;font-weight:600}
+  .panel-h small{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .panel-b{padding:18px 24px 24px}
+
+  .field{position:relative;border-radius:16px;border:1px solid rgba(130,190,255,.16);background:rgba(4,10,20,.62);transition:.25s}
+  .field:focus-within{border-color:rgba(94,231,255,.6);box-shadow:0 0 0 4px rgba(94,231,255,.09)}
+  textarea{width:100%;min-height:104px;border:0;outline:none;resize:vertical;background:transparent;color:var(--paper);
+    padding:18px 20px;font-size:15.5px;line-height:1.85;font-family:inherit}
+  textarea::placeholder{color:rgba(140,168,200,.55)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  .chip{border:1px solid rgba(130,190,255,.18);background:rgba(10,22,40,.55);color:#b9d3ef;font-size:12.5px;
+    padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .chip:hover{border-color:rgba(94,231,255,.6);color:#fff;background:rgba(20,44,72,.7);transform:translateY(-1px)}
+
+  .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn{position:relative;border:0;cursor:pointer;font-family:inherit;font-weight:700;letter-spacing:.02em;
+    border-radius:13px;padding:13px 26px;font-size:14.5px;transition:.22s;overflow:hidden}
+  .btn.primary{color:#02121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 44%,#b39cff);
+    box-shadow:0 18px 40px rgba(94,231,255,.3)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 24px 54px rgba(94,231,255,.42)}
+  .btn.primary:disabled{opacity:.5;cursor:progress;transform:none;box-shadow:none}
+  .btn.ghost{color:#cfe6ff;background:rgba(10,24,42,.6);border:1px solid rgba(130,190,255,.24)}
+  .btn.ghost:hover{border-color:rgba(94,231,255,.55);color:#fff}
+  .status{font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+  .status.ok{color:#6ef2c8}
+  .status.err{color:#ff9fb0}
+
+  .stage{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid rgba(130,190,255,.14);
+    background:#02060d;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .bar{display:flex;align-items:center;gap:10px;padding:13px 16px;border-top:1px solid rgba(130,190,255,.1);
+    background:rgba(5,12,22,.86)}
+  .ic{width:36px;height:36px;border-radius:50%;border:1px solid rgba(130,190,255,.22);background:rgba(12,26,44,.8);
+    color:#d9ecff;display:grid;place-items:center;cursor:pointer;transition:.2s}
+  .ic:hover{border-color:rgba(94,231,255,.6);color:#fff;transform:scale(1.05)}
+  input[type=range]{-webkit-appearance:none;flex:1;height:3px;border-radius:3px;background:rgba(130,190,255,.18);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+    background:linear-gradient(135deg,#b8f6ff,#a78bfa);box-shadow:0 0 12px rgba(94,231,255,.8);cursor:pointer}
+  .tc{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:92px;text-align:right}
+  .switches{display:flex;gap:18px;padding:12px 16px 16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;
+    background:rgba(5,12,22,.86)}
+  .switches label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:.2s;user-select:none}
+  .switches label:hover{color:#cfe6ff}
+  .switches input{accent-color:#5ee7ff}
+
+  .reel{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto}
+  .reel::-webkit-scrollbar{width:6px}
+  .reel::-webkit-scrollbar-thumb{background:rgba(130,190,255,.18);border-radius:3px}
+  .reel li{position:relative;padding:14px 16px 14px 18px;border-radius:14px;cursor:pointer;transition:.2s;
+    border:1px solid rgba(130,190,255,.1);background:rgba(8,18,34,.5)}
+  .reel li::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;border-radius:2px;
+    background:rgba(130,190,255,.16);transition:.25s}
+  .reel li:hover{border-color:rgba(94,231,255,.32);background:rgba(14,30,52,.7)}
+  .reel li.active{border-color:rgba(94,231,255,.55);background:rgba(16,36,60,.82);box-shadow:0 12px 30px rgba(94,231,255,.1)}
+  .reel li.active::before{background:linear-gradient(var(--cyan),var(--violet))}
+  .reel .meta{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;color:#7fe4ff;text-transform:uppercase}
+  .reel .meta em{font-style:normal;color:rgba(150,180,215,.7);letter-spacing:.06em}
+  .reel .tt{font-size:14.5px;font-weight:600;margin:6px 0 5px;line-height:1.5}
+  .reel .nn{font-size:12px;color:var(--muted);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hint{font-size:12.5px;line-height:1.9;color:var(--muted)}
+
+  .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  @media (max-width:820px){.steps-row{grid-template-columns:1fr}}
+  .mini{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:rgba(9,19,34,.5)}
+  .mini b{display:block;font-size:13px;letter-spacing:.14em;color:#9fe8ff;margin-bottom:8px}
+  .mini p{margin:0;font-size:13px;line-height:1.9;color:var(--muted)}
+  footer{margin-top:44px;text-align:center;font-size:12px;line-height:2;color:#5f7a99}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:99;opacity:0;pointer-events:none;
+    padding:12px 22px;border-radius:999px;font-size:13px;color:#04121f;font-weight:600;
+    background:linear-gradient(120deg,#9ff0ff,#b39cff);box-shadow:0 18px 40px rgba(94,231,255,.35);transition:.35s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grain"></div>
+
 <div class="wrap">
-  <header>
-    <div class="logo"><i></i></div>
-    <div class="brand"><b>智考云枢</b><span>AI 教学演示视频 · 纯静态版</span></div>
-    <div class="badge">浏览器直连 DeepSeek · 无需服务器</div>
+  <header class="top">
+    <div class="mark"></div>
+    <div class="brand"><b>智考云枢</b><span>AI 微课影像工坊</span></div>
+    <div class="top-right">
+      <div class="pill"><span class="dot"></span>浏览器直连大模型</div>
+      <div class="pill">1080p · 含配乐</div>
+    </div>
   </header>
 
   <section class="hero">
-    <h1>一句话，生成一段<em>可导出的教学演示视频</em></h1>
-    <p>输入讲解主题，模型自动拆分为标题、要点、步骤、公式等分镜；浏览器本地逐帧渲染，可直接导出 1280×720 的 MP4。全部在页面内完成，不依赖任何后端服务。</p>
+    <div class="eyebrow">MICRO-LESSON STUDIO / 教学短片生成</div>
+    <h1><span class="grad">一句话，生成一支</span><br><span class="grad">能直接放映的微课。</span>
+      <span class="line2">大模型编排分镜，页面内逐帧渲染，自动配乐与讲解。</span></h1>
+    <p>输入知识点，模型会按<b>钩子开场 → 概念拆解 → 步骤演示 → 例题 → 收束</b>的教研结构写出分镜；
+    画面在浏览器内渲染，<b>不依赖服务器、不上传素材</b>，可导出带配乐的短视频。</p>
   </section>
 
-  <div class="grid">
-    <div>
-      <div class="card">
-        <h2>生成分镜</h2>
-        <p class="sub">提示词越具体，分镜越贴近课堂讲法。</p>
-        <textarea id="prompt" placeholder="例如：给初二学生讲一元二次方程的求根公式，包含推导过程和一个例题"></textarea>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-h"><h2>创作台</h2><small>提示词越具体，成片越像真人课堂</small></div>
+      <div class="panel-b">
+        <div class="field">
+          <textarea id="prompt" placeholder="例如：给初二学生讲一元二次方程的求根公式，要有推导过程、一个例题，最后提醒易错点"></textarea>
+        </div>
         <div class="chips" id="chips">
           <button class="chip">一元二次方程的求根公式</button>
           <button class="chip">牛顿第一定律与惯性</button>
-          <button class="chip">英语定语从句 that 与 which 的区别</button>
-          <button class="chip">光合作用的两阶段过程</button>
+          <button class="chip">定语从句 that 与 which 的区别</button>
+          <button class="chip">光合作用的光反应与暗反应</button>
         </div>
-        <div class="row">
-          <button class="primary" id="generate">生成视频</button>
-          <button class="ghost" id="export">导出 MP4</button>
-          <span class="state" id="state">等待生成</span>
+        <div class="actions">
+          <button class="btn primary" id="generate">开始生成</button>
+          <button class="btn ghost" id="export">导出短片</button>
+          <span class="status" id="status">等待开始</span>
         </div>
+
         <div class="stage">
           <canvas id="canvas" width="1280" height="720"></canvas>
-          <div class="controls">
-            <button class="icon" id="play" aria-label="播放">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>
+          <div class="bar">
+            <button class="ic" id="play" aria-label="播放">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>
             </button>
-            <button class="icon" id="prev" aria-label="上一幕">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5l-9 7 9 7z"></path></svg>
+            <button class="ic" id="prev" aria-label="上一幕">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5l-9 7 9 7z"/></svg>
             </button>
-            <button class="icon" id="next" aria-label="下一幕">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5l9 7-9 7z"></path></svg>
+            <button class="ic" id="next" aria-label="下一幕">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5l9 7-9 7z"/></svg>
             </button>
             <input type="range" id="seek" min="0" max="1000" value="0">
-            <span class="time" id="time">00:00 / 00:00</span>
+            <span class="tc" id="time">00:00 / 00:00</span>
           </div>
-          <div class="toggles">
-            <label><input type="checkbox" id="subtitle" checked> 显示字幕</label>
-            <label><input type="checkbox" id="speech"> 语音朗读</label>
+          <div class="switches">
+            <label><input type="checkbox" id="subtitle" checked> 字幕</label>
+            <label><input type="checkbox" id="music" checked> 配乐</label>
+            <label><input type="checkbox" id="speech"> 语音讲解</label>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>分镜脚本</h2>
-      <p class="sub">点击任意一幕可跳转播放。</p>
-      <ul class="scenes" id="scenes"></ul>
-      <div class="empty" id="empty">还没有分镜。输入主题后点击「生成视频」，大模型会返回标题、要点、步骤与公式等镜头。</div>
-    </div>
+    <aside class="panel">
+      <div class="panel-h"><h2>分镜</h2><small>点击跳转</small></div>
+      <div class="panel-b">
+        <ul class="reel" id="reel"></ul>
+        <div class="hint" id="hint">还没有分镜。写下主题后开始生成，模型会返回 6–8 幕镜头，含标题、要点、步骤与公式。</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="steps-row">
+    <div class="mini"><b>01 / 分镜</b><p>按教研结构拆解知识点，控制每幕节奏与讲解长度。</p></div>
+    <div class="mini"><b>02 / 渲染</b><p>浏览器逐帧绘制画面，保留清晰文字与稳定版式。</p></div>
+    <div class="mini"><b>03 / 成片</b><p>叠加配乐与字幕，导出可放映的短视频文件。</p></div>
   </div>
 
   <footer>
     第42届韶关市青少年科技创新大赛 · 智考云枢演示页<br>
-    纯静态站点，所有内容在浏览器内生成；不涉及真实资金与真实学生数据。
+    纯静态站点，内容在浏览器内生成；不涉及真实资金与真实学生数据。
   </footer>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
   'use strict';
 
-  /* 大模型配置：按需求明文内置，仅用于本演示页。 */
   var AI = {
     baseUrl: 'https://api.deepseek.com',
     model: 'deepseek-chat',
@@ -163,16 +254,18 @@
   var promptInput = document.getElementById('prompt');
   var generateBtn = document.getElementById('generate');
   var exportBtn = document.getElementById('export');
-  var stateTag = document.getElementById('state');
-  var scenesBox = document.getElementById('scenes');
-  var emptyBox = document.getElementById('empty');
+  var statusTag = document.getElementById('status');
+  var reel = document.getElementById('reel');
+  var hint = document.getElementById('hint');
   var playBtn = document.getElementById('play');
   var prevBtn = document.getElementById('prev');
   var nextBtn = document.getElementById('next');
   var seekInput = document.getElementById('seek');
-  var timeLabel = document.getElementById('time');
+  var timeText = document.getElementById('time');
   var subtitleInput = document.getElementById('subtitle');
+  var musicInput = document.getElementById('music');
   var speechInput = document.getElementById('speech');
+  var toastEl = document.getElementById('toast');
 
   var script = null;
   var time = 0;
@@ -182,595 +275,608 @@
   var exporting = false;
   var spokenScene = -1;
 
-  var SUBJECT_COLORS = {
-    数学: '#3ddcff', 物理: '#8b7cff', 化学: '#5df0bd', 英语: '#ffc46b',
-    语文: '#ff8fa3', 生物: '#9de36b', 历史: '#ffb36b', 地理: '#6bd5e3'
+  var PALETTE = {
+    数学: '#5ee7ff', 物理: '#a78bfa', 化学: '#5df0bd', 英语: '#ffd28a',
+    语文: '#ff9fb0', 生物: '#a7e36b', 历史: '#ffb98a', 地理: '#7fd5e8'
   };
 
-  function setState(text, cls) {
-    stateTag.textContent = text;
-    stateTag.className = 'state' + (cls ? ' ' + cls : '');
+  function setStatus(text, cls) {
+    statusTag.textContent = text;
+    statusTag.className = 'status' + (cls ? ' ' + cls : '');
   }
-
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
   function fmt(seconds) {
-    var value = Math.max(0, Math.round(Number(seconds) || 0));
-    var m = Math.floor(value / 60), s = value % 60;
+    var v = Math.max(0, Math.round(Number(seconds) || 0));
+    var m = Math.floor(v / 60), s = v % 60;
     return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
   }
-
   function totalDuration() {
     if (!script || !script.scenes) return 0;
-    return script.scenes.reduce(function (sum, scene) { return sum + (Number(scene.duration) || 0); }, 0);
+    return script.scenes.reduce(function (sum, s) { return sum + (Number(s.duration) || 0); }, 0);
   }
-
   function sceneStart(index) {
     var start = 0;
     for (var i = 0; i < index; i += 1) start += Number(script.scenes[i].duration) || 0;
     return start;
   }
-
   function locate(value) {
     if (!script || !script.scenes.length) return { index: 0, local: 0 };
     var rest = Math.max(0, Math.min(value, totalDuration() - 0.001));
     for (var i = 0; i < script.scenes.length; i += 1) {
-      var duration = Number(script.scenes[i].duration) || 0;
-      if (rest < duration || i === script.scenes.length - 1) return { index: i, local: Math.min(rest, duration) };
-      rest -= duration;
+      var d = Number(script.scenes[i].duration) || 0;
+      if (rest < d || i === script.scenes.length - 1) return { index: i, local: Math.min(rest, d) };
+      rest -= d;
     }
     return { index: script.scenes.length - 1, local: 0 };
   }
+  function accentOf() {
+    var key = script && script.subject;
+    if (PALETTE[key]) return PALETTE[key];
+    for (var k in PALETTE) { if (key && (key.indexOf(k) >= 0 || k.indexOf(key) >= 0)) return PALETTE[k]; }
+    return '#5ee7ff';
+  }
 
-  /* ---------------- 绘图工具 ---------------- */
+  /* ---------- 画布基元 ---------- */
   function roundRect(x, y, w, h, r) {
-    var radius = Math.min(r, w / 2, h / 2);
+    var rr = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
-    ctx.moveTo(x + radius, y);
-    ctx.lineTo(x + w - radius, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-    ctx.lineTo(x + w, y + h - radius);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-    ctx.lineTo(x + radius, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-    ctx.lineTo(x, y + radius);
-    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
     ctx.closePath();
   }
-
   function font(size, weight) {
-    return (weight || 400) + ' ' + size + 'px "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif';
+    return (weight || 400) + ' ' + size + 'px "Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
   }
-
-  function wrapText(text, maxWidth, size, weight) {
+  function wrap(text, maxWidth, size, weight) {
     ctx.font = font(size, weight);
     var chars = String(text || '').split('');
     var lines = [], line = '';
     for (var i = 0; i < chars.length; i += 1) {
       var next = line + chars[i];
       if (ctx.measureText(next).width > maxWidth && line) { lines.push(line); line = chars[i]; }
-      else line = next;
+      else { line = next; }
     }
     if (line) lines.push(line);
     return lines;
   }
-
-  function drawLines(lines, x, y, size, lineHeight, color, weight, align) {
+  function drawLines(lines, x, y, size, lh, color, weight, align) {
     ctx.font = font(size, weight);
     ctx.fillStyle = color;
     ctx.textAlign = align || 'left';
-    lines.forEach(function (line, index) { ctx.fillText(line, x, y + index * lineHeight); });
+    lines.forEach(function (line, i) { ctx.fillText(line, x, y + i * lh); });
   }
-
-  function ellipsisLines(text, maxWidth, size, weight, maxLines) {
-    var lines = wrapText(text, maxWidth, size, weight);
+  function clip(text, maxWidth, size, weight, maxLines) {
+    var lines = wrap(text, maxWidth, size, weight);
     if (lines.length <= maxLines) return lines;
-    var clipped = lines.slice(0, maxLines);
-    var last = clipped[maxLines - 1];
+    var out = lines.slice(0, maxLines);
+    var last = out[maxLines - 1];
     while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
-    clipped[maxLines - 1] = last + '…';
-    return clipped;
+    out[maxLines - 1] = last + '…';
+    return out;
   }
-
-  function easeOut(value) {
-    var t = Math.max(0, Math.min(1, value));
+  function easeOut(v) {
+    var t = Math.max(0, Math.min(1, v));
     return 1 - Math.pow(1 - t, 3);
   }
-
-  function accentOf() {
-    return SUBJECT_COLORS[script && script.subject] || '#3ddcff';
+  function easeInOut(v) {
+    var t = Math.max(0, Math.min(1, v));
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
   var noiseCache = null;
-  function noisePattern() {
+  function noise() {
     if (noiseCache) return noiseCache;
     var tile = document.createElement('canvas');
     tile.width = 160; tile.height = 160;
-    var tctx = tile.getContext('2d');
-    var data = tctx.createImageData(160, 160);
+    var nctx = tile.getContext('2d');
+    var data = nctx.createImageData(160, 160);
     for (var i = 0; i < data.data.length; i += 4) {
-      var value = Math.random() * 255;
-      data.data[i] = value; data.data[i + 1] = value; data.data[i + 2] = value; data.data[i + 3] = 10;
+      var v = Math.random() * 255;
+      data.data[i] = v; data.data[i + 1] = v; data.data[i + 2] = v; data.data[i + 3] = 9;
     }
-    tctx.putImageData(data, 0, 0);
+    nctx.putImageData(data, 0, 0);
     noiseCache = ctx.createPattern(tile, 'repeat');
     return noiseCache;
   }
 
-  function drawBackground(clock) {
-    var t = Number(clock) || 0;
-    var bg = ctx.createLinearGradient(0, 0, W * 0.65, H);
-    bg.addColorStop(0, '#050a14');
-    bg.addColorStop(0.5, '#081226');
-    bg.addColorStop(1, '#0b1630');
-    ctx.fillStyle = bg;
+  /* ---------- 背景：极光 + 网格 + 光晕 + 噪点 ---------- */
+  function drawBackground(t) {
+    var grad = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    grad.addColorStop(0, '#03060d');
+    grad.addColorStop(0.48, '#061020');
+    grad.addColorStop(1, '#081228');
+    ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    var drift = Math.sin(t * 0.32) * 42;
-    var glow = ctx.createRadialGradient(220 + drift, 60, 10, 220 + drift, 60, 700);
-    glow.addColorStop(0, 'rgba(61,220,255,.20)');
-    glow.addColorStop(0.45, 'rgba(61,220,255,.06)');
-    glow.addColorStop(1, 'rgba(61,220,255,0)');
-    ctx.fillStyle = glow;
+    var drift = Math.sin(t * 0.28) * 40;
+    var drift2 = Math.cos(t * 0.21) * 34;
+
+    var g1 = ctx.createRadialGradient(230 + drift, 80 + drift2, 20, 230 + drift, 80 + drift2, 760);
+    g1.addColorStop(0, 'rgba(94,231,255,.22)');
+    g1.addColorStop(0.42, 'rgba(94,231,255,.06)');
+    g1.addColorStop(1, 'rgba(94,231,255,0)');
+    ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
 
-    var glow2 = ctx.createRadialGradient(W - 160 - drift, H - 40, 10, W - 160 - drift, H - 40, 640);
-    glow2.addColorStop(0, 'rgba(139,124,255,.20)');
-    glow2.addColorStop(0.5, 'rgba(139,124,255,.05)');
-    glow2.addColorStop(1, 'rgba(139,124,255,0)');
-    ctx.fillStyle = glow2;
+    var g2 = ctx.createRadialGradient(W - 200 - drift2, H - 90 + drift, 20, W - 200 - drift2, H - 90 + drift, 680);
+    g2.addColorStop(0, 'rgba(167,139,250,.24)');
+    g2.addColorStop(0.46, 'rgba(167,139,250,.06)');
+    g2.addColorStop(1, 'rgba(167,139,250,0)');
+    ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = 'rgba(122,180,255,.045)';
+    /* 透视网格：上密下疏，轻微右移 */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(126,180,255,.05)';
     ctx.lineWidth = 1;
-    for (var x = 0; x <= W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (var y = 0; y <= H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    var horizon = H * 0.62;
+    for (var i = 0; i <= 22; i += 1) {
+      var x = (i / 22) * W;
+      ctx.beginPath();
+      ctx.moveTo(x + drift * 0.4, H);
+      ctx.lineTo(W / 2 + (x - W / 2) * 0.32, horizon);
+      ctx.stroke();
+    }
+    for (var j = 1; j <= 9; j += 1) {
+      var ratio = j / 9;
+      var y = horizon + Math.pow(ratio, 2.1) * (H - horizon);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+    ctx.restore();
 
+    /* 斜向流光 */
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     var beam = ctx.createLinearGradient(0, H, W, 0);
-    beam.addColorStop(0, 'rgba(61,220,255,0)');
-    beam.addColorStop(0.5, 'rgba(61,220,255,.055)');
-    beam.addColorStop(1, 'rgba(139,124,255,0)');
+    beam.addColorStop(0, 'rgba(94,231,255,0)');
+    beam.addColorStop(0.5, 'rgba(94,231,255,.05)');
+    beam.addColorStop(1, 'rgba(167,139,250,0)');
     ctx.fillStyle = beam;
     ctx.beginPath();
-    ctx.moveTo(-90, H + 40);
-    ctx.lineTo(W * 0.46 + drift * 1.6, -40);
-    ctx.lineTo(W * 0.74 + drift * 1.6, -40);
-    ctx.lineTo(W * 0.22, H + 40);
+    ctx.moveTo(-100, H + 40);
+    ctx.lineTo(W * 0.44 + drift * 1.4, -40);
+    ctx.lineTo(W * 0.70 + drift * 1.4, -40);
+    ctx.lineTo(W * 0.20, H + 40);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
 
-    var vignette = ctx.createRadialGradient(W / 2, H / 2, H * 0.30, W / 2, H / 2, H);
-    vignette.addColorStop(0, 'rgba(0,0,0,0)');
-    vignette.addColorStop(1, 'rgba(2,6,14,.62)');
-    ctx.fillStyle = vignette;
+    var vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.34, W / 2, H / 2, H);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(1,4,10,.66)');
+    ctx.fillStyle = vig;
     ctx.fillRect(0, 0, W, H);
 
-    var noise = noisePattern();
-    if (noise) {
+    var pat = noise();
+    if (pat) {
       ctx.save();
-      ctx.globalAlpha = 0.55;
-      ctx.fillStyle = noise;
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = pat;
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
   }
 
+  /* ---------- 顶部品牌条 ---------- */
   function drawChrome(info) {
     ctx.save();
     var accent = accentOf();
+
+    ctx.strokeStyle = 'rgba(150,225,255,.5)';
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.arc(84, 64, 15, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(127,228,255,.55)';
-    ctx.lineWidth = 1.6;
+    ctx.arc(86, 62, 13, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(84, 64, 6, 0, Math.PI * 2);
+    ctx.arc(86, 62, 4.5, 0, Math.PI * 2);
     ctx.fillStyle = accent;
     ctx.fill();
 
     ctx.textAlign = 'left';
-    ctx.font = font(18, 700);
-    ctx.fillStyle = '#eaf6ff';
-    ctx.fillText('智考云枢', 110, 62);
-    ctx.font = font(14, 500);
-    ctx.fillStyle = 'rgba(150,186,226,.78)';
-    ctx.fillText('智课视频', 110, 83);
+    ctx.font = font(17, 700);
+    ctx.fillStyle = 'rgba(238,247,255,.94)';
+    ctx.fillText('智考云枢', 112, 60);
+    ctx.font = font(11, 500);
+    ctx.letterSpacing = '2px';
+    ctx.fillStyle = 'rgba(150,186,226,.66)';
+    ctx.fillText('M I C R O - L E S S O N', 112, 80);
+    ctx.letterSpacing = '0px';
 
     var line = ctx.createLinearGradient(64, 0, W - 64, 0);
-    line.addColorStop(0, 'rgba(127,228,255,.34)');
-    line.addColorStop(0.35, 'rgba(127,228,255,.10)');
-    line.addColorStop(1, 'rgba(127,228,255,0)');
+    line.addColorStop(0, 'rgba(150,225,255,.28)');
+    line.addColorStop(.4, 'rgba(150,225,255,.08)');
+    line.addColorStop(1, 'rgba(150,225,255,0)');
     ctx.fillStyle = line;
-    ctx.fillRect(64, 108, W - 128, 1);
+    ctx.fillRect(64, 104, W - 128, 1);
 
     ctx.textAlign = 'right';
-    ctx.font = font(17, 500);
-    ctx.fillStyle = 'rgba(168,198,232,.88)';
+    ctx.font = font(12, 600);
+    ctx.letterSpacing = '3px';
+    ctx.fillStyle = 'rgba(160,200,238,.72)';
     var tag = [script.grade, script.subject].filter(Boolean).join(' · ') || '中学 · 综合';
-    ctx.fillText(tag, W - 64, 64);
+    ctx.fillText(tag, W - 64, 60);
+    ctx.letterSpacing = '0px';
 
     var label = ('0' + (info.index + 1)).slice(-2) + ' / ' + ('0' + script.scenes.length).slice(-2);
-    ctx.font = font(14, 700);
-    var labelW = ctx.measureText(label).width + 28;
-    ctx.fillStyle = 'rgba(10,26,46,.72)';
-    roundRect(W - 64 - labelW, 78, labelW, 26, 13);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(122,190,255,.18)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(127,228,255,.92)';
-    ctx.fillText(label, W - 64 - labelW / 2, 96);
+    ctx.font = font(13, 700);
+    ctx.fillStyle = 'rgba(94,231,255,.78)';
+    ctx.fillText(label, W - 64, 84);
     ctx.restore();
   }
 
-  function drawNarration(text) {
+  /* ---------- 字幕：克制的细线样式 ---------- */
+  function drawSubtitle(text) {
     if (!text) return;
     ctx.save();
-    var x = 64, y = 550, w = W - 128, h = 96;
-    ctx.shadowColor = 'rgba(2,10,22,.6)';
-    ctx.shadowBlur = 30;
-    ctx.shadowOffsetY = 12;
-    var glass = ctx.createLinearGradient(x, y, x, y + h);
-    glass.addColorStop(0, 'rgba(15,34,58,.88)');
-    glass.addColorStop(1, 'rgba(6,16,32,.93)');
+    var x = 96, y = 596, w = W - 192;
+    var glass = ctx.createLinearGradient(x, y - 34, x, y + 42);
+    glass.addColorStop(0, 'rgba(6,14,26,0)');
+    glass.addColorStop(.32, 'rgba(6,14,26,.72)');
+    glass.addColorStop(1, 'rgba(4,10,20,.9)');
     ctx.fillStyle = glass;
-    roundRect(x, y, w, h, 18);
+    roundRect(x - 20, y - 40, w + 40, 92, 16);
     ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = 'rgba(127,228,255,.18)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
 
     ctx.fillStyle = accentOf();
-    roundRect(x + 18, y + 24, 4, h - 48, 2);
-    ctx.fill();
+    ctx.fillRect(x - 4, y - 18, 2, 40);
 
-    ctx.textAlign = 'left';
-    ctx.font = font(14, 700);
-    ctx.fillStyle = 'rgba(127,228,255,.72)';
-    ctx.fillText('讲 解', x + 38, y + 30);
+    var label = '旁白';
+    ctx.font = font(11, 700);
+    ctx.fillStyle = 'rgba(150,225,255,.66)';
+    ctx.letterSpacing = '2px';
+    ctx.fillText(label, x + 12, y - 20);
+    ctx.letterSpacing = '0px';
 
-    var lines = ellipsisLines(text, w - 92, 23, 500, 2);
-    drawLines(lines, x + 38, y + 62, 23, 33, '#eef6ff', 500);
+    var lines = clip(text, w - 30, 23, 400, 2);
+    drawLines(lines, x + 12, y + 10, 23, 32, 'rgba(238,247,255,.94)', 400);
     ctx.restore();
   }
 
-  function drawProgress(globalTime) {
+  function drawProgress(gt) {
     var total = totalDuration() || 1;
-    var ratio = Math.max(0, Math.min(1, globalTime / total));
+    var ratio = Math.max(0, Math.min(1, gt / total));
     var x = 64, w = W - 128;
     ctx.save();
-    ctx.fillStyle = 'rgba(122,190,255,.14)';
-    roundRect(x, 684, w, 4, 2);
+    ctx.fillStyle = 'rgba(130,190,255,.12)';
+    roundRect(x, 686, w, 2, 1);
     ctx.fill();
-
     var fill = ctx.createLinearGradient(x, 0, x + w, 0);
-    fill.addColorStop(0, '#3ddcff');
-    fill.addColorStop(0.6, '#6ee7ff');
-    fill.addColorStop(1, '#8b7cff');
+    fill.addColorStop(0, '#5ee7ff');
+    fill.addColorStop(1, '#a78bfa');
     ctx.fillStyle = fill;
-    roundRect(x, 684, Math.max(8, w * ratio), 4, 2);
+    roundRect(x, 686, Math.max(6, w * ratio), 2, 1);
     ctx.fill();
-
-    var head = x + w * ratio;
-    ctx.shadowColor = 'rgba(127,228,255,.9)';
-    ctx.shadowBlur = 14;
-    ctx.beginPath();
-    ctx.arc(head, 686, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = '#e8fbff';
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.shadowBlur = 0;
 
     var start = 0;
-    ctx.fillStyle = 'rgba(180,214,255,.42)';
-    script.scenes.forEach(function (scene, index) {
-      start += Number(scene.duration) || 0;
-      if (index < script.scenes.length - 1) ctx.fillRect(x + w * (start / total) - 0.5, 682, 1, 8);
+    ctx.fillStyle = 'rgba(180,214,255,.34)';
+    script.scenes.forEach(function (s, i) {
+      start += Number(s.duration) || 0;
+      if (i < script.scenes.length - 1) ctx.fillRect(x + w * (start / total) - .5, 683, 1, 8);
     });
 
-    ctx.font = font(13, 500);
-    ctx.fillStyle = 'rgba(150,182,216,.72)';
+    ctx.font = font(11, 500);
+    ctx.fillStyle = 'rgba(150,182,216,.6)';
     ctx.textAlign = 'right';
-    ctx.fillText(fmt(globalTime) + ' / ' + fmt(total), W - 64, 674);
+    ctx.fillText(fmt(gt) + '  /  ' + fmt(total), W - 64, 676);
     ctx.restore();
   }
 
-  function drawHeading(text, local) {
-    var appear = easeOut(local / 0.45);
-    if (appear <= 0) return;
+  /* ---------- 章节标题：留白 + 细节 ---------- */
+  function drawHeading(text, local, index) {
+    var a = easeOut(local / 0.5);
+    if (a <= 0) return;
     ctx.save();
-    ctx.globalAlpha *= appear;
-    ctx.translate(0, (1 - appear) * 12);
-    var bar = ctx.createLinearGradient(64, 148, 64, 194);
-    bar.addColorStop(0, '#b8f4ff');
-    bar.addColorStop(1, accentOf());
-    ctx.fillStyle = bar;
-    roundRect(64, 148, 5, 46, 2.5);
-    ctx.fill();
-    var lines = ellipsisLines(text || '', W - 260, 38, 800, 2);
-    drawLines(lines, 90, 186, 38, 50, '#ffffff', 800);
+    ctx.globalAlpha *= a;
+    ctx.translate(0, (1 - a) * 14);
+
+    ctx.font = font(11, 700);
+    ctx.fillStyle = 'rgba(150,225,255,.62)';
+    ctx.letterSpacing = '3px';
+    ctx.fillText('0' + (index + 1), 88, 158);
+    ctx.letterSpacing = '0px';
+
+    ctx.fillStyle = 'rgba(150,225,255,.28)';
+    ctx.fillRect(88, 170, 28, 1);
+
+    var lines = clip(text || '', W - 300, 40, 800, 2);
+    drawLines(lines, 88, 214, 40, 52, '#f7fbff', 800);
     ctx.restore();
   }
 
+  /* ---------- 标题幕 ---------- */
   function drawTitleScene(scene, local, appearance) {
     ctx.save();
     ctx.globalAlpha = appearance;
-    var rise = (1 - easeOut(local / 0.7)) * 22;
-    var scale = 0.985 + easeOut(local / 0.8) * 0.015;
+    var rise = (1 - easeOut(local / 0.9)) * 26;
+
+    /* 背景装饰环，缓慢旋转 */
+    ctx.save();
+    ctx.translate(W - 190, 300);
+    ctx.rotate(local * 0.16);
+    ctx.strokeStyle = 'rgba(150,225,255,.13)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, 150, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(167,139,250,.28)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, 150, -Math.PI * .42, -Math.PI * .1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 96, Math.PI * .3, Math.PI * .72); ctx.strokeStyle = 'rgba(94,231,255,.34)'; ctx.stroke();
+    ctx.restore();
 
     ctx.save();
-    ctx.translate(W / 2, 348 + rise);
-    ctx.scale(scale, scale);
+    ctx.translate(96, 300 + rise);
 
-    var ring = ctx.createRadialGradient(0, 0, 120, 0, 0, 330);
-    ring.addColorStop(0, 'rgba(61,220,255,.10)');
-    ring.addColorStop(1, 'rgba(61,220,255,0)');
-    ctx.fillStyle = ring;
-    ctx.beginPath();
-    ctx.arc(0, 0, 330, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.font = font(11, 700);
+    ctx.letterSpacing = '5px';
+    ctx.fillStyle = 'rgba(150,225,255,.66)';
+    ctx.textAlign = 'left';
+    ctx.fillText('K E Y   C O N C E P T', 0, 0);
+    ctx.letterSpacing = '0px';
 
-    ctx.strokeStyle = 'rgba(127,228,255,.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(0, 0, 238, 0, Math.PI * 2);
-    ctx.stroke();
+    var heading = clip(scene.heading || script.title, 780, 62, 800, 3);
+    drawLines(heading, 0, 76, 62, 82, '#f8fcff', 800);
 
-    ctx.strokeStyle = 'rgba(139,124,255,.34)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, 238, -Math.PI * 0.36, -Math.PI * 0.08);
-    ctx.stroke();
-
-    ctx.textAlign = 'center';
-    ctx.font = font(14, 700);
-    ctx.fillStyle = 'rgba(127,228,255,.78)';
-    ctx.fillText('M I C R O   L E S S O N', 0, -158);
-
-    var heading = ellipsisLines(scene.heading || script.title, W - 320, 56, 800, 2);
-    var top = heading.length > 1 ? -104 : -70;
-    drawLines(heading, 0, top, 56, 74, '#f6fbff', 800, 'center');
-
-    var lineY = top + heading.length * 74 - 24;
-    var grad = ctx.createLinearGradient(-110, 0, 110, 0);
-    grad.addColorStop(0, 'rgba(61,220,255,0)');
-    grad.addColorStop(0.5, 'rgba(61,220,255,.95)');
-    grad.addColorStop(1, 'rgba(139,124,255,0)');
+    var lineY = 76 + heading.length * 82 - 34;
+    var grad = ctx.createLinearGradient(0, 0, 260, 0);
+    grad.addColorStop(0, accentOf());
+    grad.addColorStop(1, 'rgba(167,139,250,0)');
     ctx.fillStyle = grad;
-    ctx.fillRect(-110, lineY, 220, 2);
+    ctx.fillRect(0, lineY, 260, 2);
 
-    var chips = [script.grade, script.subject].filter(Boolean);
-    if (chips.length) {
-      ctx.font = font(17, 500);
-      var widths = chips.map(function (item) { return ctx.measureText(item).width + 36; });
-      var totalWidth = widths.reduce(function (sum, w) { return sum + w; }, 0) + (chips.length - 1) * 12;
-      var cx = -totalWidth / 2;
-      chips.forEach(function (item, index) {
-        ctx.fillStyle = 'rgba(16,36,64,.78)';
-        roundRect(cx, lineY + 28, widths[index], 40, 20);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(127,228,255,.26)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.fillStyle = '#cbe6ff';
-        ctx.textAlign = 'center';
-        ctx.fillText(item, cx + widths[index] / 2, lineY + 54);
-        cx += widths[index] + 12;
-      });
+    var meta = [script.grade, script.subject].filter(Boolean);
+    if (meta.length) {
+      ctx.font = font(15, 500);
+      ctx.fillStyle = 'rgba(180,210,240,.72)';
+      ctx.fillText(meta.join('   /   '), 0, lineY + 42);
     }
     ctx.restore();
     ctx.restore();
   }
 
+  /* ---------- 要点幕：编辑式排版，不用重边框 ---------- */
   function drawBulletsScene(scene, local, appearance) {
     ctx.save();
     ctx.globalAlpha = appearance;
-    drawHeading(scene.heading, local);
+    var info = locate(time);
+    drawHeading(scene.heading, local, info.index);
 
     var bullets = (scene.bullets || []).slice(0, 4);
-    var startY = 252;
-    var rowHeight = bullets.length >= 4 ? 88 : 98;
-    bullets.forEach(function (text, index) {
-      var appear = easeOut((local - 0.2 - index * 0.14) / 0.55);
-      if (appear <= 0) return;
-      var y = startY + index * rowHeight;
-      var h = rowHeight - 16;
+    var startY = 288;
+    var gap = bullets.length >= 4 ? 76 : 88;
+
+    bullets.forEach(function (text, i) {
+      var a = easeOut((local - 0.18 - i * 0.13) / 0.55);
+      if (a <= 0) return;
+      var y = startY + i * gap;
       ctx.save();
-      ctx.globalAlpha = appearance * appear;
-      ctx.translate((1 - appear) * -18, 0);
+      ctx.globalAlpha *= a;
+      ctx.translate((1 - a) * -22, 0);
 
-      var grad = ctx.createLinearGradient(64, y, W - 64, y + h);
-      grad.addColorStop(0, 'rgba(16,36,62,.9)');
-      grad.addColorStop(1, 'rgba(9,20,38,.82)');
-      ctx.fillStyle = grad;
-      roundRect(64, y, W - 128, h, 16);
-      ctx.fill();
-      ctx.strokeStyle = index === 0 ? 'rgba(61,220,255,.42)' : 'rgba(122,190,255,.12)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      /* 大号浅色序号 */
+      ctx.font = font(34, 800);
+      ctx.fillStyle = i === 0 ? 'rgba(94,231,255,.9)' : 'rgba(150,190,230,.24)';
+      ctx.textAlign = 'left';
+      ctx.fillText(('0' + (i + 1)), 88, y + 8);
 
-      ctx.fillStyle = index === 0 ? accentOf() : 'rgba(61,220,255,.26)';
-      roundRect(64, y + 14, 4, h - 28, 2);
-      ctx.fill();
+      /* 细竖线 */
+      ctx.fillStyle = i === 0 ? accentOf() : 'rgba(150,190,230,.14)';
+      ctx.fillRect(148, y - 22, 2, 40);
 
-      var cy = y + h / 2;
-      ctx.beginPath();
-      ctx.arc(112, cy, 17, 0, Math.PI * 2);
-      ctx.fillStyle = index === 0 ? accentOf() : 'rgba(61,220,255,.12)';
-      ctx.fill();
-      if (index !== 0) {
-        ctx.strokeStyle = 'rgba(127,228,255,.35)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
+      var lines = clip(text, W - 320, 26, 500, 2);
+      drawLines(lines, 172, y, 26, 36, i === 0 ? '#ffffff' : 'rgba(230,242,255,.88)', 500);
+
+      if (i < bullets.length - 1) {
+        ctx.fillStyle = 'rgba(150,190,230,.08)';
+        ctx.fillRect(88, y + gap - 34, W - 176, 1);
       }
-      ctx.font = font(15, 700);
-      ctx.fillStyle = index === 0 ? '#04101f' : '#8fe6ff';
-      ctx.textAlign = 'center';
-      ctx.fillText(String(index + 1), 112, cy + 5);
-
-      var lines = ellipsisLines(text, W - 290, 26, 500, 2);
-      drawLines(lines, 146, y + (lines.length > 1 ? 34 : 46), 26, 36, '#f2f8ff', 500);
       ctx.restore();
     });
     ctx.restore();
   }
 
+  /* ---------- 步骤幕：横向时间轴 ---------- */
   function drawStepsScene(scene, local, appearance) {
     ctx.save();
     ctx.globalAlpha = appearance;
-    drawHeading(scene.heading, local);
+    var info = locate(time);
+    drawHeading(scene.heading, local, info.index);
 
     var steps = (scene.bullets || []).slice(0, 4);
-    var cols = 2;
-    var cardW = (W - 128 - 20) / 2;
-    var cardH = 124;
-    var startY = 236;
-    steps.forEach(function (text, index) {
-      var appear = easeOut((local - 0.2 - index * 0.14) / 0.55);
-      if (appear <= 0) return;
-      var col = index % cols;
-      var row = Math.floor(index / cols);
-      var x = 64 + col * (cardW + 20);
-      var y = startY + row * (cardH + 20);
-      ctx.save();
-      ctx.globalAlpha = appearance * appear;
-      ctx.translate(0, (1 - appear) * 18);
+    var top = 286;
+    var gap = 94;
 
-      var grad = ctx.createLinearGradient(x, y, x + cardW, y + cardH);
-      grad.addColorStop(0, 'rgba(16,36,62,.94)');
-      grad.addColorStop(1, 'rgba(9,20,38,.88)');
-      ctx.fillStyle = grad;
-      roundRect(x, y, cardW, cardH, 18);
+    /* 竖向轴线 */
+    ctx.fillStyle = 'rgba(150,190,230,.12)';
+    ctx.fillRect(96, top - 6, 1, gap * (steps.length - 1) + 40);
+
+    steps.forEach(function (text, i) {
+      var a = easeOut((local - 0.16 - i * 0.15) / 0.55);
+      if (a <= 0) return;
+      var y = top + i * gap;
+      ctx.save();
+      ctx.globalAlpha *= a;
+      ctx.translate(0, (1 - a) * 16);
+
+      ctx.beginPath();
+      ctx.arc(96.5, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = i === 0 ? accentOf() : 'rgba(10,22,40,.9)';
       ctx.fill();
-      ctx.strokeStyle = index === 0 ? 'rgba(61,220,255,.45)' : 'rgba(122,190,255,.14)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = i === 0 ? 'rgba(94,231,255,.9)' : 'rgba(150,190,230,.35)';
+      ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      ctx.fillStyle = index === 0 ? accentOf() : 'rgba(61,220,255,.3)';
-      roundRect(x + 20, y, cardW - 40, 2, 1);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(127,228,255,.16)';
-      for (var d = 0; d < 3; d += 1) {
-        for (var e = 0; e < 3; e += 1) {
-          ctx.beginPath();
-          ctx.arc(x + cardW - 34 + d * 9, y + cardH - 34 + e * 9, 1.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      ctx.font = font(11, 700);
+      ctx.letterSpacing = '2px';
+      ctx.fillStyle = 'rgba(150,225,255,.6)';
+      ctx.fillText('S T E P  0' + (i + 1), 124, y - 14);
+      ctx.letterSpacing = '0px';
 
-      var no = ctx.createLinearGradient(x + 24, y + 24, x + 24, y + 58);
-      no.addColorStop(0, index === 0 ? '#b8f4ff' : 'rgba(127,228,255,.62)');
-      no.addColorStop(1, index === 0 ? accentOf() : 'rgba(127,228,255,.28)');
-      ctx.font = font(30, 800);
-      ctx.fillStyle = no;
-      ctx.textAlign = 'left';
-      ctx.fillText(('0' + (index + 1)).slice(-2), x + 24, y + 52);
-
-      var lines = ellipsisLines(text, cardW - 48, 23, 500, 2);
-      drawLines(lines, x + 24, y + 88, 23, 31, '#eef6ff', 500);
+      var lines = clip(text, W - 280, 25, 500, 2);
+      drawLines(lines, 124, y + 14, 25, 34, '#f2f8ff', 500);
       ctx.restore();
     });
     ctx.restore();
   }
 
+  /* ---------- 公式幕 ---------- */
   function drawFormulaScene(scene, local, appearance) {
     ctx.save();
     ctx.globalAlpha = appearance;
-    drawHeading(scene.heading, local);
+    var info = locate(time);
+    drawHeading(scene.heading, local, info.index);
 
     var formula = scene.formula || (scene.bullets || [])[0] || '';
-    var boxY = 240, boxH = 156;
+    var boxY = 268, boxH = 168;
 
-    ctx.save();
-    ctx.shadowColor = 'rgba(61,220,255,.22)';
-    ctx.shadowBlur = 34;
-    var grad = ctx.createLinearGradient(64, boxY, W - 64, boxY + boxH);
-    grad.addColorStop(0, 'rgba(26,56,88,.94)');
-    grad.addColorStop(0.55, 'rgba(18,36,66,.92)');
-    grad.addColorStop(1, 'rgba(26,30,68,.92)');
-    ctx.fillStyle = grad;
-    roundRect(64, boxY, W - 128, boxH, 20);
+    /* 细线框 + 内发光，取代厚重卡片 */
+    var glow = ctx.createLinearGradient(88, boxY, W - 88, boxY + boxH);
+    glow.addColorStop(0, 'rgba(94,231,255,.10)');
+    glow.addColorStop(.5, 'rgba(94,231,255,.03)');
+    glow.addColorStop(1, 'rgba(167,139,250,.10)');
+    ctx.fillStyle = glow;
+    roundRect(88, boxY, W - 176, boxH, 18);
     ctx.fill();
-    ctx.restore();
-
-    ctx.strokeStyle = 'rgba(61,220,255,.42)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(150,225,255,.26)';
+    ctx.lineWidth = 1;
     ctx.stroke();
 
-    var sheen = ctx.createLinearGradient(64, 0, W - 64, 0);
-    sheen.addColorStop(0, 'rgba(127,228,255,0)');
-    sheen.addColorStop(0.5, 'rgba(127,228,255,.55)');
-    sheen.addColorStop(1, 'rgba(127,228,255,0)');
-    ctx.fillStyle = sheen;
-    ctx.fillRect(96, boxY, W - 192, 1.4);
+    ctx.fillStyle = accentOf();
+    ctx.fillRect(88, boxY + 30, 2, boxH - 60);
 
-    ctx.strokeStyle = 'rgba(61,220,255,.9)';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(64, boxY + 26);
-    ctx.lineTo(64, boxY + boxH - 26);
-    ctx.stroke();
+    var lines = clip(formula, W - 300, 40, 600, 2);
+    drawLines(lines, W / 2, boxY + (lines.length > 1 ? 74 : 104), 40, 54, '#ffffff', 600, 'center');
 
-    var lines = ellipsisLines(formula, W - 220, 36, 700, 2);
-    drawLines(lines, W / 2, boxY + (lines.length > 1 ? 64 : 94), 36, 52, '#ffffff', 700, 'center');
-
-    var notes = (scene.bullets || []).filter(function (item) { return item !== formula; }).slice(0, 2);
-    var noteY = boxY + boxH + 56;
-    notes.forEach(function (text, index) {
-      ctx.beginPath();
-      ctx.arc(80, noteY + index * 44 - 7, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = accentOf();
-      ctx.fill();
-      drawLines(ellipsisLines(text, W - 180, 21, 400, 1), 98, noteY + index * 44, 21, 30, '#bdd6f0', 400);
+    var notes = (scene.bullets || []).filter(function (x) { return x !== formula; }).slice(0, 2);
+    notes.forEach(function (text, i) {
+      var y = boxY + boxH + 58 + i * 40;
+      ctx.fillStyle = 'rgba(150,225,255,.55)';
+      ctx.fillRect(92, y - 14, 16, 1);
+      drawLines(clip(text, W - 260, 20, 400, 1), 122, y - 7, 20, 28, 'rgba(196,218,242,.82)', 400);
     });
     ctx.restore();
   }
 
-  function drawAt(globalTime, options) {
+  /* ---------- 总绘 ---------- */
+  function drawAt(gt, options) {
     if (!script || !script.scenes.length) return;
-    var info = locate(globalTime);
+    var info = locate(gt);
     var scene = script.scenes[info.index];
     var duration = Number(scene.duration) || 0;
     var remain = duration - info.local;
-    var fadeIn = easeOut(Math.min(1, info.local / 0.35));
-    var fadeOut = easeOut(Math.min(1, Math.max(0, remain) / 0.35));
+    var fadeIn = easeInOut(Math.min(1, info.local / 0.4));
+    var fadeOut = easeInOut(Math.min(1, Math.max(0, remain) / 0.4));
     var appearance = Math.max(0, Math.min(1, Math.min(fadeIn, fadeOut)));
 
-    drawBackground(globalTime);
+    drawBackground(gt);
     drawChrome(info);
     if (scene.type === 'title') drawTitleScene(scene, info.local, appearance);
     else if (scene.type === 'steps') drawStepsScene(scene, info.local, appearance);
     else if (scene.type === 'formula') drawFormulaScene(scene, info.local, appearance);
     else drawBulletsScene(scene, info.local, appearance);
 
-    var withSubtitle = options && typeof options.subtitle === 'boolean' ? options.subtitle : subtitleInput.checked;
-    if (withSubtitle) drawNarration(scene.narration);
-    drawProgress(globalTime);
+    var withSub = options && typeof options.subtitle === 'boolean' ? options.subtitle : subtitleInput.checked;
+    if (withSub) drawSubtitle(scene.narration);
+    drawProgress(gt);
   }
 
-  /* ---------------- 播放控制 ---------------- */
-  function updatePlayIcon() {
-    playBtn.innerHTML = playing
-      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>'
-      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>';
+  /* ---------- 配乐：Web Audio 合成 ---------- */
+  var music = { ctx: null, master: null, dest: null, timer: 0, running: false, chord: 0 };
+  var CHORDS = [
+    [261.63, 329.63, 392.00],
+    [220.00, 261.63, 329.63],
+    [174.61, 220.00, 261.63],
+    [196.00, 246.94, 293.66]
+  ];
+
+  function ensureAudio() {
+    if (music.ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    music.ctx = new AC();
+    music.master = music.ctx.createGain();
+    music.master.gain.value = 0.0001;
+    var filter = music.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 1500;
+    music.master.connect(filter);
+    filter.connect(music.ctx.destination);
+    music.dest = music.ctx.createMediaStreamDestination();
+    filter.connect(music.dest);
   }
 
-  function updateTimeUI() {
-    var total = totalDuration();
-    timeLabel.textContent = fmt(time) + ' / ' + fmt(total);
-    if (total > 0 && document.activeElement !== seekInput) seekInput.value = String(Math.round((time / total) * 1000));
-    var info = locate(time);
-    var nodes = scenesBox.querySelectorAll('[data-scene-index]');
-    for (var i = 0; i < nodes.length; i += 1) {
-      nodes[i].classList.toggle('active', Number(nodes[i].getAttribute('data-scene-index')) === info.index);
-    }
+  function pluck(freq, when, gain, dur) {
+    var o = music.ctx.createOscillator();
+    var g = music.ctx.createGain();
+    o.type = 'triangle';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(gain, when + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    o.connect(g);
+    g.connect(music.master);
+    o.start(when);
+    o.stop(when + dur + 0.05);
   }
 
+  function pad(freq, when, gain, dur) {
+    var o = music.ctx.createOscillator();
+    var g = music.ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(gain, when + 0.9);
+    g.gain.linearRampToValueAtTime(0.0001, when + dur);
+    o.connect(g);
+    g.connect(music.master);
+    o.start(when);
+    o.stop(when + dur + 0.1);
+  }
+
+  function scheduleBar() {
+    if (!music.ctx || !music.running) return;
+    var t0 = music.ctx.currentTime + 0.05;
+    var chord = CHORDS[music.chord % CHORDS.length];
+    music.chord += 1;
+    chord.forEach(function (f, i) { pad(f / 2, t0, 0.05, 3.6); });
+    var notes = [0, 1, 2, 1, 2, 0, 1, 2];
+    notes.forEach(function (n, k) { pluck(chord[n] * 2, t0 + k * 0.42, 0.035, 0.7); });
+  }
+
+  function startMusic() {
+    ensureAudio();
+    if (!music.ctx || music.running) return;
+    music.running = true;
+    music.ctx.resume && music.ctx.resume();
+    music.master.gain.cancelScheduledValues(music.ctx.currentTime);
+    music.master.gain.linearRampToValueAtTime(0.5, music.ctx.currentTime + 1.2);
+    scheduleBar();
+    music.timer = window.setInterval(scheduleBar, 3300);
+  }
+
+  function stopMusic(fade) {
+    if (!music.ctx || !music.running) return;
+    music.running = false;
+    window.clearInterval(music.timer);
+    music.timer = 0;
+    music.master.gain.cancelScheduledValues(music.ctx.currentTime);
+    music.master.gain.linearRampToValueAtTime(0.0001, music.ctx.currentTime + (fade || 0.6));
+  }
+
+  /* ---------- 语音 ---------- */
   function speak(index) {
     if (!speechInput.checked || !script || !('speechSynthesis' in window)) return;
     if (spokenScene === index) return;
@@ -778,46 +884,64 @@
     var scene = script.scenes[index];
     if (!scene || !scene.narration) return;
     window.speechSynthesis.cancel();
-    var utterance = new SpeechSynthesisUtterance(scene.narration);
-    var voice = (window.speechSynthesis.getVoices() || []).filter(function (v) { return /^zh/i.test(v.lang || ''); })[0];
-    if (voice) utterance.voice = voice;
-    utterance.lang = 'zh-CN';
-    utterance.rate = 1.04;
-    utterance.pitch = 0.96;
-    window.speechSynthesis.speak(utterance);
+    var u = new SpeechSynthesisUtterance(scene.narration);
+    var voices = window.speechSynthesis.getVoices() || [];
+    var zh = voices.filter(function (v) { return /^zh/i.test(v.lang || ''); });
+    if (zh.length) u.voice = zh[0];
+    u.lang = 'zh-CN';
+    u.rate = 1.02;
+    u.pitch = 0.98;
+    u.volume = 0.9;
+    window.speechSynthesis.speak(u);
   }
 
+  /* ---------- 播放 ---------- */
+  function paintPlay() {
+    playBtn.innerHTML = playing
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+  }
+  function syncUI() {
+    var total = totalDuration();
+    timeText.textContent = fmt(time) + ' / ' + fmt(total);
+    if (total > 0 && document.activeElement !== seekInput) seekInput.value = String(Math.round((time / total) * 1000));
+    var info = locate(time);
+    var nodes = reel.querySelectorAll('[data-i]');
+    for (var i = 0; i < nodes.length; i += 1) {
+      nodes[i].classList.toggle('active', Number(nodes[i].getAttribute('data-i')) === info.index);
+    }
+  }
   function tick(now) {
     if (!playing) return;
     var delta = lastTick ? Math.min(0.08, (now - lastTick) / 1000) : 0;
     lastTick = now;
-    time += delta * 1.1;
+    time += delta;
     var total = totalDuration();
     if (time >= total) {
       time = total;
       playing = false;
-      updatePlayIcon();
+      paintPlay();
+      stopMusic();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       drawAt(time);
-      updateTimeUI();
+      syncUI();
       return;
     }
     drawAt(time);
-    updateTimeUI();
+    syncUI();
     speak(locate(time).index);
     rafId = window.requestAnimationFrame(tick);
   }
-
   function play() {
     if (!script || exporting) return;
     if (time >= totalDuration() - 0.05) time = 0;
     playing = true;
     lastTick = 0;
     spokenScene = -1;
-    updatePlayIcon();
+    paintPlay();
+    if (musicInput.checked) startMusic();
     rafId = window.requestAnimationFrame(tick);
   }
-
   function pause() {
     playing = false;
     lastTick = 0;
@@ -825,11 +949,10 @@
     rafId = 0;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     spokenScene = -1;
-    updatePlayIcon();
+    stopMusic(0.4);
+    paintPlay();
   }
-
   function togglePlay() { if (playing) pause(); else play(); }
-
   function jumpTo(index) {
     if (!script) return;
     var safe = Math.max(0, Math.min(script.scenes.length - 1, index));
@@ -837,104 +960,109 @@
     spokenScene = -1;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     drawAt(time);
-    updateTimeUI();
+    syncUI();
     if (playing) speak(safe);
   }
 
-  /* ---------------- 分镜渲染 ---------------- */
-  function renderScenes(data) {
-    var typeLabels = { title: '标题', bullets: '要点', steps: '步骤', formula: '公式' };
-    var html = '';
-    data.scenes.forEach(function (scene, index) {
-      html +=
-        '<li data-scene-index="' + index + '">' +
-          '<div class="no">' + ('0' + (index + 1)).slice(-2) + ' · ' + (typeLabels[scene.type] || '讲解') + ' · ' + scene.duration + 's</div>' +
-          '<div class="name">' + escapeHtml(scene.heading) + '</div>' +
-          '<div class="nar">' + escapeHtml(scene.narration) + '</div>' +
-        '</li>';
-    });
-    scenesBox.innerHTML = html;
-    emptyBox.style.display = 'none';
-  }
-
-  function escapeHtml(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+  /* ---------- 渲染分镜列表 ---------- */
+  function escapeHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
+  function renderReel(data) {
+    var labels = { title: 'OPENING', bullets: 'KEY POINTS', steps: 'STEPS', formula: 'FORMULA' };
+    reel.innerHTML = data.scenes.map(function (s, i) {
+      return '<li data-i="' + i + '">' +
+        '<div class="meta">' + ('0' + (i + 1)).slice(-2) + ' · ' + (labels[s.type] || 'SCENE') + '<em>' + s.duration + 's</em></div>' +
+        '<div class="tt">' + escapeHtml(s.heading) + '</div>' +
+        '<div class="nn">' + escapeHtml(s.narration) + '</div>' +
+      '</li>';
+    }).join('');
+    hint.style.display = 'none';
+  }
   function setScript(next) {
     script = next;
     time = 0;
     pause();
-    renderScenes(next);
+    renderReel(next);
     drawAt(0);
-    updateTimeUI();
+    syncUI();
     exportBtn.disabled = false;
-    setState('已生成 ' + next.scenes.length + ' 幕', 'ok');
-    window.setTimeout(play, 260);
+    setStatus('已生成 ' + next.scenes.length + ' 幕', 'ok');
+    window.setTimeout(play, 280);
   }
 
-  /* ---------------- 调用 DeepSeek ---------------- */
-  function buildMessages(prompt) {
+  /* ---------- 提示词工程 ---------- */
+  function buildPrompt(topic) {
     var system = [
-      '你是一名中学教研员，负责把知识点拆成教学演示视频的分镜脚本。',
-      '只输出 JSON，不要输出解释或 Markdown。JSON 结构：',
-      '{"title":"视频标题","subject":"学科（数学/物理/化学/英语/语文/生物/历史/地理）","grade":"年级（如 初二、高一）",',
-      '"scenes":[{"type":"title|bullets|steps|formula","heading":"本幕标题","bullets":["要点1","要点2"],"formula":"公式（仅 formula 幕需要，可留空字符串）","duration":秒数,"narration":"讲解旁白，40-80字"}]}',
-      '要求：共 6-8 幕；第一幕必须是 title；至少一幕 formula（数学/物理/化学）或全部为 bullets；每幕 duration 取 5-12 的整数；bullets 每幕 2-4 条，每条不超过 24 字；narration 口语化、面向学生。'
+      '你是一位有十年经验的中学教研员，同时是教育短视频编导。请把知识点写成一支 60 秒左右的微课分镜。',
+      '',
+      '结构要求（必须遵循）：',
+      '1) 第 1 幕 title：一句能勾住学生的开场标题，不超过 18 字；',
+      '2) 第 2 幕 bullets：说明"为什么学它"，2-3 条痛点或生活情境；',
+      '3) 第 3 幕 steps 或 bullets：拆解核心概念，最多 4 步；',
+      '4) 第 4 幕 formula（数理化必选）：给出关键公式或定理；',
+      '5) 第 5 幕 steps：一个具体例题的解题步骤；',
+      '6) 第 6 幕 bullets：常见易错点 2-3 条；',
+      '7) 第 7 幕 title：一句话收束，给出口诀或记忆锚点。',
+      '',
+      '写作要求：',
+      '- bullets 每条不超过 20 个字，像板书一样短；',
+      '- narration 是口语旁白，40-70 字，像老师当堂讲课，不要书面语，不要念标题；',
+      '- heading 有信息量，避免"概述""小结"这类空词；',
+      '- 数学公式用普通文本书写（如 x = (-b ± √(b²-4ac)) / 2a）；',
+      '- 每幕 duration 取 6-10 的整数，title 可 5-7 秒。',
+      '',
+      '只输出 JSON，不要 Markdown，不要解释。格式：',
+      '{"title":"总标题","subject":"数学","grade":"初二","scenes":[{"type":"title","heading":"标题","bullets":[],"formula":"","narration":"旁白","duration":6}]}'
     ].join('\n');
     return [
       { role: 'system', content: system },
-      { role: 'user', content: prompt }
+      { role: 'user', content: '请为下面的主题写分镜：' + topic }
     ];
   }
 
   function normalize(raw) {
     var scenes = Array.isArray(raw.scenes) ? raw.scenes : [];
-    var cleaned = scenes.slice(0, 9).map(function (scene) {
-      var type = ['title', 'bullets', 'steps', 'formula'].indexOf(scene.type) >= 0 ? scene.type : 'bullets';
+    var clean = scenes.slice(0, 9).map(function (s) {
+      var type = ['title', 'bullets', 'steps', 'formula'].indexOf(s.type) >= 0 ? s.type : 'bullets';
       return {
         type: type,
-        heading: String(scene.heading || '').slice(0, 60),
-        bullets: Array.isArray(scene.bullets) ? scene.bullets.map(function (item) { return String(item).slice(0, 40); }).slice(0, 4) : [],
-        formula: String(scene.formula || '').slice(0, 80),
-        narration: String(scene.narration || '').slice(0, 160),
-        duration: Math.min(12, Math.max(5, Math.round(Number(scene.duration) || 7)))
+        heading: String(s.heading || '').slice(0, 60),
+        bullets: Array.isArray(s.bullets) ? s.bullets.map(function (x) { return String(x).slice(0, 40); }).slice(0, 4) : [],
+        formula: String(s.formula || '').slice(0, 80),
+        narration: String(s.narration || '').slice(0, 180),
+        duration: Math.min(11, Math.max(5, Math.round(Number(s.duration) || 8)))
       };
-    }).filter(function (scene) { return scene.heading; });
-    if (!cleaned.length) throw new Error('模型没有返回有效分镜');
-    if (cleaned[0].type !== 'title') cleaned.unshift({ type: 'title', heading: String(raw.title || '教学演示'), bullets: [], formula: '', narration: '本节微课我们一起来学习。', duration: 6 });
+    }).filter(function (s) { return s.heading; });
+    if (!clean.length) throw new Error('模型没有返回有效分镜');
+    if (clean[0].type !== 'title') {
+      clean.unshift({ type: 'title', heading: String(raw.title || '这节课，我们从一个问题开始'), bullets: [], formula: '', narration: '先看一个现象，再拆开它的原理。', duration: 6 });
+    }
     return {
-      title: String(raw.title || cleaned[0].heading || '教学演示视频').slice(0, 60),
+      title: String(raw.title || clean[0].heading || '微课').slice(0, 60),
       subject: String(raw.subject || '综合').slice(0, 10),
       grade: String(raw.grade || '中学').slice(0, 10),
-      scenes: cleaned
+      scenes: clean
     };
   }
 
   function generate() {
-    var prompt = promptInput.value.trim();
-    if (!prompt) {
-      setState('请先输入想讲解的内容', 'err');
-      promptInput.focus();
-      return;
-    }
+    var topic = promptInput.value.trim();
+    if (!topic) { setStatus('先写下要讲的主题', 'err'); promptInput.focus(); return; }
     if (generateBtn.disabled) return;
     generateBtn.disabled = true;
-    setState('正在生成分镜…');
-    var started = Date.now();
+    setStatus('正在编排分镜…');
+    var t0 = Date.now();
 
     fetch(AI.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: 'Bearer ' + AI.apiKey
-      },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + AI.apiKey },
       body: JSON.stringify({
         model: AI.model,
-        messages: buildMessages(prompt),
-        temperature: 0.7,
+        messages: buildPrompt(topic),
+        temperature: 0.75,
         response_format: { type: 'json_object' }
       })
     })
@@ -948,113 +1076,74 @@
       })
       .then(function (data) {
         setScript(data);
-        setState('生成完成 · 用时 ' + ((Date.now() - started) / 1000).toFixed(1) + ' 秒', 'ok');
+        setStatus('完成 · ' + ((Date.now() - t0) / 1000).toFixed(1) + ' 秒', 'ok');
+        toast('分镜已生成，正在播放');
       })
-      .catch(function (error) {
-        setState(error.message || '生成失败', 'err');
+      .catch(function (err) {
+        setStatus(err.message || '生成失败', 'err');
       })
-      .finally(function () {
-        generateBtn.disabled = false;
-      });
+      .finally(function () { generateBtn.disabled = false; });
   }
 
-  /* ---------------- 导出 MP4 ---------------- */
-  function download(blob, filename) {
+  /* ---------- 导出 ---------- */
+  function download(blob, name) {
     var url = URL.createObjectURL(blob);
-    var link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   }
-
   function fileName(ext) {
-    var safe = (script && script.title ? script.title : '智考云枢微课').replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 40);
-    return safe + '.' + ext;
+    var base = (script && script.title ? script.title : '智考云枢微课').replace(/[\\/:*?"<>|\s]+/g, '-').slice(0, 36);
+    return base + '.' + ext;
   }
 
-  async function exportWithWebCodecs() {
-    var mod = await import('./vendor/mp4-muxer.mjs');
-    if (!('VideoEncoder' in window) || !('VideoFrame' in window)) throw new Error('NO_WEBCODECS');
-    var target = new mod.ArrayBufferTarget();
-    var muxer = new mod.Muxer({ target: target, video: { codec: 'avc', width: W, height: H }, fastStart: 'in-memory' });
-    var encoderError = null;
-    var encoder = new VideoEncoder({
-      output: function (chunk, meta) { muxer.addVideoChunk(chunk, meta); },
-      error: function (error) { encoderError = error; }
-    });
-    var codecs = ['avc1.42001E', 'avc1.4D001E', 'avc1.64001E'];
-    var configured = false;
-    for (var c = 0; c < codecs.length; c += 1) {
-      try {
-        encoder.configure({ codec: codecs[c], width: W, height: H, bitrate: 5000000, framerate: FPS });
-        configured = true;
-        break;
-      } catch (error) { configured = false; }
-    }
-    if (!configured) throw new Error('ENCODER_UNSUPPORTED');
-
-    var total = totalDuration();
-    var frames = Math.max(1, Math.round(total * FPS));
-    for (var i = 0; i <= frames; i += 1) {
-      if (encoderError) throw encoderError;
-      drawAt(Math.min(total, i / FPS), { subtitle: true });
-      var frame = new VideoFrame(canvas, {
-        timestamp: Math.round((i / FPS) * 1000000),
-        duration: Math.round(1000000 / FPS)
-      });
-      encoder.encode(frame, { keyFrame: i % (FPS * 2) === 0 });
-      frame.close();
-      if (i % 12 === 0) {
-        setState('正在编码 ' + Math.round((i / frames) * 100) + '% …');
-        await new Promise(function (resolve) { window.setTimeout(resolve, 0); });
-      }
-      while (encoder.encodeQueueSize > 12) {
-        await new Promise(function (resolve) { window.setTimeout(resolve, 12); });
-      }
-    }
-    await encoder.flush();
-    encoder.close();
-    if (encoderError) throw encoderError;
-    muxer.finalize();
-    download(new Blob([target.buffer], { type: 'video/mp4' }), fileName('mp4'));
-  }
-
-  function recordFallback() {
+  function record(withMusic) {
     return new Promise(function (resolve, reject) {
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        reject(new Error('当前浏览器不支持视频导出，请用最新版 Chrome 或 Edge'));
+        reject(new Error('当前浏览器不支持录制导出，请使用最新版 Chrome / Edge'));
         return;
       }
-      var mimes = ['video/mp4;codecs=avc1.42001E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+      var types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
       var mime = '';
-      for (var i = 0; i < mimes.length; i += 1) {
-        if (MediaRecorder.isTypeSupported(mimes[i])) { mime = mimes[i]; break; }
+      for (var i = 0; i < types.length; i += 1) {
+        if (MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; }
       }
-      if (!mime) { reject(new Error('当前浏览器不支持视频导出')); return; }
+      if (!mime) { reject(new Error('浏览器不支持视频编码')); return; }
+
       var stream = canvas.captureStream(FPS);
-      var recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+      if (withMusic) {
+        ensureAudio();
+        if (music.dest) {
+          music.dest.stream.getAudioTracks().forEach(function (track) { stream.addTrack(track); });
+        }
+      }
+      var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
       var chunks = [];
-      recorder.ondataavailable = function (event) { if (event.data && event.data.size) chunks.push(event.data); };
-      recorder.onstop = function () {
-        stream.getTracks().forEach(function (track) { track.stop(); });
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        if (withMusic) stopMusic(0.3);
         var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
         download(new Blob(chunks, { type: mime.split(';')[0] }), fileName(ext));
-        resolve();
+        resolve(ext);
       };
-      recorder.onerror = function (event) { reject(event.error || new Error('录制失败')); };
-      recorder.start(200);
+      rec.onerror = function (e) { reject(e.error || new Error('录制失败')); };
+
+      if (withMusic) startMusic();
+      rec.start(250);
 
       var total = totalDuration();
-      var started = performance.now();
+      var t0 = performance.now();
       function frame(now) {
-        var elapsed = Math.min(total, (now - started) / 1000);
+        var elapsed = Math.min(total, (now - t0) / 1000);
         drawAt(elapsed, { subtitle: true });
-        setState('正在录制 ' + Math.round((total ? elapsed / total : 1) * 100) + '% …');
+        setStatus('录制中 ' + Math.round((total ? elapsed / total : 1) * 100) + '%');
         if (elapsed < total) window.requestAnimationFrame(frame);
-        else window.setTimeout(function () { recorder.stop(); }, 240);
+        else window.setTimeout(function () { rec.stop(); }, 320);
       }
       window.requestAnimationFrame(frame);
     });
@@ -1065,18 +1154,13 @@
     pause();
     exporting = true;
     exportBtn.disabled = true;
-    setState('准备编码…');
+    setStatus('准备导出…');
     try {
-      await exportWithWebCodecs();
-      setState('已导出 MP4（1280×720，30fps，含字幕）', 'ok');
-    } catch (error) {
-      try {
-        setState('WebCodecs 不可用，改用录制模式…');
-        await recordFallback();
-        setState('已导出视频（录制模式）', 'ok');
-      } catch (fallbackError) {
-        setState(fallbackError.message || '导出失败', 'err');
-      }
+      var ext = await record(musicInput.checked);
+      setStatus('已导出 ' + ext.toUpperCase() + '（含字幕' + (musicInput.checked ? '与配乐' : '') + '）', 'ok');
+      toast('短片已导出');
+    } catch (err) {
+      setStatus(err.message || '导出失败', 'err');
     } finally {
       exporting = false;
       exportBtn.disabled = false;
@@ -1084,13 +1168,13 @@
     }
   }
 
-  /* ---------------- 事件绑定 ---------------- */
+  /* ---------- 事件 ---------- */
   generateBtn.addEventListener('click', generate);
-  promptInput.addEventListener('keydown', function (event) {
-    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') generate();
+  promptInput.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
   });
-  document.getElementById('chips').addEventListener('click', function (event) {
-    var chip = event.target.closest('.chip');
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
     if (!chip) return;
     promptInput.value = chip.textContent.trim();
     promptInput.focus();
@@ -1106,27 +1190,41 @@
     pause();
     time = (Number(seekInput.value) / 1000) * totalDuration();
     drawAt(time);
-    updateTimeUI();
+    syncUI();
   });
   subtitleInput.addEventListener('change', function () { drawAt(time); });
+  musicInput.addEventListener('change', function () {
+    if (musicInput.checked && playing) startMusic();
+    else stopMusic(0.4);
+  });
   speechInput.addEventListener('change', function () {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     spokenScene = -1;
     if (speechInput.checked && playing) speak(locate(time).index);
   });
-  scenesBox.addEventListener('click', function (event) {
-    var item = event.target.closest('[data-scene-index]');
-    if (item) jumpTo(Number(item.getAttribute('data-scene-index')));
+  reel.addEventListener('click', function (e) {
+    var item = e.target.closest('[data-i]');
+    if (item) jumpTo(Number(item.getAttribute('data-i')));
   });
   exportBtn.addEventListener('click', exportVideo);
   exportBtn.disabled = true;
 
-  /* 首屏：空画布也先渲染一张背景，避免白块 */
+  /* 空状态画面 */
   drawBackground(0);
-  ctx.font = font(28, 700);
-  ctx.fillStyle = 'rgba(180,214,255,.5)';
+  ctx.save();
   ctx.textAlign = 'center';
-  ctx.fillText('输入主题，生成你的第一段微课', W / 2, H / 2);
+  ctx.font = font(12, 700);
+  ctx.letterSpacing = '4px';
+  ctx.fillStyle = 'rgba(150,225,255,.6)';
+  ctx.fillText('S T A R T   H E R E', W / 2, H / 2 - 34);
+  ctx.letterSpacing = '0px';
+  ctx.font = font(30, 700);
+  ctx.fillStyle = 'rgba(235,245,255,.86)';
+  ctx.fillText('写下主题，生成你的第一支微课', W / 2, H / 2 + 12);
+  ctx.font = font(14, 400);
+  ctx.fillStyle = 'rgba(150,182,216,.6)';
+  ctx.fillText('分镜由大模型编排 · 画面在本机渲染 · 含配乐与字幕', W / 2, H / 2 + 52);
+  ctx.restore();
 })();
 </script>
 </body>
