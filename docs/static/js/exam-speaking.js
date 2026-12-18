@@ -404,7 +404,7 @@
           setState('待补充文本', 'is-violet');
         } else if (error.code === 'AI_NOT_CONFIGURED') {
           var action = canConfigure
-            ? '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam/settings">去配置 AI 服务</a>'
+            ? '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam.html-settings.html">去配置 AI 服务</a>'
             : '<span class="exam-tag">请联系管理员完成配置</span>';
           resultBox.innerHTML = '<div class="exam-notice is-error"><p>' + esc(error.message) + '</p>' + action + '</div>';
           setState('未配置');
@@ -469,7 +469,7 @@
         '<ul class="exam-meta-chips">' + chips.map(function (text) { return '<li>' + text + '</li>'; }).join('') + '</ul>' +
         '<div class="exam-btn-row" style="margin-top:16px">' +
           '<button type="button" class="exam-btn exam-btn-primary" data-speak-again>再测一次</button>' +
-          '<a class="exam-btn exam-btn-ghost" href="/exam">返回考试中心</a>' +
+          '<a class="exam-btn exam-btn-ghost" href="/exam.html">返回考试中心</a>' +
         '</div>' +
       '</div>';
 

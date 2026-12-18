@@ -14,15 +14,15 @@
   var countNodes = main.querySelectorAll('[data-overview-count]');
 
   var TYPE_META = {
-    paper: { label: '智能命题', className: '', href: '/exam/paper' },
-    grading: { label: '智能批改', className: 'is-grade', href: '/exam/analytics' },
-    speaking: { label: '口语测评', className: 'is-speaking', href: '/exam/speaking' },
-    video: { label: '讲解视频', className: 'is-video', href: '/exam/video' }
+    paper: { label: '智能命题', className: '', href: '/exam.html-paper.html' },
+    grading: { label: '智能批改', className: 'is-grade', href: '/exam.html-analytics.html' },
+    speaking: { label: '口语测评', className: 'is-speaking', href: '/exam.html-speaking.html' },
+    video: { label: '讲解视频', className: 'is-video', href: '/studio.html' }
   };
 
   function configAction() {
     if (canConfigure) {
-      return '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam/settings">去配置</a>';
+      return '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam.html-settings.html">去配置</a>';
     }
     return '<span class="exam-tag">请联系管理员配置</span>';
   }
@@ -42,8 +42,8 @@
         '</dl>' +
         '<p class="exam-status-note exam-muted">AI 服务已就绪，可直接开始命题、批改与口语测评。</p>' +
         '<div class="exam-btn-row">' +
-          (canConfigure ? '<a class="exam-btn exam-btn-ghost exam-btn-sm" href="/exam/settings">调整配置</a>' : '') +
-          '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam/paper">开始命题</a>' +
+          (canConfigure ? '<a class="exam-btn exam-btn-ghost exam-btn-sm" href="/exam.html-settings.html">调整配置</a>' : '') +
+          '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam.html-paper.html">开始命题</a>' +
         '</div>';
     } else {
       rows =
@@ -116,7 +116,7 @@
         '<div class="exam-empty" style="border:0;background:transparent;padding:26px 12px">' +
           '<h3>暂无历史任务</h3>' +
           '<p>从智能命题开始，生成的试卷与批改记录会自动出现在这里。</p>' +
-          '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam/paper">生成第一套试卷</a>' +
+          '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam.html-paper.html">生成第一套试卷</a>' +
         '</div>';
       return;
     }

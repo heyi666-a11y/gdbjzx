@@ -175,7 +175,7 @@
     } catch (error) {
       /* 忽略登出失败，仍回到登录页 */
     }
-    window.location.href = '/login';
+    window.location.href = '/login.html';
   }
 
   document.addEventListener('click', function (event) {

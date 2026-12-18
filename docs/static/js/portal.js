@@ -246,7 +246,7 @@
         var base = lan.length ? lan[0] : urls.local;
         if (!base) throw new Error('NO_BASE');
 
-        currentUrl = base.replace(/\/+$/, '') + '/m';
+        currentUrl = base.replace(/\/+$/, '') + '/mobile.html';
         if (urlInput) urlInput.value = currentUrl;
 
         if (image) {

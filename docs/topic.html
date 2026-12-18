@@ -40,6 +40,7 @@ XMLHttpRequest.prototype.send=function(){
 };
 })();
 </script>
+  <script src="/static/js/ai-bridge.js"></script>
 </head>
 <body class="page-portal">
 
@@ -176,7 +177,7 @@ XMLHttpRequest.prototype.send=function(){
           <p class="page-lead">面向中小学食堂、小卖部等高频小额消费场景，以“家长远程授权 + 双密语校验 + 时空围栏”替代手机扫码与人脸识别，学生不带设备也能完成消费，学校全程可查、可管、可追溯。</p>
           <div class="btn-row topic-hero-actions">
             <a class="btn btn-primary" href="/system.html">进入系统演示</a>
-            <a class="btn btn-ghost" href="/login?role=parent">家长授权体验</a>
+            <a class="btn btn-ghost" href="/login.html?role=parent">家长授权体验</a>
             <a class="btn btn-ghost" href="/mobile.html">手机版入口</a>
           </div>
           <p class="topic-demo-note">本页政策文件均链接广东省教育厅等官网原文；试点学校名单与统计数据为赛事演示数据。</p>
@@ -329,16 +330,16 @@ XMLHttpRequest.prototype.send=function(){
           <li><a href="/system.html">省教育厅调研组察看校园授权消费演示环境</a><time datetime="2026-12-03">2026-12-03</time></li>
           <li><a href="#pilot-schools">首批试点学校名单公布，32 所学校入选</a><time datetime="2026-11-28">2026-11-28</time></li>
           <li><a href="/system.html">“双密语”安全测评完成：7 类攻击全部拦截</a><time datetime="2026-11-20">2026-11-20</time></li>
-          <li><a href="/login?role=parent">家长授权服务上线手机版，可远程查看与撤销</a><time datetime="2026-11-12">2026-11-12</time></li>
+          <li><a href="/login.html?role=parent">家长授权服务上线手机版，可远程查看与撤销</a><time datetime="2026-11-12">2026-11-12</time></li>
           <li><a href="/policy.html">校园消费数据最小化采集规范开始征求意见</a><time datetime="2026-11-05">2026-11-05</time></li>
         </ul>
         <aside class="news-side-card">
           <h3>演示入口</h3>
           <p>选择家长、商户或学校身份，即可分别体验三个角色。</p>
           <ul class="entry-list">
-            <li><a href="/login?role=parent"><strong>家长</strong><span>授权、撤销、查看记录</span></a></li>
-            <li><a href="/login?role=merchant"><strong>商户</strong><span>场景码、核销、失败提示</span></a></li>
-            <li><a href="/login?role=admin"><strong>学校管理员</strong><span>看板、拦截、安全演练</span></a></li>
+            <li><a href="/login.html?role=parent"><strong>家长</strong><span>授权、撤销、查看记录</span></a></li>
+            <li><a href="/login.html?role=merchant"><strong>商户</strong><span>场景码、核销、失败提示</span></a></li>
+            <li><a href="/login.html?role=admin"><strong>学校管理员</strong><span>看板、拦截、安全演练</span></a></li>
           </ul>
           <p class="entry-hint">免登录演示，选择身份即可进入</p>
         </aside>
@@ -414,9 +415,9 @@ XMLHttpRequest.prototype.send=function(){
   <section class="portal-section section-alt">
     <div class="container">
       <div class="topic-service-grid">
-        <a class="topic-service" href="/login?role=parent"><span class="ts-num">01</span><h3>家长授权端</h3><p>创建授权、设定额度与围栏、查看今日密语、随时撤销。</p><span class="ts-link">进入演示 →</span></a>
-        <a class="topic-service" href="/login?role=merchant"><span class="ts-num">02</span><h3>商户核销端</h3><p>60 秒场景密语、双码校验、金额限制与拦截提示。</p><span class="ts-link">进入演示 →</span></a>
-        <a class="topic-service" href="/login?role=admin"><span class="ts-num">03</span><h3>学校管理端</h3><p>实时看板、趋势分析、拦截告警与安全演练。</p><span class="ts-link">进入演示 →</span></a>
+        <a class="topic-service" href="/login.html?role=parent"><span class="ts-num">01</span><h3>家长授权端</h3><p>创建授权、设定额度与围栏、查看今日密语、随时撤销。</p><span class="ts-link">进入演示 →</span></a>
+        <a class="topic-service" href="/login.html?role=merchant"><span class="ts-num">02</span><h3>商户核销端</h3><p>60 秒场景密语、双码校验、金额限制与拦截提示。</p><span class="ts-link">进入演示 →</span></a>
+        <a class="topic-service" href="/login.html?role=admin"><span class="ts-num">03</span><h3>学校管理端</h3><p>实时看板、趋势分析、拦截告警与安全演练。</p><span class="ts-link">进入演示 →</span></a>
         <a class="topic-service" href="/mobile.html"><span class="ts-num">04</span><h3>手机版</h3><p>扫码打开移动端，家长与校方随时查看，支持添加到主屏幕。</p><span class="ts-link">打开手机版 →</span></a>
       </div>
       <div class="policy-callout">
@@ -451,9 +452,9 @@ XMLHttpRequest.prototype.send=function(){
         <h3>系统入口</h3>
         <ul>
           <li><a href="/system.html">系统主展示页</a></li>
-          <li><a href="/login?role=parent">家长授权</a></li>
-          <li><a href="/login?role=merchant">商户核销</a></li>
-          <li><a href="/login?role=admin">学校监管</a></li>
+          <li><a href="/login.html?role=parent">家长授权</a></li>
+          <li><a href="/login.html?role=merchant">商户核销</a></li>
+          <li><a href="/login.html?role=admin">学校监管</a></li>
         </ul>
       </div>
       <div class="foot-col">

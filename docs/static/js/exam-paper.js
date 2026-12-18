@@ -313,7 +313,7 @@
 
   function configNotice(message) {
     var action = canConfigure
-      ? '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam/settings">去配置 AI 服务</a>'
+      ? '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam.html-settings.html">去配置 AI 服务</a>'
       : '<span class="exam-tag">请联系管理员完成配置</span>';
     return '<div class="exam-notice is-error">' +
       '<p>' + esc(message || 'AI 服务尚未配置，无法生成试卷。') + '</p>' + action + '</div>';
@@ -397,7 +397,7 @@
           '</div>' +
         '</header>' +
         (meta.fallback
-          ? '<div class="exam-notice" style="margin:18px 0 0"><p>本次使用本地演示题库生成标准样卷。在“AI 设置”中填写 API Key 后，将自动切换为大模型命题。</p><a class="exam-btn exam-btn-ghost exam-btn-sm" href="/exam/settings">填写 API Key</a></div>'
+          ? '<div class="exam-notice" style="margin:18px 0 0"><p>本次使用本地演示题库生成标准样卷。在“AI 设置”中填写 API Key 后，将自动切换为大模型命题。</p><a class="exam-btn exam-btn-ghost exam-btn-sm" href="/exam.html-settings.html">填写 API Key</a></div>'
           : '') +
         '<ul class="exam-meta-chips">' + chips +
           '<li>试卷编号 <b>' + esc(data.paperId || '—') + '</b></li>' +
@@ -405,9 +405,9 @@
         '<ol class="exam-question-list">' + questionsHtml + '</ol>' +
         '<div class="exam-btn-row exam-toolbar" style="margin-top:20px">' +
           '<button type="button" class="exam-btn exam-btn-primary" data-print>打印 / 导出 PDF</button>' +
-          '<a class="exam-btn exam-btn-primary" href="/exam/video?paperId=' + encodeURIComponent(data.paperId || '') + '">生成讲解视频</a>' +
+          '<a class="exam-btn exam-btn-primary" href="/studio.html?paperId=' + encodeURIComponent(data.paperId || '') + '">生成讲解视频</a>' +
           '<button type="button" class="exam-btn exam-btn-ghost" data-regenerate>重新生成</button>' +
-          '<a class="exam-btn exam-btn-ghost" href="/exam/grade">去批改这套试卷</a>' +
+          '<a class="exam-btn exam-btn-ghost" href="/exam.html-grade.html">去批改这套试卷</a>' +
         '</div>' +
         '<p class="exam-form-hint" style="margin-top:12px">试卷已自动保存到历史任务（编号 ' +
           esc(data.paperId || '—') + '），可在智能批改中选择，无需再次复制。</p>' +

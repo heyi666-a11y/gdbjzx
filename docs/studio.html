@@ -208,7 +208,7 @@
           <div class="switches">
             <label><input type="checkbox" id="subtitle" checked> 字幕</label>
             <label><input type="checkbox" id="music" checked> 配乐</label>
-            <label><input type="checkbox" id="speech"> 语音讲解</label>
+            <label><input type="checkbox" id="speech" checked> 语音讲解</label>
           </div>
         </div>
       </div>
@@ -226,7 +226,7 @@
   <div class="steps-row">
     <div class="mini"><b>01 / 分镜</b><p>按教研结构拆解知识点，控制每幕节奏与讲解长度。</p></div>
     <div class="mini"><b>02 / 渲染</b><p>浏览器逐帧绘制画面，保留清晰文字与稳定版式。</p></div>
-    <div class="mini"><b>03 / 成片</b><p>叠加配乐与字幕，导出可放映的短视频文件。</p></div>
+    <div class="mini"><b>03 / 成片</b><p>叠加字幕、配乐与语音讲解，导出可直接放映的短视频。</p></div>
   </div>
 
   <footer>
@@ -520,6 +520,17 @@
   }
 
   /* ---------- 字幕：克制的细线样式 ---------- */
+  /* 旁白较长时按进度分页，保证每一页都能在两行内读完 */
+  var SUB_PAGE = 44;
+  function subtitlePage(text, local, duration) {
+    var value = String(text || '');
+    if (value.length <= SUB_PAGE) return value;
+    var total = Math.max(0.001, Number(duration) || 1);
+    var pages = Math.ceil(value.length / SUB_PAGE);
+    var index = Math.min(pages - 1, Math.floor((Math.max(0, local) / total) * pages));
+    return value.slice(index * SUB_PAGE, index * SUB_PAGE + SUB_PAGE);
+  }
+
   function drawSubtitle(text) {
     if (!text) return;
     ctx.save();
@@ -789,7 +800,7 @@
     else drawBulletsScene(scene, info.local, appearance);
 
     var withSub = options && typeof options.subtitle === 'boolean' ? options.subtitle : subtitleInput.checked;
-    if (withSub) drawSubtitle(scene.narration);
+    if (withSub) drawSubtitle(subtitlePage(scene.narration, info.local, duration));
     drawProgress(gt);
   }
 
@@ -877,22 +888,33 @@
   }
 
   /* ---------- 语音 ---------- */
-  function speak(index) {
-    if (!speechInput.checked || !script || !('speechSynthesis' in window)) return;
-    if (spokenScene === index) return;
-    spokenScene = index;
-    var scene = script.scenes[index];
-    if (!scene || !scene.narration) return;
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(scene.narration);
+  function zhVoice() {
     var voices = window.speechSynthesis.getVoices() || [];
     var zh = voices.filter(function (v) { return /^zh/i.test(v.lang || ''); });
-    if (zh.length) u.voice = zh[0];
+    return zh[0] || null;
+  }
+  function speak(index, restart) {
+    if (!speechInput.checked || !script || !('speechSynthesis' in window)) return;
+    if (spokenScene === index && !restart) return;
+    spokenScene = index;
+    var scene = script.scenes[index];
+    var line = scene && (scene.narration || scene.heading);
+    if (!line) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(line);
+    var voice = zhVoice();
+    if (voice) u.voice = voice;
     u.lang = 'zh-CN';
-    u.rate = 1.02;
+    u.rate = 1.05;
     u.pitch = 0.98;
-    u.volume = 0.9;
+    u.volume = 1;
     window.speechSynthesis.speak(u);
+  }
+  /* 语音列表在部分浏览器中是异步加载的，加载完成后重试当前幕 */
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = function () {
+      if (playing && !spokenScene) speak(locate(time).index, true);
+    };
   }
 
   /* ---------- 播放 ---------- */
@@ -1027,13 +1049,19 @@
     var scenes = Array.isArray(raw.scenes) ? raw.scenes : [];
     var clean = scenes.slice(0, 9).map(function (s) {
       var type = ['title', 'bullets', 'steps', 'formula'].indexOf(s.type) >= 0 ? s.type : 'bullets';
+      var heading = String(s.heading || '').slice(0, 60);
+      /* 旁白为空时用标题兜底，保证字幕与语音始终有内容 */
+      var narration = String(s.narration || heading || '').slice(0, 150);
+      /* 中文旁白约每秒 4.4 字：按字数给足朗读时间，避免下一幕把语音打断 */
+      var needed = Math.ceil(narration.length / 4.4) + 1;
+      var given = Math.round(Number(s.duration) || 0);
       return {
         type: type,
-        heading: String(s.heading || '').slice(0, 60),
+        heading: heading,
         bullets: Array.isArray(s.bullets) ? s.bullets.map(function (x) { return String(x).slice(0, 40); }).slice(0, 4) : [],
         formula: String(s.formula || '').slice(0, 80),
-        narration: String(s.narration || '').slice(0, 180),
-        duration: Math.min(11, Math.max(5, Math.round(Number(s.duration) || 8)))
+        narration: narration,
+        duration: Math.min(20, Math.max(6, Math.max(given, needed)))
       };
     }).filter(function (s) { return s.heading; });
     if (!clean.length) throw new Error('模型没有返回有效分镜');
@@ -1101,7 +1129,27 @@
     return base + '.' + ext;
   }
 
-  function record(withMusic) {
+  /* 浏览器朗读的语音不在 Web Audio 图里，只能通过共享“标签页音频”进入录制流 */
+  function captureTabAudio() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return Promise.resolve(null);
+    return navigator.mediaDevices.getDisplayMedia({
+      video: { width: 320, height: 180 },
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      preferCurrentTab: true,
+      selfBrowserSurface: 'include',
+      systemAudio: 'exclude'
+    }).then(function (stream) {
+      var audio = stream.getAudioTracks();
+      stream.getVideoTracks().forEach(function (track) { track.stop(); });
+      if (!audio.length) {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+        return null;
+      }
+      return { stream: stream, tracks: audio };
+    }).catch(function () { return null; });
+  }
+
+  function record(withMusic, withSpeech) {
     return new Promise(function (resolve, reject) {
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
         reject(new Error('当前浏览器不支持录制导出，请使用最新版 Chrome / Edge'));
@@ -1113,39 +1161,58 @@
         if (MediaRecorder.isTypeSupported(types[i])) { mime = types[i]; break; }
       }
       if (!mime) { reject(new Error('浏览器不支持视频编码')); return; }
+      var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
 
-      var stream = canvas.captureStream(FPS);
-      if (withMusic) {
-        ensureAudio();
-        if (music.dest) {
-          music.dest.stream.getAudioTracks().forEach(function (track) { stream.addTrack(track); });
+      var ready = withSpeech ? captureTabAudio() : Promise.resolve(null);
+      ready.then(function (tabAudio) {
+        if (withSpeech && !tabAudio) {
+          setStatus('未取得标签页音频：本次导出只含字幕与配乐');
         }
-      }
-      var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
-      var chunks = [];
-      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        if (withMusic) stopMusic(0.3);
-        var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
-        download(new Blob(chunks, { type: mime.split(';')[0] }), fileName(ext));
-        resolve(ext);
-      };
-      rec.onerror = function (e) { reject(e.error || new Error('录制失败')); };
 
-      if (withMusic) startMusic();
-      rec.start(250);
+        var stream = canvas.captureStream(FPS);
+        if (withMusic) {
+          ensureAudio();
+          if (music.dest) {
+            music.dest.stream.getAudioTracks().forEach(function (track) { stream.addTrack(track); });
+          }
+        }
+        if (tabAudio) {
+          tabAudio.tracks.forEach(function (track) { stream.addTrack(track); });
+        }
 
-      var total = totalDuration();
-      var t0 = performance.now();
-      function frame(now) {
-        var elapsed = Math.min(total, (now - t0) / 1000);
-        drawAt(elapsed, { subtitle: true });
-        setStatus('录制中 ' + Math.round((total ? elapsed / total : 1) * 100) + '%');
-        if (elapsed < total) window.requestAnimationFrame(frame);
-        else window.setTimeout(function () { rec.stop(); }, 320);
-      }
-      window.requestAnimationFrame(frame);
+        var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
+        var chunks = [];
+        var timer = 0;
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function () {
+          if (timer) { window.clearInterval(timer); timer = 0; }
+          stream.getTracks().forEach(function (track) { track.stop(); });
+          if (tabAudio) tabAudio.stream.getTracks().forEach(function (track) { track.stop(); });
+          if (withMusic) stopMusic(0.3);
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          download(new Blob(chunks, { type: mime.split(';')[0] }), fileName(ext));
+          resolve(ext);
+        };
+        rec.onerror = function (e) { reject(e.error || new Error('录制失败')); };
+
+        if (withMusic) startMusic();
+        spokenScene = -1;
+        rec.start(250);
+
+        var total = totalDuration();
+        var t0 = performance.now();
+        timer = window.setInterval(function () {
+          var elapsed = Math.min(total, (performance.now() - t0) / 1000);
+          drawAt(elapsed, { subtitle: true });
+          if (withSpeech) speak(locate(elapsed).index);
+          setStatus('录制中 ' + Math.round((total ? elapsed / total : 1) * 100) + '% · 请保持本标签页在前台');
+          if (elapsed >= total) {
+            window.clearInterval(timer);
+            timer = 0;
+            window.setTimeout(function () { if (rec.state !== 'inactive') rec.stop(); }, 420);
+          }
+        }, Math.round(1000 / FPS));
+      }).catch(reject);
     });
   }
 
@@ -1156,8 +1223,9 @@
     exportBtn.disabled = true;
     setStatus('准备导出…');
     try {
-      var ext = await record(musicInput.checked);
-      setStatus('已导出 ' + ext.toUpperCase() + '（含字幕' + (musicInput.checked ? '与配乐' : '') + '）', 'ok');
+      var ext = await record(musicInput.checked, speechInput.checked);
+      setStatus('已导出 ' + ext.toUpperCase() + '（含字幕' +
+        (musicInput.checked ? '与配乐' : '') + (speechInput.checked ? '，语音讲解已录入' : '') + '）', 'ok');
       toast('短片已导出');
     } catch (err) {
       setStatus(err.message || '导出失败', 'err');

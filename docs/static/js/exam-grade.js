@@ -53,7 +53,7 @@
         paperSelect.innerHTML = '<option value="">暂无历史试卷</option>';
         paperSelect.disabled = true;
         if (paperHint) {
-          paperHint.innerHTML = '还没有可用试卷，请先到 <a href="/exam/paper">智能命题</a> 生成一套试卷。';
+          paperHint.innerHTML = '还没有可用试卷，请先到 <a href="/exam.html-paper.html">智能命题</a> 生成一套试卷。';
         }
         setState('缺少试卷');
         return;
@@ -262,7 +262,7 @@
     }).catch(function (error) {
       if (error.code === 'AI_NOT_CONFIGURED') {
         var action = canConfigure
-          ? '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam/settings">去配置 AI 服务</a>'
+          ? '<a class="exam-btn exam-btn-primary exam-btn-sm" href="/exam.html-settings.html">去配置 AI 服务</a>'
           : '<span class="exam-tag">请联系管理员完成配置</span>';
         resultBox.innerHTML = '<div class="exam-notice is-error"><p>' + esc(error.message) + '</p>' + action + '</div>';
       } else {
@@ -339,7 +339,7 @@
         warning +
         '<div style="margin-top:18px">' + studentHtml + '</div>' +
         '<div class="exam-btn-row" style="margin-top:18px">' +
-          '<a class="exam-btn exam-btn-primary" href="/exam/analytics">查看学情分析</a>' +
+          '<a class="exam-btn exam-btn-primary" href="/exam.html-analytics.html">查看学情分析</a>' +
           '<button type="button" class="exam-btn exam-btn-ghost" data-grade-again>继续批改</button>' +
         '</div>' +
         '<p class="exam-form-hint" style="margin-top:12px">结果已写入历史记录（编号 ' + esc(data.gradingId || '—') + '），可在学情分析中查看趋势。</p>' +
