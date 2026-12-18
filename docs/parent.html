@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>家长工作台 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=20261210b">
+
+  <link rel="stylesheet" href="/vendor/leaflet-draw/leaflet.draw.css?v=20261210b">
+
+  <link rel="stylesheet" href="/static/css/app.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-app">
+
+<header class="app-header">
+  <div class="container app-header-inner">
+    <div class="app-header-left">
+      <a class="app-home-link" href="/index.html" aria-label="返回门户首页">门户首页</a>
+      <div class="app-brand">
+        <span class="app-brand-mark" aria-hidden="true">粤</span>
+        <h1 class="app-title">家长工作台</h1>
+      </div>
+      <span class="app-demo-flag">赛事演示原型 · 数据虚构</span>
+    </div>
+    <div class="app-header-right">
+      
+        <span class="app-user">
+          家长01
+          <span class="app-role-tag">家长</span>
+        </span>
+      
+      <a class="app-link" href="/mobile.html">手机版</a>
+      <a class="app-link" href="#" data-logout>退出</a>
+    </div>
+  </div>
+</header>
+
+
+<div class="container app-shell">
+  <aside class="app-side">
+    <p class="side-title">家长工作台</p>
+    <p class="side-note">专利模块 · 附加演示</p>
+    <nav class="side-nav" aria-label="家长端导航">
+      <button type="button" class="side-nav-btn is-active" data-nav="overview">
+        <span class="side-nav-icon" aria-hidden="true">概</span>概览
+      </button>
+      <button type="button" class="side-nav-btn" data-nav="create">
+        <span class="side-nav-icon" aria-hidden="true">建</span>新建授权
+      </button>
+      <button type="button" class="side-nav-btn" data-nav="transactions">
+        <span class="side-nav-icon" aria-hidden="true">记</span>交易记录
+      </button>
+    </nav>
+    <div class="side-foot">
+      <p class="side-user">当前账号：家长01</p>
+      <p class="side-note">赛事演示原型 · 非官方平台 · 数据均为虚构</p>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <section class="hero-card">
+      <span class="hero-pill">赛事演示原型 · 数据虚构</span>
+      <h1>你好，家长01，一起守护孩子的校园消费</h1>
+      <p class="hero-sub">个人密语 + 动态场景密语，孩子无需携带手机也能在校内授权消费。</p>
+      <div class="hero-meta">
+        <span>生效授权：<strong id="summary-active">--</strong> 个</span>
+        <span>剩余总额度：<strong id="summary-remaining">--</strong></span>
+        <span>今日密语仅在创建或重置后显示</span>
+      </div>
+    </section>
+
+    <section class="view-panel" data-panel="overview">
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>授权会话</h2>
+            <p class="section-desc">查看额度、有效期与今日密语，可随时撤销或重置密语。</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="refresh-sessions">刷新</button>
+            <button type="button" class="btn btn-primary btn-sm" data-nav-target="create">新建授权</button>
+          </div>
+        </div>
+        <div class="session-grid" id="session-list">
+          <p class="loading-line">正在加载授权会话…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" data-panel="create" hidden>
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>新建授权</h2>
+            <p class="section-desc">为孩子设定一次性或日额度授权，并在地图上画出可用围栏。</p>
+          </div>
+        </div>
+
+        <form class="form" id="new-session-form" novalidate>
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="field-label">学生别名</span>
+              <input id="f-alias" name="studentAlias" type="text" maxlength="20" placeholder="如：小北" autocomplete="off" required>
+              <span class="form-hint">仅用于演示，请勿填写真实姓名。</span>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">个人密语（4 位数字）</span>
+              <div class="input-group">
+                <input id="f-code" name="personalCode" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="例如 4821" autocomplete="new-password" required>
+                <button type="button" class="btn btn-ghost" data-toggle-code="f-code">显示</button>
+              </div>
+              <span class="form-hint">服务端仅保存哈希，不记录明文。</span>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">确认个人密语</span>
+              <div class="input-group">
+                <input id="f-code-confirm" name="personalCodeConfirm" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="再次输入 4 位密语" autocomplete="new-password" required>
+                <button type="button" class="btn btn-ghost" data-toggle-code="f-code-confirm">显示</button>
+              </div>
+              <span class="form-hint">请与上方密语保持一致。</span>
+            </label>
+
+            <div class="form-field">
+              <span class="field-label">有效期</span>
+              <div class="segmented" role="group" aria-label="有效期快捷选择">
+                <button type="button" data-validity="hour">1 小时</button>
+                <button type="button" data-validity="today" class="is-active">今日</button>
+                <button type="button" data-validity="custom">自定义</button>
+              </div>
+              <span class="form-hint">今日 = 从现在到当天 23:59。</span>
+            </div>
+
+            <div class="form-field span-2">
+              <div class="form-grid">
+                <label class="form-field">
+                  <span class="field-label">开始时间</span>
+                  <input id="f-valid-from" name="validFrom" type="datetime-local" step="60" required>
+                </label>
+                <label class="form-field">
+                  <span class="field-label">结束时间</span>
+                  <input id="f-valid-to" name="validTo" type="datetime-local" step="60" required>
+                </label>
+              </div>
+            </div>
+
+            <label class="form-field">
+              <span class="field-label">单笔限额（元）</span>
+              <input id="f-per-tx" name="perTxLimit" type="number" min="0.01" max="10000" step="0.01" value="20" inputmode="decimal" required>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">总额度（元）</span>
+              <input id="f-total" name="totalLimit" type="number" min="0.01" max="100000" step="0.01" value="50" inputmode="decimal" required>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">最大笔数</span>
+              <input id="f-max-tx" name="maxTx" type="number" min="1" max="100" step="1" value="5" inputmode="numeric" required>
+              <span class="form-hint">设为 1 即为一次性授权。</span>
+            </label>
+
+            <div class="form-field span-2">
+              <span class="field-label">授权围栏（多边形，至少 4 个顶点）</span>
+              <div class="map-card">
+                <div class="map-toolbar">
+                  <button type="button" class="btn btn-primary btn-sm" data-map-demo>使用北江中学演示围栏</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-map-clear>清除围栏</button>
+                  <span class="form-hint">点击地图左上角的多边形工具开始绘制；列表按 [纬度, 经度] 显示。</span>
+                </div>
+                <div class="map-canvas" id="fence-map">
+                  <div class="map-tip" id="map-tip">地图加载中…</div>
+                </div>
+                <div class="polygon-info">
+                  <span>已选顶点：<strong id="polygon-count">0</strong> 个</span>
+                  <span class="muted">提交为 GeoJSON Polygon（[经度, 纬度]，首尾闭合）</span>
+                </div>
+                <ul class="coord-list" id="polygon-coords"></ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-alert" id="new-session-error" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-session">创建授权</button>
+            <button type="reset" class="btn btn-ghost" id="reset-session-form">清空表单</button>
+            <span class="form-hint">创建成功后，今日密语只显示一次，请及时告知孩子。</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="view-panel" data-panel="transactions" hidden>
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>交易记录</h2>
+            <p class="section-desc">仅显示本人授权会话产生的核销记录，最多 100 条。</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="refresh-transactions">刷新</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr>
+                <th class="nowrap">时间</th>
+                <th>学生</th>
+                <th>商户</th>
+                <th class="nowrap">金额</th>
+                <th class="nowrap">结果</th>
+                <th>失败原因</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-body">
+              <tr><td colspan="6" class="table-empty">正在加载交易记录…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="code-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="code-modal-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="code-modal-title">今日密语</h2>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="code-modal-hint" id="code-modal-alias">请让孩子记住这 4 位密语，仅本次显示。</p>
+      <div class="code-modal-value" id="code-modal-value">----</div>
+      <p class="code-modal-hint">密语只保存在当前浏览器标签页，刷新后仍可查看；换设备需重置密语。</p>
+      <div class="code-modal-actions">
+        <button type="button" class="btn btn-primary" id="code-modal-copy">复制密语</button>
+        <button type="button" class="btn btn-ghost" data-modal-close>我已记录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+
+<script src="/vendor/leaflet-draw/leaflet.draw.js"></script>
+
+<script src="/static/js/parent.js?v=2"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

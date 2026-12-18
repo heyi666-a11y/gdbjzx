@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>家长 · 手机版 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/mobile.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-mobile">
+
+
+<header class="m-header">
+  <div class="m-header-inner">
+    
+      <a class="m-icon-btn" href="/mobile.html" aria-label="返回手机版首页">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+    
+    <a class="m-brand" href="/mobile.html" aria-label="智考云枢手机版首页">
+      <svg class="m-brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="10" fill="#ffffff" opacity="0.16"></rect>
+        <path d="M12 24 L20 11 L28 24 Z" fill="#ffffff"></path>
+        <circle cx="20" cy="27.5" r="3.2" fill="#ffd7de"></circle>
+      </svg>
+      <span class="m-brand-text">
+        <strong>智考云枢</strong>
+        <small>智能命题与测评平台 · 家长 · 手机版</small>
+      </span>
+    </a>
+    <div class="m-header-actions">
+      
+        <a class="m-icon-btn" href="/parent.html" aria-label="桌面工作台">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </a>
+        <button class="m-icon-btn" type="button" data-logout aria-label="退出登录">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
+        </button>
+      
+    </div>
+  </div>
+</header>
+<nav class="m-tabbar" aria-label="手机版底部导航">
+  <a class="m-tab" href="/mobile.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 10v9h12v-9"/></svg>
+    <span>首页</span>
+  </a>
+  <a class="m-tab is-active" href="/mobile-parent.html" aria-current=&#34;page&#34;>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+    <span>家长</span>
+  </a>
+  <a class="m-tab" href="/mobile-merchant.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-4h13L20 9"/><path d="M5 9v10h14V9"/><path d="M9 19v-5h6v5"/></svg>
+    <span>商户</span>
+  </a>
+  <a class="m-tab" href="/m#account">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="2.8"/><path d="M6.8 18.4c1.1-2 3-3.1 5.2-3.1s4.1 1.1 5.2 3.1"/></svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+<main class="mobile-main">
+  <section class="m-panel" aria-labelledby="parent-sessions-title">
+    <div class="m-section-head">
+      <h2 class="m-section-title" id="parent-sessions-title">我的授权</h2>
+      <button class="m-icon-btn m-icon-btn-sm" type="button" id="parent-refresh" aria-label="刷新授权与交易">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg>
+      </button>
+    </div>
+    <p class="m-hint">今日密语仅保存在本机浏览器；刷新后可继续查看，换手机或清除缓存后需重新重置。</p>
+    <div id="parent-sessions" class="m-session-list">
+      <p class="m-empty">正在加载授权…</p>
+    </div>
+  </section>
+
+  <section class="m-panel" aria-labelledby="parent-create-title">
+    <div class="m-section-head">
+      <h2 class="m-section-title" id="parent-create-title">新建授权</h2>
+      <span class="m-section-note">简化版</span>
+    </div>
+    <form id="parent-create-form" class="m-form" autocomplete="off">
+      <label class="m-field">
+        <span>学生别名</span>
+        <input class="m-input" name="studentAlias" maxlength="20" placeholder="如：小北" required>
+      </label>
+      <label class="m-field">
+        <span>4 位个人密语</span>
+        <input class="m-input m-code-input" name="personalCode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 位数字" required>
+      </label>
+      <div class="m-form-row">
+        <label class="m-field">
+          <span>单笔金额（元）</span>
+          <input class="m-input" name="amount" type="number" inputmode="decimal" min="0.01" max="500" step="0.01" value="10" required>
+        </label>
+        <label class="m-field">
+          <span>有效时长</span>
+          <select class="m-input" name="hours">
+            <option value="1">1 小时</option>
+            <option value="2" selected>2 小时</option>
+            <option value="4">4 小时</option>
+            <option value="8">8 小时</option>
+            <option value="24">24 小时</option>
+          </select>
+        </label>
+      </div>
+      <p class="m-hint">围栏固定为「北江中学演示围栏」；总额度按单笔金额 × 5 笔自动计算，单笔不超过 500 元。</p>
+      <button class="m-btn m-btn-primary m-btn-block" type="submit">创建授权</button>
+    </form>
+  </section>
+
+  <section class="m-panel" aria-labelledby="parent-tx-title">
+    <div class="m-section-head">
+      <h2 class="m-section-title" id="parent-tx-title">交易记录</h2>
+      <span class="m-section-note">最近 100 笔</span>
+    </div>
+    <ul id="parent-transactions" class="m-list">
+      <li class="m-empty">正在加载交易…</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/mobile.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

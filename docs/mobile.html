@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>手机版 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/mobile.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-mobile">
+
+
+<header class="m-header">
+  <div class="m-header-inner">
+    
+    <a class="m-brand" href="/mobile.html" aria-label="智考云枢手机版首页">
+      <svg class="m-brand-mark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="10" fill="#ffffff" opacity="0.16"></rect>
+        <path d="M12 24 L20 11 L28 24 Z" fill="#ffffff"></path>
+        <circle cx="20" cy="27.5" r="3.2" fill="#ffd7de"></circle>
+      </svg>
+      <span class="m-brand-text">
+        <strong>智考云枢</strong>
+        <small>智能命题与测评平台 · 手机版</small>
+      </span>
+    </a>
+    <div class="m-header-actions">
+      
+        <a class="m-login-link" href="/login?next=%2Fm">登录</a>
+      
+    </div>
+  </div>
+</header>
+<nav class="m-tabbar" aria-label="手机版底部导航">
+  <a class="m-tab is-active" href="/mobile.html" aria-current=&#34;page&#34;>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 10v9h12v-9"/></svg>
+    <span>首页</span>
+  </a>
+  <a class="m-tab" href="/mobile-parent.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+    <span>家长</span>
+  </a>
+  <a class="m-tab" href="/mobile-merchant.html">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-4h13L20 9"/><path d="M5 9v10h14V9"/><path d="M9 19v-5h6v5"/></svg>
+    <span>商户</span>
+  </a>
+  <a class="m-tab" href="/m#account">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="2.8"/><path d="M6.8 18.4c1.1-2 3-3.1 5.2-3.1s4.1 1.1 5.2 3.1"/></svg>
+    <span>我的</span>
+  </a>
+</nav>
+
+<main class="mobile-main">
+  <section class="m-hero">
+    <div class="m-hero-top">
+      <span class="m-tag">第42届韶关市青少年科技创新大赛</span>
+      <span class="m-tag m-tag-ghost">专利模块 · 附加演示</span>
+    </div>
+    <h1 class="m-hero-title">无手机校园</h1>
+    <p class="m-hero-sub">家长远程授权 · 学生说密语消费 · 商户终端核销 · 学校实时监管</p>
+    <p class="m-hero-desc">用「个人密语 + 场景密语 + 动态围栏」替代学生手机支付，手机端可完成查看授权与现场核销。</p>
+    <div class="m-tag-row">
+      <span class="m-pill">双密语 2.0</span>
+      <span class="m-pill">多边形围栏</span>
+      <span class="m-pill">限额与时效</span>
+      <span class="m-pill">审计留痕</span>
+    </div>
+  </section>
+
+  <section class="m-panel" aria-labelledby="home-stats-title">
+    <div class="m-section-head">
+      <h2 class="m-section-title" id="home-stats-title">演示数据</h2>
+      <span class="m-section-note">实时统计</span>
+    </div>
+    <div class="m-stats" id="home-stats">
+      <div class="m-stat">
+        <span class="m-stat-value" data-stat="sessions">—</span>
+        <span class="m-stat-label">授权会话</span>
+      </div>
+      <div class="m-stat">
+        <span class="m-stat-value" data-stat="transactions">—</span>
+        <span class="m-stat-label">交易笔数</span>
+      </div>
+      <div class="m-stat">
+        <span class="m-stat-value" data-stat="blocked">—</span>
+        <span class="m-stat-label">拦截次数</span>
+      </div>
+      <div class="m-stat">
+        <span class="m-stat-value" data-stat="schools">—</span>
+        <span class="m-stat-label">演示学校</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="m-roles" aria-labelledby="home-roles-title">
+    <div class="m-section-head">
+      <h2 class="m-section-title" id="home-roles-title">选择角色</h2>
+      <span class="m-section-note">登录后使用</span>
+    </div>
+    <a class="m-role-card" href="/mobile-parent.html">
+      <span class="m-role-icon m-role-icon-blue" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+      </span>
+      <span class="m-role-body">
+        <strong>家长</strong>
+        <small>查看今日密语、剩余额度与交易，随时撤销授权</small>
+      </span>
+      <span class="m-role-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="m-role-card" href="/mobile-merchant.html">
+      <span class="m-role-icon m-role-icon-green" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4h13L20 9"/><path d="M5 9v10h14V9"/><path d="M9 19v-5h6v5"/></svg>
+      </span>
+      <span class="m-role-body">
+        <strong>商户</strong>
+        <small>手机现场核销：输入学生口述密语与金额</small>
+      </span>
+      <span class="m-role-arrow" aria-hidden="true">›</span>
+    </a>
+    <a class="m-role-card" href="/mobile-admin.html">
+      <span class="m-role-icon m-role-icon-red" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg>
+      </span>
+      <span class="m-role-body">
+        <strong>学校</strong>
+        <small>只读监管看板：会话、今日交易与告警</small>
+      </span>
+      <span class="m-role-arrow" aria-hidden="true">›</span>
+    </a>
+  </section>
+
+  <section class="m-panel m-enter" aria-labelledby="home-enter-title">
+    <h2 class="m-section-title" id="home-enter-title">进入系统</h2>
+    
+      <p class="m-enter-note">家长、商户、学校身份可在登录页直接切换。</p>
+      <a class="m-btn m-btn-primary m-btn-block" href="/login?next=%2Fm">进入工作台</a>
+      <a class="m-btn m-btn-ghost m-btn-block" href="/system.html">查看系统说明</a>
+    
+  </section>
+
+  <section class="m-panel" aria-labelledby="home-guide-title">
+    <h2 class="m-section-title" id="home-guide-title">手机版说明</h2>
+    <ol class="m-guide">
+      <li>手机与演示电脑需连接<strong>同一 Wi-Fi</strong>，扫描网页端“手机版”二维码，或输入局域网地址加 <code>/m</code>。</li>
+      <li>未登录时可浏览首页；家长、商户、学校功能需要切换对应身份。</li>
+      <li><strong>添加到主屏幕</strong>：iPhone 用 Safari「分享 → 添加到主屏幕」；Android 用 Chrome「菜单 → 安装应用 / 添加到主屏幕」。</li>
+      <li>本页面为移动优先 H5，仅提供最小 PWA 缓存，<strong>不提供 APK 下载</strong>。</li>
+    </ol>
+    <p class="m-hint">断网或离线时，已缓存的页面外壳仍可打开，但登录与核销等接口需要网络连接。</p>
+  </section>
+
+  <section class="m-panel m-account" id="account" aria-labelledby="home-account-title">
+    <div class="m-section-head">
+      <h2 class="m-section-title" id="home-account-title">我的</h2>
+      <span class="m-section-note">账号与声明</span>
+    </div>
+    
+      <p class="m-enter-note">尚未登录。登录后可在此查看账号信息并进入对应工作台。</p>
+      <a class="m-btn m-btn-primary m-btn-block" href="/login?next=%2Fm">前往登录</a>
+    
+    <p class="m-disclaimer">赛事演示原型 · 非官方平台 · 数据均为虚构。本页为第42届韶关市青少年科技创新大赛原创演示内容，未使用任何官方徽标与新闻素材。</p>
+  </section>
+</main>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/mobile.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>政策背景 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-portal">
+
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header gd-header">
+  <div class="gd-topbar">
+    <div class="container gd-topbar-inner">
+      <div class="gd-topbar-tools" role="group" aria-label="工具与快捷入口">
+        <span class="gd-demo-chip">赛事演示原型 · 非官方平台</span>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        <button type="button" class="gd-tool" data-contrast-toggle aria-pressed="false" title="切换高对比度显示">无障碍</button>
+        <button type="button" class="gd-tool" data-senior-toggle aria-pressed="false" title="切换大字号显示">长者版</button>
+        <button type="button" class="gd-tool" data-mobile-qr aria-haspopup="dialog" aria-controls="mobile-qr-modal">手机版</button>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        
+          <a class="gd-tool gd-tool-strong" href="/login.html">登录</a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="container gd-logo-row">
+    <a class="gd-logo" href="/index.html" aria-label="广东省教育厅网站 · 智考云枢首页">
+      <img src="/static/img/gd/logo.png" alt="广东省教育厅" width="352" height="74">
+      <span class="gd-brand-text">
+        <strong>智考云枢</strong>
+        <small>大模型驱动的全学科智能命题与测评平台</small>
+      </span>
+    </a>
+    <div class="gd-logo-side">
+      <a class="gd-system-entry" href="/exam.html">
+        <span class="gd-system-entry-tag">重点服务</span>
+        <span class="gd-system-entry-text">AI 智慧考试中心</span>
+      </a>
+      <form class="gd-search" action="/system.html" method="get" role="search" aria-label="站内搜索">
+        <input type="text" name="q" placeholder="请输入您想查询的内容" autocomplete="off" aria-label="搜索关键词">
+        <button type="submit" aria-label="搜索">
+          <img src="/static/img/gd/search.png" alt="" width="16" height="16">
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container gd-nav-row">
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开主导航">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-text">菜单</span>
+    </button>
+
+    <nav class="gd-nav main-nav" id="primary-nav" aria-label="主导航">
+      <button type="button" class="nav-close" data-nav-close aria-label="关闭主导航">× 关闭</button>
+      
+        <a href="/index.html">首页</a>
+      
+        <a href="/exam-paper.html">智能命题</a>
+      
+        <a href="/exam-grade.html">智能批改</a>
+      
+        <a href="/exam-speaking.html">口语测评</a>
+      
+        <a href="/exam-analytics.html">学情分析</a>
+      
+        <a href="/topic.html">专题专栏</a>
+      
+        <a href="/topic.html">消费系统<span class="gd-nav-tag">专利</span></a>
+      
+      <a class="gd-nav-highlight" href="/exam.html">智考云枢 · 进入平台</a>
+      <div class="nav-mobile-extra">
+        <button type="button" class="btn btn-ghost btn-sm" data-mobile-qr>手机版二维码</button>
+        <a class="btn btn-primary btn-sm" href="/login.html">进入工作台</a>
+      </div>
+    </nav>
+  </div>
+  <span class="header-accent" aria-hidden="true"></span>
+</header>
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+<div class="modal mobile-modal" id="mobile-qr-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-qr-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="mobile-qr-title">手机版 · 扫码访问</h2>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭手机版弹窗">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="mobile-modal-lead">用手机扫描下方二维码打开移动端，与电脑端共用同一套演示数据。</p>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <p class="qr-loading" data-qr-loading>正在生成二维码…</p>
+          <img data-qr-image alt="手机版访问地址二维码" width="220" height="220" hidden>
+        </div>
+        <div class="qr-side">
+          <label class="qr-url-label" for="mobile-url">局域网访问地址</label>
+          <input id="mobile-url" data-mobile-url readonly value="" placeholder="正在获取地址…">
+          <button type="button" class="btn btn-primary btn-sm" data-copy-mobile-url>复制链接</button>
+          <a class="qr-open-link" href="/mobile.html">在电脑上打开手机版页面</a>
+        </div>
+      </div>
+      <p class="qr-hint" data-qr-hint>正在检测局域网地址…</p>
+      <details class="qr-steps">
+        <summary>iPhone / iPad 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Safari 打开上方地址。</li>
+          <li>点击底部分享按钮，选择“添加到主屏幕”。</li>
+          <li>返回桌面即可像应用一样打开（最小 PWA，不提供 APK）。</li>
+        </ol>
+      </details>
+      <details class="qr-steps">
+        <summary>Android 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Chrome 等浏览器打开上方地址。</li>
+          <li>打开右上角菜单，选择“添加到主屏幕”或“安装应用”。</li>
+          <li>部分浏览器需在局域网内首次加载成功后才显示安装入口。</li>
+        </ol>
+      </details>
+      <p class="mobile-privacy">二维码仅编码本机局域网地址，不上传任何数据；演示结束后可关闭服务。</p>
+    </div>
+  </div>
+</div>
+
+<main id="main-content" class="portal-main portal-page">
+
+  <section class="page-hero page-hero-sm">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="/index.html">首页</a><span aria-hidden="true">/</span><span>政策背景</span>
+      </nav>
+      <p class="hero-kicker"><span>政策解读</span> 校园场景</p>
+      <h1>为什么需要“无手机”的校园消费</h1>
+      <p class="page-lead">手机管理、未成年人保护、校园消费数字化与留守儿童关爱，共同指向同一个问题：便利不应该以牺牲孩子的隐私与专注为代价。</p>
+      <p class="policy-source-note">本页仅引用政策名称与公开要点进行解读，不复制政策原文；具体条款以官方发布为准。</p>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="context-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">三个背景</p>
+          <h2 id="context-title">政策与现实的交汇点</h2>
+        </div>
+      </div>
+      <div class="context-grid">
+        <article class="context-card">
+          <span class="context-num">01</span>
+          <h3>中小学生手机管理</h3>
+          <p>教育部相关通知明确“有限带入校园、禁止带入课堂”，要求学校细化管理、提供必要通讯保障。管理越严格，学生在校的小额消费就越需要一条不依赖个人手机的通道。</p>
+          <ul>
+            <li>原则：有限带入、禁止入课堂</li>
+            <li>难点：食堂、小卖部仍需支付</li>
+            <li>启示：支付能力应与设备解耦</li>
+          </ul>
+        </article>
+        <article class="context-card">
+          <span class="context-num">02</span>
+          <h3>校园消费数字化</h3>
+          <p>校园一卡通、刷脸支付、手环支付快速普及，效率提升的同时也把生物特征、行踪与消费记录集中到少数系统里。数字化不等于无边界采集，最小必要应成为默认设计。</p>
+          <ul>
+            <li>便利：免排队、可对账</li>
+            <li>风险：人脸与轨迹长期留存</li>
+            <li>启示：能用密语就不采集生物特征</li>
+          </ul>
+        </article>
+        <article class="context-card">
+          <span class="context-num">03</span>
+          <h3>留守儿童与数字鸿沟</h3>
+          <p>外出务工家长需要远程支持孩子的生活，但转账看不到用途、地点与时间；部分家庭也难以负担额外的智能设备。授权消费应做到“远程可控、孩子零设备”。</p>
+          <ul>
+            <li>需求：远程授权与撤回</li>
+            <li>约束：不增加家庭设备负担</li>
+            <li>启示：以密语替代硬件</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt" aria-labelledby="timeline-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">政策脉络</p>
+          <h2 id="timeline-title">从近视防控到未成年人网络保护</h2>
+        </div>
+        <p class="section-side-note">按公开时间顺序整理，仅作背景说明</p>
+      </div>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-year">2018</span>
+          <div class="timeline-body">
+            <h3>《综合防控儿童青少年近视实施方案》</h3>
+            <p>强调控制电子产品使用、减轻用眼负担。减少不必要的屏幕接触，成为校园场景设计的重要约束。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2018</span>
+          <div class="timeline-body">
+            <h3>《教育信息化2.0行动计划》</h3>
+            <p>推动教育服务数字化、智能化。校园消费作为高频场景，被纳入数字化改造范围，也带来数据治理要求。</p>
+          </div>
+        </li>
+        <li class="timeline-item timeline-item-accent">
+          <span class="timeline-year">2021</span>
+          <div class="timeline-body">
+            <h3>《关于加强中小学生手机管理工作的通知》</h3>
+            <p>明确中小学生手机“有限带入校园、禁止带入课堂”，要求学校提供必要的通讯保障与细化管理措施。这是本项目最直接的政策背景。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2021</span>
+          <div class="timeline-body">
+            <h3>《中华人民共和国未成年人保护法》（修订后施行）</h3>
+            <p>设“网络保护”专章，强调处理未成年人个人信息应遵循最小必要、征得监护人同意等原则。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-year">2022</span>
+          <div class="timeline-body">
+            <h3>《中华人民共和国家庭教育促进法》</h3>
+            <p>明确家庭在未成年人成长中的主体责任，监护人对孩子的消费支持与行为引导需要有可执行的工具。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="mapping-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">政策到产品</p>
+          <h2 id="mapping-title">每一条要求，落到哪个设计</h2>
+        </div>
+      </div>
+      <div class="table-wrap policy-table-wrap">
+        <table class="table policy-table">
+          <thead>
+            <tr>
+              <th scope="col">政策要求（要点摘述）</th>
+              <th scope="col">本项目回应</th>
+              <th scope="col">可演示的验证点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>手机有限带入、禁止入课堂</td>
+              <td>消费不依赖学生个人手机，孩子只记 4 位密语</td>
+              <td>商户终端核销全程不需要学生设备</td>
+            </tr>
+            <tr>
+              <td>个人信息最小必要</td>
+              <td>不采集人脸、声纹、真实姓名；个人密语仅存哈希</td>
+              <td>数据库与日志中仅见掩码与哈希</td>
+            </tr>
+            <tr>
+              <td>监护人知情与同意</td>
+              <td>家长创建授权、设定额度与围栏，可随时撤销</td>
+              <td>撤销后立即返回 SESSION_REVOKED</td>
+            </tr>
+            <tr>
+              <td>校园消费可对账、可监管</td>
+              <td>学校看板呈现笔数、金额、成功率与拦截原因</td>
+              <td>管理端 7 日趋势与拦截分布</td>
+            </tr>
+            <tr>
+              <td>关爱留守儿童与数字弱势群体</td>
+              <td>远程授权、零额外硬件，降低家庭设备门槛</td>
+              <td>手机版家长端远程查看与撤销</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt">
+    <div class="container">
+      <div class="policy-callout">
+        <h2>边界说明</h2>
+        <p>本项目是赛事演示原型，不对任何政策的执行效果作出承诺，也不代表教育行政部门立场。页面中的政策名称仅用于说明设计背景，未复制政策原文；如与官方发布不一致，以官方文本为准。</p>
+        <p>系统使用虚拟积分，不接入真实资金与真实学生信息；所有学校、商户、交易与统计均为虚构演示数据。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/system.html">查看系统如何落地</a>
+          <a class="btn btn-ghost" href="/patent.html">阅读专利与查新</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-foot">
+    <div class="container portal-foot-grid">
+      <div class="foot-brand">
+        <p class="foot-brand-name">广东省教育厅网站</p>
+        <p class="foot-brand-desc">政策解读栏目用于说明“无手机校园”的设计背景，不构成政策解释。</p>
+        <p class="foot-brand-tag">赛事演示原型 · 非官方平台 · 数据均为虚构</p>
+      </div>
+      <div class="foot-col">
+        <h3>继续阅读</h3>
+        <ul>
+          <li><a href="/system.html">系统主展示页</a></li>
+          <li><a href="/patent.html">专利与查新</a></li>
+          <li><a href="/about.html">演示说明</a></li>
+          <li><a href="/index.html">返回首页</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>相关场景</h3>
+        <ul>
+          <li><a href="/login?role=parent">家长授权</a></li>
+          <li><a href="/login?role=merchant">商户核销</a></li>
+          <li><a href="/login?role=admin">学校监管</a></li>
+          <li><a href="/mobile.html">手机版</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>声明</h3>
+        <ul>
+          <li><a href="/about.html">数据虚构声明</a></li>
+          <li><a href="/about.html">已知局限</a></li>
+          <li><a href="/about.html">技术栈</a></li>
+          <li><a href="/login.html">登录</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container portal-foot-bottom">
+      <span>页面版式与标识仅用于赛事演示，不构成官方发布；数据与业务均为虚构</span>
+      <span>第42届韶关市青少年科技创新大赛 · 数学与计算机科学</span>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/portal.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

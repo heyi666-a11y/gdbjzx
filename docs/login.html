@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>登录 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-login">
+
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header gd-header">
+  <div class="gd-topbar">
+    <div class="container gd-topbar-inner">
+      <div class="gd-topbar-tools" role="group" aria-label="工具与快捷入口">
+        <span class="gd-demo-chip">赛事演示原型 · 非官方平台</span>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        <button type="button" class="gd-tool" data-contrast-toggle aria-pressed="false" title="切换高对比度显示">无障碍</button>
+        <button type="button" class="gd-tool" data-senior-toggle aria-pressed="false" title="切换大字号显示">长者版</button>
+        <button type="button" class="gd-tool" data-mobile-qr aria-haspopup="dialog" aria-controls="mobile-qr-modal">手机版</button>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        
+          <a class="gd-tool gd-tool-strong" href="/login.html">登录</a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="container gd-logo-row">
+    <a class="gd-logo" href="/index.html" aria-label="广东省教育厅网站 · 智考云枢首页">
+      <img src="/static/img/gd/logo.png" alt="广东省教育厅" width="352" height="74">
+      <span class="gd-brand-text">
+        <strong>智考云枢</strong>
+        <small>大模型驱动的全学科智能命题与测评平台</small>
+      </span>
+    </a>
+    <div class="gd-logo-side">
+      <a class="gd-system-entry" href="/exam.html">
+        <span class="gd-system-entry-tag">重点服务</span>
+        <span class="gd-system-entry-text">AI 智慧考试中心</span>
+      </a>
+      <form class="gd-search" action="/system.html" method="get" role="search" aria-label="站内搜索">
+        <input type="text" name="q" placeholder="请输入您想查询的内容" autocomplete="off" aria-label="搜索关键词">
+        <button type="submit" aria-label="搜索">
+          <img src="/static/img/gd/search.png" alt="" width="16" height="16">
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container gd-nav-row">
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开主导航">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-text">菜单</span>
+    </button>
+
+    <nav class="gd-nav main-nav" id="primary-nav" aria-label="主导航">
+      <button type="button" class="nav-close" data-nav-close aria-label="关闭主导航">× 关闭</button>
+      
+        <a href="/index.html">首页</a>
+      
+        <a href="/exam-paper.html">智能命题</a>
+      
+        <a href="/exam-grade.html">智能批改</a>
+      
+        <a href="/exam-speaking.html">口语测评</a>
+      
+        <a href="/exam-analytics.html">学情分析</a>
+      
+        <a href="/topic.html">专题专栏</a>
+      
+        <a href="/topic.html">消费系统<span class="gd-nav-tag">专利</span></a>
+      
+      <a class="gd-nav-highlight" href="/exam.html">智考云枢 · 进入平台</a>
+      <div class="nav-mobile-extra">
+        <button type="button" class="btn btn-ghost btn-sm" data-mobile-qr>手机版二维码</button>
+        <a class="btn btn-primary btn-sm" href="/login.html">进入工作台</a>
+      </div>
+    </nav>
+  </div>
+  <span class="header-accent" aria-hidden="true"></span>
+</header>
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+<div class="modal mobile-modal" id="mobile-qr-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-qr-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="mobile-qr-title">手机版 · 扫码访问</h2>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭手机版弹窗">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="mobile-modal-lead">用手机扫描下方二维码打开移动端，与电脑端共用同一套演示数据。</p>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <p class="qr-loading" data-qr-loading>正在生成二维码…</p>
+          <img data-qr-image alt="手机版访问地址二维码" width="220" height="220" hidden>
+        </div>
+        <div class="qr-side">
+          <label class="qr-url-label" for="mobile-url">局域网访问地址</label>
+          <input id="mobile-url" data-mobile-url readonly value="" placeholder="正在获取地址…">
+          <button type="button" class="btn btn-primary btn-sm" data-copy-mobile-url>复制链接</button>
+          <a class="qr-open-link" href="/mobile.html">在电脑上打开手机版页面</a>
+        </div>
+      </div>
+      <p class="qr-hint" data-qr-hint>正在检测局域网地址…</p>
+      <details class="qr-steps">
+        <summary>iPhone / iPad 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Safari 打开上方地址。</li>
+          <li>点击底部分享按钮，选择“添加到主屏幕”。</li>
+          <li>返回桌面即可像应用一样打开（最小 PWA，不提供 APK）。</li>
+        </ol>
+      </details>
+      <details class="qr-steps">
+        <summary>Android 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Chrome 等浏览器打开上方地址。</li>
+          <li>打开右上角菜单，选择“添加到主屏幕”或“安装应用”。</li>
+          <li>部分浏览器需在局域网内首次加载成功后才显示安装入口。</li>
+        </ol>
+      </details>
+      <p class="mobile-privacy">二维码仅编码本机局域网地址，不上传任何数据；演示结束后可关闭服务。</p>
+    </div>
+  </div>
+</div>
+
+<main id="main-content" class="portal-main login-main">
+  <div class="container login-wrap">
+    <div class="login-grid">
+
+      <aside class="login-brand-panel" aria-label="系统简介">
+        <span class="login-badge">赛事演示原型 · 非官方平台</span>
+        <h1>智考云枢</h1>
+        <p class="login-subtitle">大模型驱动的全学科智能命题与测评平台</p>
+        <p class="login-brand-lead">教师端完成智能命题、智能批改、口语测评与学情分析；家长、商户与学校仍可体验“无手机消费”专利模块。</p>
+        <ul class="login-points">
+          <li>
+            <span class="login-point-icon" aria-hidden="true">01</span>
+            <div><strong>智能命题</strong><span>按学科、知识点与难度自动组卷，生成双向细目表</span></div>
+          </li>
+          <li>
+            <span class="login-point-icon" aria-hidden="true">02</span>
+            <div><strong>智能批改</strong><span>主观题分步给分，作文与解答题给出可解释反馈</span></div>
+          </li>
+          <li>
+            <span class="login-point-icon" aria-hidden="true">03</span>
+            <div><strong>口语测评与学情分析</strong><span>发音、流利度、内容三维评分，汇成班级与个人画像</span></div>
+          </li>
+        </ul>
+        <div class="login-brand-art" aria-hidden="true">
+          <svg viewBox="0 0 240 120" role="img" aria-label="智能命题与测评示意图">
+            <rect x="4" y="4" width="232" height="112" rx="16" fill="#ffffff" opacity="0.1"></rect>
+            <g transform="translate(26 20)">
+              <rect width="86" height="80" rx="8" fill="#ffffff" opacity="0.92"></rect>
+              <rect x="12" y="14" width="52" height="6" rx="3" fill="#0b4f9e" opacity="0.75"></rect>
+              <rect x="12" y="28" width="62" height="4" rx="2" fill="#9fc2e8"></rect>
+              <rect x="12" y="40" width="46" height="4" rx="2" fill="#9fc2e8"></rect>
+              <rect x="12" y="52" width="58" height="4" rx="2" fill="#9fc2e8"></rect>
+              <rect x="12" y="64" width="34" height="4" rx="2" fill="#9fc2e8"></rect>
+            </g>
+            <g transform="translate(132 34)">
+              <rect width="82" height="52" rx="10" fill="#0b4f9e"></rect>
+              <text x="12" y="24" font-size="11" fill="#bcd3ee">AI 评分</text>
+              <text x="12" y="44" font-size="22" font-weight="700" fill="#ffffff">92</text>
+              <circle cx="66" cy="40" r="10" fill="#c8102e"></circle>
+              <path d="M61 40l3.5 3.5 7-7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </g>
+            <path d="M118 60c8 0 10 4 16 4" fill="none" stroke="#9fc2e8" stroke-width="2" stroke-dasharray="4 4"></path>
+          </svg>
+        </div>
+        <p class="login-brand-note">数据均为虚构 · 不接入真实资金与学生信息</p>
+      </aside>
+
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-card-head">
+          <h2 id="login-title">身份切换</h2>
+        </div>
+        <p class="login-hint">本机演示已开启免登录，打开首页即进入工作台；此处可直接选择身份切换。</p>
+
+        <div class="role-tabs" role="group" aria-label="选择角色">
+          <button type="button" class="role-tab" data-role="teacher" aria-pressed="false">教师</button>
+          <button type="button" class="role-tab" data-role="parent" aria-pressed="false">家长</button>
+          <button type="button" class="role-tab" data-role="merchant" aria-pressed="false">商户</button>
+          <button type="button" class="role-tab" data-role="admin" aria-pressed="false">学校管理员</button>
+        </div>
+
+        <form id="login-form" class="form login-form" method="post" action="/api/auth/login" novalidate>
+          <label class="field">
+            <span>用户名</span>
+            <input id="login-username" name="username" autocomplete="username" placeholder="用户名" required>
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="密码" required>
+          </label>
+          <input type="hidden" id="login-next" value="">
+          <p id="login-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
+          <button class="btn btn-primary btn-block btn-lg" type="submit" id="login-submit">登录</button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="demo-accounts-title">快速选择身份</p>
+          <div class="demo-account-grid">
+            <button type="button" class="demo-account" data-demo-username="teacher01" data-demo-password="demo123" data-demo-role="teacher">
+              <strong>教师01</strong><span>教学工作台</span>
+            </button>
+            <button type="button" class="demo-account" data-demo-username="parent01" data-demo-password="demo123" data-demo-role="parent">
+              <strong>家长01</strong><span>家长工作台</span>
+            </button>
+            <button type="button" class="demo-account" data-demo-username="merchant01" data-demo-password="demo123" data-demo-role="merchant">
+              <strong>商户01</strong><span>商户工作台</span>
+            </button>
+            <button type="button" class="demo-account" data-demo-username="admin" data-demo-password="demo123" data-demo-role="admin">
+              <strong>管理员</strong><span>学校管理</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="login-disclaimer">赛事演示原型 · 非官方平台 · 数据均为虚构。本站与任何教育行政部门、学校及商户无隶属关系。</p>
+        <p class="login-links"><a href="/index.html">返回门户首页</a><span aria-hidden="true">·</span><a href="/system.html">了解系统</a><span aria-hidden="true">·</span><a href="/mobile.html">手机版</a></p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('login-form');
+  var username = document.getElementById('login-username');
+  var password = document.getElementById('login-password');
+  var errorBox = document.getElementById('login-error');
+  var nextInput = document.getElementById('login-next');
+  var submitBtn = document.getElementById('login-submit');
+  var submitting = false;
+
+  var DEMO = {
+    teacher: { username: 'teacher01', password: 'demo123' },
+    parent: { username: 'parent01', password: 'demo123' },
+    merchant: { username: 'merchant01', password: 'demo123' },
+    admin: { username: 'admin', password: 'demo123' }
+  };
+  var ROLE_LABEL = { teacher: '教师', parent: '家长', merchant: '商户', admin: '学校管理员' };
+
+  function setRole(role, fill) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-role]'), function (tab) {
+      var on = tab.getAttribute('data-role') === role;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (fill && DEMO[role]) {
+      username.value = DEMO[role].username;
+      password.value = DEMO[role].password;
+      errorBox.hidden = true;
+    }
+  }
+
+  function safeNext(value) {
+    var next = typeof value === 'string' ? value.trim() : '';
+    return next.indexOf('/') === 0 && next.indexOf('//') !== 0 ? next : '';
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var roleParam = params.get('role');
+  if (roleParam && DEMO[roleParam]) setRole(roleParam, true);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-role]'), function (tab) {
+    tab.addEventListener('click', function () {
+      setRole(tab.getAttribute('data-role'), true);
+      username.focus();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo-username]'), function (button) {
+    button.addEventListener('click', function () {
+      username.value = button.getAttribute('data-demo-username');
+      password.value = button.getAttribute('data-demo-password') || 'demo123';
+      var role = button.getAttribute('data-demo-role');
+      if (role) setRole(role, false);
+      errorBox.hidden = true;
+      password.focus();
+    });
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (submitting) return;
+    if (!username.value.trim() || !password.value) {
+      errorBox.textContent = '请输入用户名和密码';
+      errorBox.hidden = false;
+      return;
+    }
+    submitting = true;
+    errorBox.hidden = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '登录中…';
+
+    window.App.api('/api/auth/login', {
+      method: 'POST',
+      body: { username: username.value.trim(), password: password.value }
+    }).then(function (data) {
+      var next = safeNext(nextInput ? nextInput.value : '');
+      window.location.href = next || (data && data.redirect) || '/';
+    }).catch(function (error) {
+      var activeTab = document.querySelector('[data-role].is-active');
+      var activeRole = activeTab ? activeTab.getAttribute('data-role') : '';
+      var roleNote = activeRole && ROLE_LABEL[activeRole] ? '（当前选择：' + ROLE_LABEL[activeRole] + '）' : '';
+      errorBox.textContent = (error.message || '登录失败，请重试') + roleNote;
+      errorBox.hidden = false;
+      submitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '登录';
+      password.focus();
+      password.select();
+    });
+  });
+})();
+</script>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/portal.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

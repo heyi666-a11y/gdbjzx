@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>AI 设置 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261210b">
+
+  <link rel="stylesheet" href="/static/css/exam.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-portal exam-body">
+
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header gd-header">
+  <div class="gd-topbar">
+    <div class="container gd-topbar-inner">
+      <div class="gd-topbar-tools" role="group" aria-label="工具与快捷入口">
+        <span class="gd-demo-chip">赛事演示原型 · 非官方平台</span>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        <button type="button" class="gd-tool" data-contrast-toggle aria-pressed="false" title="切换高对比度显示">无障碍</button>
+        <button type="button" class="gd-tool" data-senior-toggle aria-pressed="false" title="切换大字号显示">长者版</button>
+        <button type="button" class="gd-tool" data-mobile-qr aria-haspopup="dialog" aria-controls="mobile-qr-modal">手机版</button>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        
+          <a class="gd-tool gd-tool-strong" href="/admin.html">我的工作台</a>
+          <a class="gd-tool" href="#" data-logout>退出</a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="container gd-logo-row">
+    <a class="gd-logo" href="/index.html" aria-label="广东省教育厅网站 · 智考云枢首页">
+      <img src="/static/img/gd/logo.png" alt="广东省教育厅" width="352" height="74">
+      <span class="gd-brand-text">
+        <strong>智考云枢</strong>
+        <small>大模型驱动的全学科智能命题与测评平台</small>
+      </span>
+    </a>
+    <div class="gd-logo-side">
+      <a class="gd-system-entry" href="/exam.html">
+        <span class="gd-system-entry-tag">重点服务</span>
+        <span class="gd-system-entry-text">AI 智慧考试中心</span>
+      </a>
+      <form class="gd-search" action="/system.html" method="get" role="search" aria-label="站内搜索">
+        <input type="text" name="q" placeholder="请输入您想查询的内容" autocomplete="off" aria-label="搜索关键词">
+        <button type="submit" aria-label="搜索">
+          <img src="/static/img/gd/search.png" alt="" width="16" height="16">
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container gd-nav-row">
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开主导航">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-text">菜单</span>
+    </button>
+
+    <nav class="gd-nav main-nav" id="primary-nav" aria-label="主导航">
+      <button type="button" class="nav-close" data-nav-close aria-label="关闭主导航">× 关闭</button>
+      
+        <a href="/index.html">首页</a>
+      
+        <a href="/exam-paper.html">智能命题</a>
+      
+        <a href="/exam-grade.html">智能批改</a>
+      
+        <a href="/exam-speaking.html">口语测评</a>
+      
+        <a href="/exam-analytics.html">学情分析</a>
+      
+        <a href="/topic.html">专题专栏</a>
+      
+        <a href="/topic.html">消费系统<span class="gd-nav-tag">专利</span></a>
+      
+      <a class="gd-nav-highlight is-active" href="/exam.html">智考云枢 · 进入平台</a>
+      <div class="nav-mobile-extra">
+        <button type="button" class="btn btn-ghost btn-sm" data-mobile-qr>手机版二维码</button>
+        <a class="btn btn-primary btn-sm" href="/admin.html">我的工作台</a>
+      </div>
+    </nav>
+  </div>
+  <span class="header-accent" aria-hidden="true"></span>
+</header>
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+<div class="modal mobile-modal" id="mobile-qr-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-qr-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="mobile-qr-title">手机版 · 扫码访问</h2>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭手机版弹窗">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="mobile-modal-lead">用手机扫描下方二维码打开移动端，与电脑端共用同一套演示数据。</p>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <p class="qr-loading" data-qr-loading>正在生成二维码…</p>
+          <img data-qr-image alt="手机版访问地址二维码" width="220" height="220" hidden>
+        </div>
+        <div class="qr-side">
+          <label class="qr-url-label" for="mobile-url">局域网访问地址</label>
+          <input id="mobile-url" data-mobile-url readonly value="" placeholder="正在获取地址…">
+          <button type="button" class="btn btn-primary btn-sm" data-copy-mobile-url>复制链接</button>
+          <a class="qr-open-link" href="/mobile.html">在电脑上打开手机版页面</a>
+        </div>
+      </div>
+      <p class="qr-hint" data-qr-hint>正在检测局域网地址…</p>
+      <details class="qr-steps">
+        <summary>iPhone / iPad 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Safari 打开上方地址。</li>
+          <li>点击底部分享按钮，选择“添加到主屏幕”。</li>
+          <li>返回桌面即可像应用一样打开（最小 PWA，不提供 APK）。</li>
+        </ol>
+      </details>
+      <details class="qr-steps">
+        <summary>Android 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Chrome 等浏览器打开上方地址。</li>
+          <li>打开右上角菜单，选择“添加到主屏幕”或“安装应用”。</li>
+          <li>部分浏览器需在局域网内首次加载成功后才显示安装入口。</li>
+        </ol>
+      </details>
+      <p class="mobile-privacy">二维码仅编码本机局域网地址，不上传任何数据；演示结束后可关闭服务。</p>
+    </div>
+  </div>
+</div>
+
+<main id="main-content" class="exam-main" data-exam-settings>
+
+  <section class="exam-hero is-compact" aria-labelledby="settings-title">
+    <div class="exam-shell exam-hero-inner">
+      <div>
+        <p class="exam-kicker"><span class="exam-kicker-dot" aria-hidden="true"></span>AI SETTINGS · 服务配置</p>
+        <h1 id="settings-title">配置一次，<em>全平台生效</em></h1>
+        <p class="exam-hero-lead">支持任意 OpenAI 兼容服务。密钥仅保存在服务端，接口只回传掩码；修改后立即用于命题、批改与口语测评。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="exam-shell exam-nav-wrap">
+    
+<nav class="exam-nav" aria-label="AI 考试中心导航">
+  
+    <a href="/exam.html">
+      <span class="exam-nav-icon" aria-hidden="true">01</span>
+      <span>总览</span>
+    </a>
+  
+    <a href="/exam-paper.html">
+      <span class="exam-nav-icon" aria-hidden="true">02</span>
+      <span>智能命题</span>
+    </a>
+  
+    <a href="/exam-grade.html">
+      <span class="exam-nav-icon" aria-hidden="true">03</span>
+      <span>智能批改</span>
+    </a>
+  
+    <a href="/exam-speaking.html">
+      <span class="exam-nav-icon" aria-hidden="true">04</span>
+      <span>口语测评</span>
+    </a>
+  
+    <a href="/exam-analytics.html">
+      <span class="exam-nav-icon" aria-hidden="true">05</span>
+      <span>学情分析</span>
+    </a>
+  
+    <a href="/studio.html">
+      <span class="exam-nav-icon" aria-hidden="true">06</span>
+      <span>演示视频</span>
+    </a>
+  
+    <a href="/exam-settings.html" class="is-active" aria-current="page">
+      <span class="exam-nav-icon" aria-hidden="true">07</span>
+      <span>设置</span>
+    </a>
+  
+</nav>
+
+  </div>
+
+  <div class="exam-shell exam-settings-grid">
+    <section class="exam-card" aria-labelledby="settings-form-title">
+      <div class="exam-card-head">
+        <div>
+          <h2 id="settings-form-title">模型服务</h2>
+          <p>Base URL 需指向兼容 /chat/completions 的 v1 地址。</p>
+        </div>
+        <span class="exam-status-pill" data-settings-pill><span class="dot" aria-hidden="true"></span><span data-settings-pill-text>读取中</span></span>
+      </div>
+
+      <form class="exam-form" data-settings-form novalidate>
+        <div class="exam-field">
+          <span class="exam-field-label">常用服务商（点选后只需再填 Key）</span>
+          <div class="exam-segmented" data-provider-presets role="group" aria-label="常用模型服务商">
+            <label class="exam-chip"><input type="radio" name="providerPreset" value="deepseek" data-base="https://api.deepseek.com" data-model="deepseek-chat" checked><span>DeepSeek</span></label>
+            <label class="exam-chip"><input type="radio" name="providerPreset" value="dashscope" data-base="https://dashscope.aliyuncs.com/compatible-mode/v1" data-model="qwen-plus"><span>阿里百炼 · 通义</span></label>
+            <label class="exam-chip"><input type="radio" name="providerPreset" value="zhipu" data-base="https://open.bigmodel.cn/api/paas/v4" data-model="glm-4-flash"><span>智谱 GLM</span></label>
+            <label class="exam-chip"><input type="radio" name="providerPreset" value="moonshot" data-base="https://api.moonshot.cn/v1" data-model="moonshot-v1-8k"><span>月之暗面 Kimi</span></label>
+            <label class="exam-chip"><input type="radio" name="providerPreset" value="siliconflow" data-base="https://api.siliconflow.cn/v1" data-model="deepseek-ai/DeepSeek-V3"><span>硅基流动</span></label>
+            <label class="exam-chip"><input type="radio" name="providerPreset" value="openai" data-base="https://api.openai.com/v1" data-model="gpt-4o-mini"><span>OpenAI</span></label>
+          </div>
+          <p class="exam-form-hint">推荐 DeepSeek：点选后 Base URL 与模型自动填好，到 DeepSeek 开放平台申请 Key 粘贴即可。</p>
+        </div>
+
+        <div class="exam-field">
+          <label for="settings-base">Base URL</label>
+          <input id="settings-base" name="baseUrl" type="url" placeholder="例如：https://api.example.com/v1" autocomplete="off">
+        </div>
+
+        <div class="exam-field">
+          <label for="settings-model">模型名称</label>
+          <input id="settings-model" name="model" type="text" placeholder="例如：qwen-plus / deepseek-chat" autocomplete="off">
+        </div>
+
+        <div class="exam-field">
+          <label for="settings-key">API Key</label>
+          <input id="settings-key" name="apiKey" type="password" placeholder="留空表示不修改已保存的密钥" autocomplete="new-password">
+          <p class="exam-form-hint" data-key-hint>出于安全考虑，页面不会显示完整密钥。</p>
+        </div>
+
+        <div class="exam-field">
+          <label for="settings-asr">语音识别模式</label>
+          <select id="settings-asr" name="asrMode">
+            <option value="auto">auto · 有云端配置时自动转写，失败可改用文本</option>
+            <option value="cloud">cloud · 强制云端转写，失败提示改用文本</option>
+            <option value="text">text · 仅接受文本，不调用语音识别</option>
+          </select>
+          <p class="exam-asr-note">演示环境通常使用 auto：若服务不支持 /audio/transcriptions，口语测评会提示粘贴朗读文本后继续评分。</p>
+        </div>
+
+        <div class="exam-field">
+          <label for="settings-search">外部检索（命题参考）</label>
+          <select id="settings-search" name="searchProvider">
+            <option value="duckduckgo">DuckDuckGo · 免密钥网页检索（默认）</option>
+            <option value="bocha">博查 Bocha · 中文真题检索</option>
+            <option value="tavily">Tavily · 全球网页检索</option>
+            <option value="serper">Serper · Google 检索</option>
+          </select>
+          <input id="settings-search-key" name="searchApiKey" type="password" placeholder="检索服务 Key（DuckDuckGo 不需要）" autocomplete="new-password" style="margin-top:8px">
+          <p class="exam-form-hint" data-search-hint>出卷前先检索历年真题线索，再交给模型归纳题型与考点；检索失败会自动跳过，不影响出卷。</p>
+        </div>
+
+        <div class="exam-btn-row">
+          <button type="submit" class="exam-btn exam-btn-primary" data-settings-save>保存配置</button>
+          <button type="button" class="exam-btn exam-btn-ghost" data-settings-test>测试连接</button>
+        </div>
+      </form>
+
+      <div class="exam-test-result exam-hidden" data-test-result aria-live="polite"></div>
+    </section>
+
+    <section class="exam-card" aria-labelledby="settings-status-title">
+      <div class="exam-card-head">
+        <div>
+          <h2 id="settings-status-title">当前状态</h2>
+          <p>仅展示掩码信息，完整密钥不会离开服务端。</p>
+        </div>
+      </div>
+
+      <dl class="exam-status-rows">
+        <div class="exam-status-row"><dt>配置状态</dt><dd data-status="configured">—</dd></div>
+        <div class="exam-status-row"><dt>Base URL</dt><dd data-status="baseUrl">—</dd></div>
+        <div class="exam-status-row"><dt>模型</dt><dd data-status="model">—</dd></div>
+        <div class="exam-status-row"><dt>密钥</dt><dd data-status="maskedKey">—</dd></div>
+        <div class="exam-status-row"><dt>语音识别</dt><dd data-status="asrMode">—</dd></div>
+        <div class="exam-status-row"><dt>外部检索</dt><dd data-status="searchProvider">—</dd></div>
+        <div class="exam-status-row"><dt>累计调用</dt><dd data-status="calls">—</dd></div>
+      </dl>
+
+      <div class="exam-notice" style="margin-top:16px">
+        <p>教师与管理员均可配置；保存后立即生效，无需重启服务。赛事演示环境请使用测试密钥，不要填入真实生产密钥。未配置时系统会自动使用本地演示题库，配置后自动切换为大模型命题。</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/exam-settings.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

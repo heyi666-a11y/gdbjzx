@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>“无手机校园”专题 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-portal">
+
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header gd-header">
+  <div class="gd-topbar">
+    <div class="container gd-topbar-inner">
+      <div class="gd-topbar-tools" role="group" aria-label="工具与快捷入口">
+        <span class="gd-demo-chip">赛事演示原型 · 非官方平台</span>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        <button type="button" class="gd-tool" data-contrast-toggle aria-pressed="false" title="切换高对比度显示">无障碍</button>
+        <button type="button" class="gd-tool" data-senior-toggle aria-pressed="false" title="切换大字号显示">长者版</button>
+        <button type="button" class="gd-tool" data-mobile-qr aria-haspopup="dialog" aria-controls="mobile-qr-modal">手机版</button>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        
+          <a class="gd-tool gd-tool-strong" href="/login.html">登录</a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="container gd-logo-row">
+    <a class="gd-logo" href="/index.html" aria-label="广东省教育厅网站 · 智考云枢首页">
+      <img src="/static/img/gd/logo.png" alt="广东省教育厅" width="352" height="74">
+      <span class="gd-brand-text">
+        <strong>智考云枢</strong>
+        <small>大模型驱动的全学科智能命题与测评平台</small>
+      </span>
+    </a>
+    <div class="gd-logo-side">
+      <a class="gd-system-entry" href="/exam.html">
+        <span class="gd-system-entry-tag">重点服务</span>
+        <span class="gd-system-entry-text">AI 智慧考试中心</span>
+      </a>
+      <form class="gd-search" action="/system.html" method="get" role="search" aria-label="站内搜索">
+        <input type="text" name="q" placeholder="请输入您想查询的内容" autocomplete="off" aria-label="搜索关键词">
+        <button type="submit" aria-label="搜索">
+          <img src="/static/img/gd/search.png" alt="" width="16" height="16">
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container gd-nav-row">
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开主导航">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-text">菜单</span>
+    </button>
+
+    <nav class="gd-nav main-nav" id="primary-nav" aria-label="主导航">
+      <button type="button" class="nav-close" data-nav-close aria-label="关闭主导航">× 关闭</button>
+      
+        <a href="/index.html">首页</a>
+      
+        <a href="/exam-paper.html">智能命题</a>
+      
+        <a href="/exam-grade.html">智能批改</a>
+      
+        <a href="/exam-speaking.html">口语测评</a>
+      
+        <a href="/exam-analytics.html">学情分析</a>
+      
+        <a href="/topic.html" class="is-active">专题专栏</a>
+      
+        <a href="/topic.html" class="is-active">消费系统<span class="gd-nav-tag">专利</span></a>
+      
+      <a class="gd-nav-highlight" href="/exam.html">智考云枢 · 进入平台</a>
+      <div class="nav-mobile-extra">
+        <button type="button" class="btn btn-ghost btn-sm" data-mobile-qr>手机版二维码</button>
+        <a class="btn btn-primary btn-sm" href="/login.html">进入工作台</a>
+      </div>
+    </nav>
+  </div>
+  <span class="header-accent" aria-hidden="true"></span>
+</header>
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+<div class="modal mobile-modal" id="mobile-qr-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-qr-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="mobile-qr-title">手机版 · 扫码访问</h2>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭手机版弹窗">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="mobile-modal-lead">用手机扫描下方二维码打开移动端，与电脑端共用同一套演示数据。</p>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <p class="qr-loading" data-qr-loading>正在生成二维码…</p>
+          <img data-qr-image alt="手机版访问地址二维码" width="220" height="220" hidden>
+        </div>
+        <div class="qr-side">
+          <label class="qr-url-label" for="mobile-url">局域网访问地址</label>
+          <input id="mobile-url" data-mobile-url readonly value="" placeholder="正在获取地址…">
+          <button type="button" class="btn btn-primary btn-sm" data-copy-mobile-url>复制链接</button>
+          <a class="qr-open-link" href="/mobile.html">在电脑上打开手机版页面</a>
+        </div>
+      </div>
+      <p class="qr-hint" data-qr-hint>正在检测局域网地址…</p>
+      <details class="qr-steps">
+        <summary>iPhone / iPad 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Safari 打开上方地址。</li>
+          <li>点击底部分享按钮，选择“添加到主屏幕”。</li>
+          <li>返回桌面即可像应用一样打开（最小 PWA，不提供 APK）。</li>
+        </ol>
+      </details>
+      <details class="qr-steps">
+        <summary>Android 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Chrome 等浏览器打开上方地址。</li>
+          <li>打开右上角菜单，选择“添加到主屏幕”或“安装应用”。</li>
+          <li>部分浏览器需在局域网内首次加载成功后才显示安装入口。</li>
+        </ol>
+      </details>
+      <p class="mobile-privacy">二维码仅编码本机局域网地址，不上传任何数据；演示结束后可关闭服务。</p>
+    </div>
+  </div>
+</div>
+
+<main id="main-content" class="portal-main portal-page topic-page">
+
+  <section class="page-hero topic-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="/index.html">首页</a><span aria-hidden="true">/</span><a href="/policy.html">专题专栏</a><span aria-hidden="true">/</span><span>无手机校园</span>
+      </nav>
+      <div class="topic-hero-grid">
+        <div class="topic-hero-main">
+          <p class="hero-kicker"><span>专题专栏</span> 校园消费服务</p>
+          <h1>“无手机校园”：让校园消费不再依赖学生手机</h1>
+          <p class="page-lead">面向中小学食堂、小卖部等高频小额消费场景，以“家长远程授权 + 双密语校验 + 时空围栏”替代手机扫码与人脸识别，学生不带设备也能完成消费，学校全程可查、可管、可追溯。</p>
+          <div class="btn-row topic-hero-actions">
+            <a class="btn btn-primary" href="/system.html">进入系统演示</a>
+            <a class="btn btn-ghost" href="/login?role=parent">家长授权体验</a>
+            <a class="btn btn-ghost" href="/mobile.html">手机版入口</a>
+          </div>
+          <p class="topic-demo-note">本页政策文件均链接广东省教育厅等官网原文；试点学校名单与统计数据为赛事演示数据。</p>
+        </div>
+        <aside class="topic-hero-side" aria-label="专题信息">
+          <dl class="topic-meta">
+            <div><dt>专题主办</dt><dd>广东省教育厅（版式参照）</dd></div>
+            <div><dt>专题状态</dt><dd><span class="badge badge-success">试点推进中</span></dd></div>
+            <div><dt>更新时间</dt><dd>2026-12-10</dd></div>
+            <div><dt>适用学段</dt><dd>小学 · 初中 · 高中</dd></div>
+            <div><dt>技术支撑</dt><dd>双密语 2.0 · 时空围栏</dd></div>
+          </dl>
+          <div class="topic-qr-card">
+            <p>手机端查看本专题</p>
+            <a class="topic-qr-link" href="/mobile.html">打开手机版 <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+      <div class="topic-metrics" role="list">
+        <div class="topic-metric" role="listitem"><strong>32</strong><span>试点学校（所）</span></div>
+        <div class="topic-metric" role="listitem"><strong>12,860</strong><span>累计授权笔数</span></div>
+        <div class="topic-metric" role="listitem"><strong>437</strong><span>风险拦截次数</span></div>
+        <div class="topic-metric" role="listitem"><strong>96.4%</strong><span>家长操作成功率</span></div>
+      </div>
+      <p class="topic-metrics-note">以上为演示环境统计口径，非真实业务数据。</p>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="docs-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">政策文件</p>
+          <h2 id="docs-title">通知公告与制度依据</h2>
+        </div>
+        <p class="section-side-note">原文链接 · 广东省教育厅等官网</p>
+      </div>
+      <ul class="doc-list">
+        <li class="doc-item">
+          <span class="doc-badge">法规</span>
+          <div class="doc-body">
+            <a class="doc-title" href="https://edu.gd.gov.cn/ztzlnew/xqjy/zc/content/mpost_4988719.html" target="_blank" rel="noopener noreferrer">广东省未成年人保护条例（2026年修订）</a>
+            <p class="doc-meta">2026-11-27 修订通过 · 第四十五条明确校园智能终端统一管理要求</p>
+          </div>
+          <span class="doc-action">查看原文</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-badge">通知</span>
+          <div class="doc-body">
+            <a class="doc-title" href="https://edu.gd.gov.cn/zwgknew/jyzcfg/dfjyzcfg/content/mpost_3379701.html" target="_blank" rel="noopener noreferrer">广东省教育厅等九部门关于印发《广东省中小学生减负工作实施方案》的通知</a>
+            <p class="doc-meta">明确严禁学生将手机、平板电脑等电子产品带入课堂</p>
+          </div>
+          <span class="doc-action">查看原文</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-badge">通知</span>
+          <div class="doc-body">
+            <a class="doc-title" href="http://www.moe.gov.cn/srcsite/A06/s7053/202101/t20210126_511120.html" target="_blank" rel="noopener noreferrer">教育部办公厅关于加强中小学生手机管理工作的通知</a>
+            <p class="doc-meta">教基厅函〔2021〕3号 · 中小学生手机“有限带入校园、禁止带入课堂”</p>
+          </div>
+          <span class="doc-action">查看原文</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-badge">规范</span>
+          <div class="doc-body">
+            <a class="doc-title" href="https://edu.gd.gov.cn/gkmlpt/content/4/4615/post_4615668.html" target="_blank" rel="noopener noreferrer">广东省教育厅等四部门关于印发《校园商超规范管理指导意见（试行）》的通知</a>
+            <p class="doc-meta">粤教后勤〔2024〕3号 · 规范校园商超经营与校园消费服务</p>
+          </div>
+          <span class="doc-action">查看原文</span>
+        </li>
+        <li class="doc-item">
+          <span class="doc-badge">演示</span>
+          <div class="doc-body">
+            <a class="doc-title" href="/system.html">“无手机校园”系统功能与安全机制说明</a>
+            <p class="doc-meta">双密语 2.0 · 时空围栏 · 学校实时监管</p>
+          </div>
+          <span class="doc-action">进入系统</span>
+        </li>
+      </ul>
+      <p class="topic-inline-note">说明：以上政策文件标题均链接至官网原文，未作改写；系统说明为本项目演示内容。</p>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt" aria-labelledby="read-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">一图读懂</p>
+          <h2 id="read-title">这项服务如何运转</h2>
+        </div>
+        <p class="section-side-note">家长授权 → 孩子密语 → 商户核销 → 学校监管</p>
+      </div>
+      <div class="read-grid">
+        <article class="read-card">
+          <span class="read-step">01</span>
+          <h3>家长远程授权</h3>
+          <p>家长在手机或电脑上设定个人密语、单笔与总额度、有效时段，并在地图上圈定允许消费的商户范围。</p>
+          <ul>
+            <li>4 位个人密语仅存哈希</li>
+            <li>可随时撤销授权</li>
+            <li>一次授权或按日额度</li>
+          </ul>
+        </article>
+        <article class="read-card">
+          <span class="read-step">02</span>
+          <h3>孩子零设备消费</h3>
+          <p>学生在食堂或校内小卖部报出个人密语即可，不需要手机、校园卡、手环，也不采集人脸与指纹。</p>
+          <ul>
+            <li>不增加家庭硬件负担</li>
+            <li>不采集生物特征</li>
+            <li>密语错误自动锁定</li>
+          </ul>
+        </article>
+        <article class="read-card">
+          <span class="read-step">03</span>
+          <h3>商户双码核销</h3>
+          <p>商户终端显示每 60 秒轮换的场景密语，与学生个人密语共同校验；商户坐标不在围栏内无法核销。</p>
+          <ul>
+            <li>场景码绑定商户与时间窗</li>
+            <li>校外商户自动拦截</li>
+            <li>重复请求幂等处理</li>
+          </ul>
+        </article>
+        <article class="read-card">
+          <span class="read-step">04</span>
+          <h3>学校实时监管</h3>
+          <p>学校管理端汇总授权、交易、拦截与告警，按日查看趋势和失败原因，并可用安全演练验证防护是否生效。</p>
+          <ul>
+            <li>7 日趋势与拦截分布</li>
+            <li>审计日志可追溯</li>
+            <li>一键安全演练</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">工作动态</p>
+          <h2 id="news-title">试点进展与安全测评</h2>
+        </div>
+        <p class="section-side-note">演示动态 · 按时间倒序</p>
+      </div>
+      <div class="news-two-col">
+        <ul class="news-list">
+          <li><a href="/system.html">韶关市首批“无手机校园”试点校完成终端联调</a><time datetime="2026-12-08">2026-12-08</time></li>
+          <li><a href="/system.html">省教育厅调研组察看校园授权消费演示环境</a><time datetime="2026-12-03">2026-12-03</time></li>
+          <li><a href="#pilot-schools">首批试点学校名单公布，32 所学校入选</a><time datetime="2026-11-28">2026-11-28</time></li>
+          <li><a href="/system.html">“双密语”安全测评完成：7 类攻击全部拦截</a><time datetime="2026-11-20">2026-11-20</time></li>
+          <li><a href="/login?role=parent">家长授权服务上线手机版，可远程查看与撤销</a><time datetime="2026-11-12">2026-11-12</time></li>
+          <li><a href="/policy.html">校园消费数据最小化采集规范开始征求意见</a><time datetime="2026-11-05">2026-11-05</time></li>
+        </ul>
+        <aside class="news-side-card">
+          <h3>演示入口</h3>
+          <p>选择家长、商户或学校身份，即可分别体验三个角色。</p>
+          <ul class="entry-list">
+            <li><a href="/login?role=parent"><strong>家长</strong><span>授权、撤销、查看记录</span></a></li>
+            <li><a href="/login?role=merchant"><strong>商户</strong><span>场景码、核销、失败提示</span></a></li>
+            <li><a href="/login?role=admin"><strong>学校管理员</strong><span>看板、拦截、安全演练</span></a></li>
+          </ul>
+          <p class="entry-hint">免登录演示，选择身份即可进入</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt" id="pilot-schools" aria-labelledby="schools-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">试点范围</p>
+          <h2 id="schools-title">首批试点学校（演示名单）</h2>
+        </div>
+        <p class="section-side-note">学校名称与人数均为虚构</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">序号</th>
+              <th scope="col">学校</th>
+              <th scope="col">所在地市</th>
+              <th scope="col">试点场景</th>
+              <th scope="col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>广东北江中学（演示）</td><td>韶关市</td><td>食堂 · 小卖部</td><td><span class="badge badge-success">已联调</span></td></tr>
+            <tr><td>02</td><td>韶关市第一中学（演示）</td><td>韶关市</td><td>食堂</td><td><span class="badge badge-success">已联调</span></td></tr>
+            <tr><td>03</td><td>南雄中学（演示）</td><td>韶关市</td><td>食堂 · 小卖部</td><td><span class="badge badge-info">试运行</span></td></tr>
+            <tr><td>04</td><td>乳源瑶族自治县高级中学（演示）</td><td>韶关市</td><td>食堂</td><td><span class="badge badge-info">试运行</span></td></tr>
+            <tr><td>05</td><td>乐昌市第一中学（演示）</td><td>韶关市</td><td>食堂 · 小卖部</td><td><span class="badge badge-warning">待接入</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">常见问题</p>
+          <h2 id="faq-title">家长和学校最关心的五件事</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>学生需要带手机或校园卡吗？</summary>
+          <p>不需要。学生只需记住家长设定的 4 位个人密语，在商户终端报出即可完成核销。系统不依赖学生个人设备，也不需要额外购买手环或卡片。</p>
+        </details>
+        <details class="faq-item">
+          <summary>家长如何设定额度和范围？</summary>
+          <p>家长登录后在“新建授权”中设置单笔限额、总额度、有效时段与可用笔数，并在地图上圈定允许消费的区域。商户坐标不在围栏内时，系统会直接拒绝核销。</p>
+        </details>
+        <details class="faq-item">
+          <summary>商户会不会重复扣款或多扣？</summary>
+          <p>每笔请求都带唯一 requestId，重复提交只会返回首次结果；单笔金额超过家长设定的限额会被拒绝，所有成功与失败交易都会进入学校审计日志。</p>
+        </details>
+        <details class="faq-item">
+          <summary>断网时还能用吗？</summary>
+          <p>赛事演示环境全部资源本地化，不依赖外部 CDN，断网时页面仍可打开；真实部署时建议采用“终端缓存 + 联网补记”的策略，并在恢复网络后完成对账。</p>
+        </details>
+        <details class="faq-item">
+          <summary>会不会采集人脸、指纹或行踪？</summary>
+          <p>不会。系统不采集生物特征，不记录学生定位；商户位置用于围栏判定，学生侧只保留密语哈希与交易记录，遵循最小必要原则。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt">
+    <div class="container">
+      <div class="topic-service-grid">
+        <a class="topic-service" href="/login?role=parent"><span class="ts-num">01</span><h3>家长授权端</h3><p>创建授权、设定额度与围栏、查看今日密语、随时撤销。</p><span class="ts-link">进入演示 →</span></a>
+        <a class="topic-service" href="/login?role=merchant"><span class="ts-num">02</span><h3>商户核销端</h3><p>60 秒场景密语、双码校验、金额限制与拦截提示。</p><span class="ts-link">进入演示 →</span></a>
+        <a class="topic-service" href="/login?role=admin"><span class="ts-num">03</span><h3>学校管理端</h3><p>实时看板、趋势分析、拦截告警与安全演练。</p><span class="ts-link">进入演示 →</span></a>
+        <a class="topic-service" href="/mobile.html"><span class="ts-num">04</span><h3>手机版</h3><p>扫码打开移动端，家长与校方随时查看，支持添加到主屏幕。</p><span class="ts-link">打开手机版 →</span></a>
+      </div>
+      <div class="policy-callout">
+        <h2>专题声明</h2>
+        <p>本专题页为第42届韶关市青少年科技创新大赛参赛作品《“无手机校园”：基于双密语与时空围栏的无设备授权消费系统》的演示页面。政策文件均链接广东省教育厅等官网原文；试点学校名单、统计数据与工作动态为演示数据。</p>
+        <p>页面版式与标识经赛事方授权仅用于比赛展示，不构成广东省教育厅的官方发布，也不代表任何教育行政部门的意见或承诺。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/system.html">查看系统主展示页</a>
+          <a class="btn btn-ghost" href="/patent.html">专利与查新说明</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-foot">
+    <div class="container portal-foot-grid">
+      <div class="foot-brand">
+        <p class="foot-brand-name">广东省教育厅网站</p>
+        <p class="foot-brand-desc">“无手机校园”专题用于赛事演示，政策文件链接官网原文，试点数据为演示数据。</p>
+        <p class="foot-brand-tag">赛事演示原型 · 非官方平台 · 数据均为虚构</p>
+      </div>
+      <div class="foot-col">
+        <h3>专题导航</h3>
+        <ul>
+          <li><a href="#docs-title">政策文件</a></li>
+          <li><a href="#read-title">一图读懂</a></li>
+          <li><a href="#news-title">工作动态</a></li>
+          <li><a href="#pilot-schools">试点学校</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>系统入口</h3>
+        <ul>
+          <li><a href="/system.html">系统主展示页</a></li>
+          <li><a href="/login?role=parent">家长授权</a></li>
+          <li><a href="/login?role=merchant">商户核销</a></li>
+          <li><a href="/login?role=admin">学校监管</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>声明</h3>
+        <ul>
+          <li><a href="/about.html">演示说明</a></li>
+          <li><a href="/policy.html">政策背景</a></li>
+          <li><a href="/patent.html">专利与查新</a></li>
+          <li><a href="/mobile.html">手机版</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container portal-foot-bottom">
+      <span>页面版式与标识仅用于赛事演示，不构成官方发布；政策文件链接官网原文，试点数据为演示数据</span>
+      <span>第42届韶关市青少年科技创新大赛 · 数学与计算机科学</span>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/portal.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

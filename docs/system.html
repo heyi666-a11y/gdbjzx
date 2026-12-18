@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>无手机校园 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/portal.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-portal">
+
+
+<a class="skip-link" href="#main-content">跳到主要内容</a>
+<header class="site-header gd-header">
+  <div class="gd-topbar">
+    <div class="container gd-topbar-inner">
+      <div class="gd-topbar-tools" role="group" aria-label="工具与快捷入口">
+        <span class="gd-demo-chip">赛事演示原型 · 非官方平台</span>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        <button type="button" class="gd-tool" data-contrast-toggle aria-pressed="false" title="切换高对比度显示">无障碍</button>
+        <button type="button" class="gd-tool" data-senior-toggle aria-pressed="false" title="切换大字号显示">长者版</button>
+        <button type="button" class="gd-tool" data-mobile-qr aria-haspopup="dialog" aria-controls="mobile-qr-modal">手机版</button>
+        <span class="gd-top-divider" aria-hidden="true"></span>
+        
+          <a class="gd-tool gd-tool-strong" href="/login.html">登录</a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="container gd-logo-row">
+    <a class="gd-logo" href="/index.html" aria-label="广东省教育厅网站 · 智考云枢首页">
+      <img src="/static/img/gd/logo.png" alt="广东省教育厅" width="352" height="74">
+      <span class="gd-brand-text">
+        <strong>智考云枢</strong>
+        <small>大模型驱动的全学科智能命题与测评平台</small>
+      </span>
+    </a>
+    <div class="gd-logo-side">
+      <a class="gd-system-entry" href="/exam.html">
+        <span class="gd-system-entry-tag">重点服务</span>
+        <span class="gd-system-entry-text">AI 智慧考试中心</span>
+      </a>
+      <form class="gd-search" action="/system.html" method="get" role="search" aria-label="站内搜索">
+        <input type="text" name="q" placeholder="请输入您想查询的内容" autocomplete="off" aria-label="搜索关键词">
+        <button type="submit" aria-label="搜索">
+          <img src="/static/img/gd/search.png" alt="" width="16" height="16">
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container gd-nav-row">
+    <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开主导航">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-text">菜单</span>
+    </button>
+
+    <nav class="gd-nav main-nav" id="primary-nav" aria-label="主导航">
+      <button type="button" class="nav-close" data-nav-close aria-label="关闭主导航">× 关闭</button>
+      
+        <a href="/index.html">首页</a>
+      
+        <a href="/exam-paper.html">智能命题</a>
+      
+        <a href="/exam-grade.html">智能批改</a>
+      
+        <a href="/exam-speaking.html">口语测评</a>
+      
+        <a href="/exam-analytics.html">学情分析</a>
+      
+        <a href="/topic.html">专题专栏</a>
+      
+        <a href="/topic.html">消费系统<span class="gd-nav-tag">专利</span></a>
+      
+      <a class="gd-nav-highlight" href="/exam.html">智考云枢 · 进入平台</a>
+      <div class="nav-mobile-extra">
+        <button type="button" class="btn btn-ghost btn-sm" data-mobile-qr>手机版二维码</button>
+        <a class="btn btn-primary btn-sm" href="/login.html">进入工作台</a>
+      </div>
+    </nav>
+  </div>
+  <span class="header-accent" aria-hidden="true"></span>
+</header>
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+<div class="modal mobile-modal" id="mobile-qr-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-qr-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="mobile-qr-title">手机版 · 扫码访问</h2>
+      <button type="button" class="modal-close" data-modal-close aria-label="关闭手机版弹窗">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="mobile-modal-lead">用手机扫描下方二维码打开移动端，与电脑端共用同一套演示数据。</p>
+      <div class="qr-stage">
+        <div class="qr-frame">
+          <p class="qr-loading" data-qr-loading>正在生成二维码…</p>
+          <img data-qr-image alt="手机版访问地址二维码" width="220" height="220" hidden>
+        </div>
+        <div class="qr-side">
+          <label class="qr-url-label" for="mobile-url">局域网访问地址</label>
+          <input id="mobile-url" data-mobile-url readonly value="" placeholder="正在获取地址…">
+          <button type="button" class="btn btn-primary btn-sm" data-copy-mobile-url>复制链接</button>
+          <a class="qr-open-link" href="/mobile.html">在电脑上打开手机版页面</a>
+        </div>
+      </div>
+      <p class="qr-hint" data-qr-hint>正在检测局域网地址…</p>
+      <details class="qr-steps">
+        <summary>iPhone / iPad 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Safari 打开上方地址。</li>
+          <li>点击底部分享按钮，选择“添加到主屏幕”。</li>
+          <li>返回桌面即可像应用一样打开（最小 PWA，不提供 APK）。</li>
+        </ol>
+      </details>
+      <details class="qr-steps">
+        <summary>Android 添加到主屏幕</summary>
+        <ol>
+          <li>使用 Chrome 等浏览器打开上方地址。</li>
+          <li>打开右上角菜单，选择“添加到主屏幕”或“安装应用”。</li>
+          <li>部分浏览器需在局域网内首次加载成功后才显示安装入口。</li>
+        </ol>
+      </details>
+      <p class="mobile-privacy">二维码仅编码本机局域网地址，不上传任何数据；演示结束后可关闭服务。</p>
+    </div>
+  </div>
+</div>
+
+<main id="main-content" class="portal-main portal-page">
+
+  <section class="page-hero system-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="当前位置">
+        <a href="/index.html">首页</a><span aria-hidden="true">/</span><span>无手机校园</span>
+      </nav>
+      <div class="page-hero-grid">
+        <div class="page-hero-copy">
+          <p class="hero-kicker"><span>主推服务</span> 系统主展示页</p>
+          <h1>无手机校园</h1>
+          <p class="page-subtitle">基于双密语与时空围栏的无设备授权消费系统</p>
+          <p class="page-lead">把“能不能花钱”从一台手机，变成一组只有孩子和家长知道的密语。家长远程授权，孩子空手进校园，商户按场景码核销，学校随时看得见。</p>
+          <div class="page-hero-actions">
+            <a class="btn btn-primary btn-lg" href="/login.html">进入系统演示</a>
+            <a class="btn btn-outline btn-lg" href="/patent.html">查看专利与查新</a>
+          </div>
+          <ul class="hero-meta">
+            <li>专利技术参照</li>
+            <li>纯软件演示</li>
+            <li>虚拟积分结算</li>
+            <li>赛事演示原型</li>
+          </ul>
+        </div>
+        <div class="page-hero-figure" aria-hidden="true">
+          <svg viewBox="0 0 320 240" role="img" aria-label="无手机校园闭环示意">
+            <rect x="6" y="6" width="308" height="228" rx="24" fill="#ffffff" stroke="#c9dbef" stroke-width="2"></rect>
+            <circle cx="160" cy="118" r="58" fill="#eaf2fc"></circle>
+            <circle cx="160" cy="118" r="42" fill="#0b4f9e"></circle>
+            <path d="M140 118c8-8 15-7 20 1 5-8 12-9 20-1v14c-8-7-15-8-20 0-5-8-12-7-20 0z" fill="#ffffff"></path>
+            <circle cx="160" cy="150" r="4" fill="#c8102e"></circle>
+            <g fill="#0b4f9e" font-size="12" font-weight="600" text-anchor="middle">
+              <text x="56" y="54">家长授权</text>
+              <text x="264" y="54">学校监管</text>
+              <text x="56" y="196">孩子记密语</text>
+              <text x="264" y="196">商户核销</text>
+            </g>
+            <g stroke="#9dbbdd" stroke-width="2" stroke-dasharray="5 6" fill="none">
+              <path d="M76 66c24 14 40 22 52 30"></path>
+              <path d="M244 66c-24 14-40 22-52 30"></path>
+              <path d="M76 184c24-14 40-22 52-30"></path>
+              <path d="M244 184c-24-14-40-22-52-30"></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="pain-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">问题从哪来</p>
+          <h2 id="pain-title">三个绕不开的校园现实</h2>
+        </div>
+      </div>
+      <div class="pain-grid">
+        <article class="pain-card">
+          <span class="pain-num" aria-hidden="true">01</span>
+          <h3>手机管理越管越紧，消费需求仍在</h3>
+          <p>手机“有限带入、禁止入课堂”后，食堂、小卖部、校车等小额消费仍要发生，现金找零和借用他人物品都带来新的管理成本。</p>
+        </article>
+        <article class="pain-card">
+          <span class="pain-num" aria-hidden="true">02</span>
+          <h3>刷脸与手环，采集了不必要的数据</h3>
+          <p>人脸、声纹、定位手环能解决支付，却把未成年人的生物特征与行踪变成长期风险，家长与学校都难以说明“最小必要”。</p>
+        </article>
+        <article class="pain-card">
+          <span class="pain-num" aria-hidden="true">03</span>
+          <h3>留守儿童需要远程、可控的支持</h3>
+          <p>外出务工家长希望给孩子稳定的生活支持，又担心一次性给钱失控。传统转账看不到用途、地点与时间，也无法及时撤回。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">如何跑通</p>
+          <h2 id="flow-title">五步完成一次无设备消费</h2>
+        </div>
+        <p class="section-side-note">每一步都由服务端校验，客户端无法绕过</p>
+      </div>
+      <ol class="flow-steps">
+        <li class="flow-step">
+          <span class="flow-num">1</span>
+          <h3>家长建授权</h3>
+          <p>设定学生别名、4 位个人密语、有效期、单笔限额、总额度、最大笔数与多边形围栏。</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">2</span>
+          <h3>孩子记密语</h3>
+          <p>孩子只需记住自己的 4 位密语，不带手机、不刷脸、不佩戴任何设备。</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">3</span>
+          <h3>终端显示场景码</h3>
+          <p>商户终端每 60 秒显示 3 位场景密语，与商户身份和时间窗绑定。</p>
+        </li>
+        <li class="flow-step flow-step-accent">
+          <span class="flow-num">4</span>
+          <h3>四重校验</h3>
+          <p>会话有效、密语匹配、商户在围栏内、金额与笔数未超限，叠加幂等与限流。</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">5</span>
+          <h3>扣减与通知</h3>
+          <p>原子扣减额度并写入交易与审计，家长端、学校看板同步看到结果。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="role-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">三端协同</p>
+          <h2 id="role-title">三种角色，一个闭环</h2>
+        </div>
+        <p class="section-side-note">选择身份即可一键进入</p>
+      </div>
+      <div class="role-grid">
+        <article class="role-card">
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="8" r="3.2"></circle>
+              <path d="M3.5 20c.6-3.3 2.8-5.2 5.5-5.2S14.4 16.7 15 20"></path>
+              <path d="M18 8v6M15 11h6"></path>
+            </svg>
+          </span>
+          <h3>家长端</h3>
+          <p class="role-desc">远程授权，随时撤回</p>
+          <ul>
+            <li>创建授权会话与今日密语</li>
+            <li>地图绘制围栏、设置限额时效</li>
+            <li>查看记录、一键撤销</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="/login?role=parent">进入家长端</a>
+        </article>
+        <article class="role-card">
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9h16v11H4z"></path>
+              <path d="M3 5h18l-1.5 4H4.5z"></path>
+              <path d="M9 20v-5h6v5"></path>
+            </svg>
+          </span>
+          <h3>商户终端</h3>
+          <p class="role-desc">场景码核销，不保存任何密钥</p>
+          <ul>
+            <li>3 位场景密语大字显示</li>
+            <li>60 秒倒计时自动刷新</li>
+            <li>输入个人密语与金额完成核销</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="/login?role=merchant">进入商户终端</a>
+        </article>
+        <article class="role-card">
+          <span class="role-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path>
+            </svg>
+          </span>
+          <h3>学校管理端</h3>
+          <p class="role-desc">看板、告警与安全演练</p>
+          <ul>
+            <li>活跃会话、交易与拦截统计</li>
+            <li>7 日趋势与拦截原因分布</li>
+            <li>七类安全演练一键执行</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="/login?role=admin">进入管理看板</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section section-alt" aria-labelledby="security-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">安全设计</p>
+          <h2 id="security-title">六项可验证的安全能力</h2>
+        </div>
+        <p class="section-side-note">每项都能在管理端“安全演练”中复现</p>
+      </div>
+      <div class="security-grid">
+        <article class="security-item">
+          <span class="security-idx">A</span>
+          <h3>双密语分离</h3>
+          <p>个人密语私密、只存哈希；场景密语公开显示但 60 秒失效，二者缺一不可。</p>
+        </article>
+        <article class="security-item">
+          <span class="security-idx">B</span>
+          <h3>动态场景码</h3>
+          <p>HMAC 绑定商户与时间窗，服务端接受当前及前后各一个窗口，容忍网络延迟。</p>
+        </article>
+        <article class="security-item">
+          <span class="security-idx">C</span>
+          <h3>多边形时空围栏</h3>
+          <p>射线法判断商户坐标是否落在授权区域内，校外商户无法核销。</p>
+        </article>
+        <article class="security-item">
+          <span class="security-idx">D</span>
+          <h3>时效与三重限额</h3>
+          <p>单笔限额、总额度、最大笔数同时生效，单次授权用完即失效。</p>
+        </article>
+        <article class="security-item">
+          <span class="security-idx">E</span>
+          <h3>幂等与并发控制</h3>
+          <p>同一请求号重复提交只返回首次结果；两个终端争抢最后一笔只成功一次。</p>
+        </article>
+        <article class="security-item">
+          <span class="security-idx">F</span>
+          <h3>限流与审计</h3>
+          <p>同一会话连续密语错误触发 10 分钟锁定，失败与成功均写入审计日志。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-section" aria-labelledby="evidence-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">专利与实证</p>
+          <h2 id="evidence-title">技术参照与实时数据</h2>
+        </div>
+      </div>
+      <div class="system-split">
+        <article class="patent-card">
+          <p class="patent-card-kicker">发明专利（申请）</p>
+          <h3>一种基于双密语与动态围栏的无设备支付方法</h3>
+          <dl class="patent-rows">
+            <div><dt>申请号</dt><dd>202511554998.4</dd></div>
+            <div><dt>申请日</dt><dd>2025-10-27</dd></div>
+            <div><dt>当前状态</dt><dd><span class="status-chip">初审合格</span></dd></div>
+          </dl>
+          <p class="patent-card-note">专利是技术参照与原创性佐证，本项目采用增强方案，不宣称与权利要求完全一致。</p>
+          <a class="btn btn-light" href="/patent.html">查看对比与查新</a>
+        </article>
+
+        <div class="system-data">
+          <div class="stats-mini" data-portal-stats>
+            <div class="stat-mini">
+              <strong data-stat="sessions">128</strong>
+              <span>授权会话</span>
+            </div>
+            <div class="stat-mini">
+              <strong data-stat="transactions">342</strong>
+              <span>交易笔数</span>
+            </div>
+            <div class="stat-mini">
+              <strong data-stat="blocked">26</strong>
+              <span>风险拦截</span>
+            </div>
+            <div class="stat-mini">
+              <strong data-stat="schools">12</strong>
+              <span>演示学校</span>
+            </div>
+            <p class="stats-note" data-stats-note>演示占位数据 · 正在加载实时统计…</p>
+          </div>
+
+          <div class="demo-trades">
+            <div class="demo-trades-head">
+              <h3>最近演示交易</h3>
+              <span class="badge badge-warning">演示数据</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead>
+                  <tr><th>时间</th><th>商户</th><th>金额</th><th>结果</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>09:42</td><td>食堂一楼</td><td>¥8.50</td><td><span class="badge badge-success">成功</span></td></tr>
+                  <tr><td>09:35</td><td>小卖部</td><td>¥7.00</td><td><span class="badge badge-success">成功</span></td></tr>
+                  <tr><td>昨日 16:20</td><td>校外便利店</td><td>¥5.00</td><td><span class="badge badge-danger">围栏外拦截</span></td></tr>
+                  <tr><td>昨日 12:05</td><td>小卖部</td><td>¥30.00</td><td><span class="badge badge-danger">超限拦截</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div>
+        <h2>用 5 分钟看完整个闭环</h2>
+        <p>登录 → 建授权 → 终端核销 → 管理看板 → 安全演练 → 手机端。</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn btn-light btn-lg" href="/login.html">进入系统演示</a>
+        <a class="btn btn-outline-light btn-lg" href="/about.html">查看演示脚本</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="portal-foot">
+    <div class="container portal-foot-grid">
+      <div class="foot-brand">
+        <p class="foot-brand-name">广东省教育厅网站</p>
+        <p class="foot-brand-desc">“无手机校园”是本平台的唯一真实业务演示，其余栏目为信息架构占位。</p>
+        <p class="foot-brand-tag">赛事演示原型 · 非官方平台 · 数据均为虚构</p>
+      </div>
+      <div class="foot-col">
+        <h3>快速进入</h3>
+        <ul>
+          <li><a href="/login?role=parent">家长端</a></li>
+          <li><a href="/login?role=merchant">商户终端</a></li>
+          <li><a href="/login?role=admin">管理看板</a></li>
+          <li><a href="/mobile.html">手机版</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>深入了解</h3>
+        <ul>
+          <li><a href="/policy.html">政策背景</a></li>
+          <li><a href="/patent.html">专利与查新</a></li>
+          <li><a href="/about.html">演示说明</a></li>
+          <li><a href="/index.html">返回首页</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>安全边界</h3>
+        <ul>
+          <li><a href="/about.html">已知局限</a></li>
+          <li><a href="/about.html">可信商户假设</a></li>
+          <li><a href="/patent.html">表述边界</a></li>
+          <li><a href="/policy.html">合规说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container portal-foot-bottom">
+      <span>页面版式与标识仅用于赛事演示，不构成官方发布；数据与业务均为虚构</span>
+      <span>第42届韶关市青少年科技创新大赛 · 数学与计算机科学</span>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/static/js/portal.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+

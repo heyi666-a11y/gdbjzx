@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f9e">
+  <meta name="description" content="第42届韶关市青少年科技创新大赛演示原型 · 非官方平台 · 数据均为虚构">
+  <title>学校管理端 · 智考云枢</title>
+  <link rel="stylesheet" href="/static/css/base.css?v=20261210b">
+
+
+  <link rel="stylesheet" href="/static/css/app.css?v=20261210b">
+
+
+<script>
+(function(){
+var origFetch=window.fetch;
+window.fetch=function(input,init){
+  var url=typeof input==="string"?input:(input&&input.url)||"";
+  if(url.indexOf("/api/")>=0){
+    return Promise.resolve(new Response(JSON.stringify({ok:true,data:null,items:[],list:[],staticDemo:true}),{status:200,headers:{"Content-Type":"application/json"}}));
+  }
+  return origFetch.apply(this,arguments);
+};
+var XO=XMLHttpRequest.prototype.open;
+XMLHttpRequest.prototype.open=function(m,u){this.__staticUrl=u;return XO.apply(this,arguments)};
+var XS=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.send=function(){
+  var self=this;
+  if(String(self.__staticUrl||"").indexOf("/api/")>=0){
+    setTimeout(function(){
+      try{Object.defineProperty(self,"status",{value:200});Object.defineProperty(self,"readyState",{value:4});
+      Object.defineProperty(self,"responseText",{value:"{\"ok\":true,\"data\":null,\"staticDemo\":true}"});}catch(e){}
+      if(typeof self.onload==="function")self.onload();
+      self.dispatchEvent(new Event("load"));
+    },30);
+    return;
+  }
+  return XS.apply(this,arguments);
+};
+})();
+</script>
+</head>
+<body class="page-app">
+
+<header class="app-header">
+  <div class="container app-header-inner">
+    <div class="app-header-left">
+      <a class="app-home-link" href="/index.html" aria-label="返回门户首页">门户首页</a>
+      <div class="app-brand">
+        <span class="app-brand-mark" aria-hidden="true">粤</span>
+        <h1 class="app-title">学校管理端</h1>
+      </div>
+      <span class="app-demo-flag">赛事演示原型 · 数据虚构</span>
+    </div>
+    <div class="app-header-right">
+      
+        <span class="app-user">
+          管理员
+          <span class="app-role-tag">学校管理员</span>
+        </span>
+      
+      <a class="app-link" href="/mobile.html">手机版</a>
+      <a class="app-link" href="#" data-logout>退出</a>
+    </div>
+  </div>
+</header>
+
+
+<div class="container app-shell">
+  <aside class="app-side">
+    <p class="side-title">学校管理端</p>
+    <nav class="side-nav" aria-label="管理端导航">
+      <button type="button" class="side-nav-btn is-active" data-admin-view="overview">
+        <span class="side-nav-icon" aria-hidden="true">览</span>看板
+      </button>
+      <button type="button" class="side-nav-btn" data-admin-view="sessions">
+        <span class="side-nav-icon" aria-hidden="true">会</span>会话
+      </button>
+      <button type="button" class="side-nav-btn" data-admin-view="transactions">
+        <span class="side-nav-icon" aria-hidden="true">易</span>交易
+      </button>
+      <button type="button" class="side-nav-btn" data-admin-view="merchants">
+        <span class="side-nav-icon" aria-hidden="true">商</span>商户
+      </button>
+      <button type="button" class="side-nav-btn" data-admin-view="alerts">
+        <span class="side-nav-icon" aria-hidden="true">警</span>告警
+      </button>
+      <button type="button" class="side-nav-btn" data-admin-view="drill">
+        <span class="side-nav-icon" aria-hidden="true">练</span>安全演练
+      </button>
+    </nav>
+    <div class="side-foot">
+      <p class="side-user">当前账号：管理员</p>
+      <button type="button" class="btn btn-danger btn-sm btn-block" id="admin-reset">重置演示数据</button>
+      <p class="side-note">重置会恢复种子数据并清除演示期间新增的会话与交易。</p>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="terminal-head">
+      <div>
+        <h1>学校管理端 · 实时看板</h1>
+        <p class="terminal-head-sub">监控授权会话、核销交易、商户状态与安全拦截，支撑现场答辩演示。</p>
+      </div>
+      <div class="section-actions">
+        <span class="status-badge">专利模块 · 附加演示</span>
+        <span class="status-badge is-active">演示数据</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="refresh-admin">刷新数据</button>
+      </div>
+    </div>
+
+    <section class="view-panel" data-admin-panel="overview">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <p class="stat-label">活跃会话</p>
+          <p class="stat-value is-blue" id="stat-active">--</p>
+          <p class="stat-sub">当前处于生效期的授权</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">今日交易笔数</p>
+          <p class="stat-value" id="stat-today-count">--</p>
+          <p class="stat-sub">含成功与失败的核销请求</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">今日成功金额</p>
+          <p class="stat-value is-blue" id="stat-today-amount">--</p>
+          <p class="stat-sub">仅统计成功核销</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">累计成功率</p>
+          <p class="stat-value is-green" id="stat-success-rate">--</p>
+          <p class="stat-sub">成功交易 / 全部交易</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">累计拦截次数</p>
+          <p class="stat-value is-red" id="stat-blocked">--</p>
+          <p class="stat-sub">失败交易均计入拦截</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>最近 7 日交易趋势</h3>
+          <p class="section-desc">柱状为交易笔数，折线为成功金额（元）。</p>
+          <div class="chart-box">
+            <canvas id="trend-chart" aria-label="7 日交易趋势图"></canvas>
+            <div class="chart-fallback is-hidden" id="trend-fallback"></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3>拦截原因分布</h3>
+          <p class="section-desc">按失败原因统计，展示四重校验的拦截效果。</p>
+          <div class="chart-box">
+            <canvas id="reason-chart" aria-label="拦截原因分布图"></canvas>
+            <div class="chart-fallback is-hidden" id="reason-fallback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" data-admin-panel="sessions" hidden>
+      <div class="section-card">
+        <div class="list-toolbar">
+          <h2>授权会话</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-admin-refresh="sessions">刷新</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr>
+                <th>学生别名 / 会话</th>
+                <th>家长</th>
+                <th class="nowrap">状态</th>
+                <th class="nowrap">剩余额度</th>
+                <th class="nowrap">剩余笔数</th>
+                <th class="nowrap">有效期</th>
+                <th class="nowrap">创建时间</th>
+              </tr>
+            </thead>
+            <tbody id="admin-sessions-body">
+              <tr><td colspan="7" class="table-empty">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" data-admin-panel="transactions" hidden>
+      <div class="section-card">
+        <div class="list-toolbar">
+          <h2>核销交易</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-admin-refresh="transactions">刷新</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr>
+                <th class="nowrap">时间</th>
+                <th>学生</th>
+                <th>商户</th>
+                <th class="nowrap">金额</th>
+                <th class="nowrap">结果</th>
+                <th>失败原因</th>
+              </tr>
+            </thead>
+            <tbody id="admin-transactions-body">
+              <tr><td colspan="6" class="table-empty">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" data-admin-panel="merchants" hidden>
+      <div class="section-card">
+        <div class="list-toolbar">
+          <h2>商户列表</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-admin-refresh="merchants">刷新</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr>
+                <th>商户名称</th>
+                <th>分类</th>
+                <th class="nowrap">坐标（纬度, 经度）</th>
+                <th>所属学校</th>
+                <th class="nowrap">状态</th>
+              </tr>
+            </thead>
+            <tbody id="admin-merchants-body">
+              <tr><td colspan="5" class="table-empty">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" data-admin-panel="alerts" hidden>
+      <div class="section-card">
+        <div class="list-toolbar">
+          <h2>最近告警</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-admin-refresh="alerts">刷新</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead>
+              <tr>
+                <th class="nowrap">时间</th>
+                <th class="nowrap">类型</th>
+                <th>内容</th>
+                <th class="nowrap">处理状态</th>
+              </tr>
+            </thead>
+            <tbody id="admin-alerts-body">
+              <tr><td colspan="4" class="table-empty">正在加载…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" data-admin-panel="drill" hidden>
+      <div class="drill-panel">
+        <div class="section-head">
+          <div>
+            <h2>安全演练</h2>
+            <p class="section-desc">每次演练由服务端生成临时会话，执行真实核销管线并返回 PASS/FAIL。</p>
+          </div>
+        </div>
+        <p class="drill-intro">点击任意一项会运行完整的 7 类演练，并高亮该项结果；演练交易标记为 drill，不计入看板统计。建议答辩时先点“运行全部”。</p>
+        <div class="drill-grid">
+          <button type="button" class="drill-btn" data-drill="0"><strong>重放攻击</strong><small>同一 requestId 重复提交</small></button>
+          <button type="button" class="drill-btn" data-drill="1"><strong>围栏外核销</strong><small>校外商户坐标不在多边形内</small></button>
+          <button type="button" class="drill-btn" data-drill="2"><strong>超出限额</strong><small>金额大于单笔限额</small></button>
+          <button type="button" class="drill-btn" data-drill="3"><strong>过期授权</strong><small>使用已过期会话核销</small></button>
+          <button type="button" class="drill-btn" data-drill="4"><strong>密语错配</strong><small>错误个人密语</small></button>
+          <button type="button" class="drill-btn" data-drill="5"><strong>并发抢占</strong><small>maxTx=1 时两笔同时提交</small></button>
+          <button type="button" class="drill-btn" data-drill="6"><strong>连续错码限流</strong><small>5 次错误后锁定 10 分钟</small></button>
+          <button type="button" class="drill-btn is-all" data-drill-all><strong>运行全部安全演练</strong><small>一次执行 7 类攻击并汇总 PASS/FAIL</small></button>
+        </div>
+        <p class="drill-status" id="drill-status">尚未运行演练。点击上方按钮开始。</p>
+        <div class="drill-results" id="drill-results"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer gd-footer">
+  <div class="container footer-inner">
+    <p class="gd-footer-org">智考云枢　·　大模型驱动的全学科智能命题与测评平台</p>
+    <p class="gd-footer-sub">主办：广东省教育厅　·　网站标识码：4400000032（版式参照）</p>
+    <p class="gd-footer-line">地址：广州市东风东路 723 号　·　邮编：510080　·　技术支持：赛事演示环境</p>
+    <p class="demo-notice">赛事演示原型 · 非官方平台 · 数据均为虚构 · 标识仅用于赛事展示</p>
+    <p class="footer-meta">第42届韶关市青少年科技创新大赛 · 数学与计算机科学</p>
+  </div>
+</footer>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+
+
+<script src="/vendor/chartjs/chart.umd.js"></script>
+
+<script src="/static/js/admin.js"></script>
+
+
+<style>#zks-float{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;gap:10px;align-items:center;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}#zks-float a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em;transition:.2s;box-shadow:0 16px 38px rgba(6,26,48,.35)}#zks-float a.primary{color:#04121f;background:linear-gradient(120deg,#9ff0ff,#5ee7ff 45%,#b39cff)}#zks-float a.primary:hover{transform:translateY(-2px);box-shadow:0 22px 46px rgba(60,200,255,.45)}#zks-float a.ghost{color:#0b2a44;background:rgba(255,255,255,.86);border:1px solid rgba(10,60,100,.14)}#zks-float a.ghost:hover{background:#fff;transform:translateY(-2px)}@media(max-width:560px){#zks-float{right:14px;bottom:14px;flex-direction:column;align-items:flex-end}#zks-float a{padding:10px 14px;font-size:12px}}</style>
+<div id="zks-float"><a class="ghost" href="/index.html">平台首页</a><a class="primary" href="/studio.html">AI 微课工坊 →</a></div>
+</body>
+</html>
+
