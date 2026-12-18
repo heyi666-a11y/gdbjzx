@@ -1,0 +1,3301 @@
+{
+  "meta": {
+    "version": 1,
+    "seededAt": "2026-12-10T12:10:11.993Z",
+    "demoDate": "2026-12-10",
+    "note": "赛事演示原型 · 非官方平台 · 数据均为虚构"
+  },
+  "settings": {
+    "ai": {
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-chat",
+      "apiKey": "sk-8e81bf620e034d4299a18a1c86fdb960",
+      "asrMode": "auto",
+      "updatedAt": "2026-12-18T06:59:05.698Z"
+    }
+  },
+  "users": [
+    {
+      "id": "p1",
+      "role": "parent",
+      "name": "家长01",
+      "username": "parent01",
+      "passwordHash": "scrypt$4db55b8bb2dd04b9aa5422b1d3b92b38$a5c714cb066cb6d4a81b4a4a03802533e29462c4df0b0a351cd8afa370214a02",
+      "schoolId": "s1",
+      "studentAliases": [
+        "小北"
+      ],
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    },
+    {
+      "id": "m1",
+      "role": "merchant",
+      "name": "食堂一楼",
+      "username": "merchant01",
+      "passwordHash": "scrypt$4db55b8bb2dd04b9aa5422b1d3b92b38$a5c714cb066cb6d4a81b4a4a03802533e29462c4df0b0a351cd8afa370214a02",
+      "schoolId": "s1",
+      "merchantId": "m1",
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    },
+    {
+      "id": "t1",
+      "role": "teacher",
+      "name": "教师01",
+      "username": "teacher01",
+      "passwordHash": "scrypt$4db55b8bb2dd04b9aa5422b1d3b92b38$a5c714cb066cb6d4a81b4a4a03802533e29462c4df0b0a351cd8afa370214a02",
+      "schoolId": "s1",
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    },
+    {
+      "id": "a1",
+      "role": "admin",
+      "name": "管理员",
+      "username": "admin",
+      "passwordHash": "scrypt$4db55b8bb2dd04b9aa5422b1d3b92b38$a5c714cb066cb6d4a81b4a4a03802533e29462c4df0b0a351cd8afa370214a02",
+      "schoolId": "s1",
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    }
+  ],
+  "schools": [
+    {
+      "id": "s1",
+      "name": "广东北江中学（演示）",
+      "center": {
+        "lat": 24.81,
+        "lng": 113.597
+      },
+      "demoPolygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.5925,
+              24.8135
+            ],
+            [
+              113.6015,
+              24.813
+            ],
+            [
+              113.6025,
+              24.8075
+            ],
+            [
+              113.595,
+              24.8055
+            ],
+            [
+              113.5905,
+              24.8095
+            ],
+            [
+              113.5925,
+              24.8135
+            ]
+          ]
+        ]
+      },
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    }
+  ],
+  "merchants": [
+    {
+      "id": "m1",
+      "name": "食堂一楼",
+      "schoolId": "s1",
+      "lat": 24.8105,
+      "lng": 113.5975,
+      "category": "食堂",
+      "active": true,
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    },
+    {
+      "id": "m2",
+      "name": "小卖部",
+      "schoolId": "s1",
+      "lat": 24.8088,
+      "lng": 113.5962,
+      "category": "零售",
+      "active": true,
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    },
+    {
+      "id": "m3",
+      "name": "校外便利店",
+      "schoolId": "s1",
+      "lat": 24.821,
+      "lng": 113.612,
+      "category": "零售（围栏外）",
+      "active": true,
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "ss_demo",
+      "parentId": "p1",
+      "schoolId": "s1",
+      "studentAlias": "小北",
+      "personalCodeHash": "scrypt$ee08ec09915a54c781f4fb5d7fa97484$439c3f5416acbdb0477bab9181f78ffd8c4d110b7722df240e602b2bf0166354",
+      "validFrom": "2026-12-09T16:00:00.000Z",
+      "validTo": "2026-12-10T15:59:59.999Z",
+      "perTxLimit": 20,
+      "totalLimit": 50,
+      "maxTx": 5,
+      "usedCount": 2,
+      "usedAmount": 15.5,
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.5925,
+              24.8135
+            ],
+            [
+              113.6015,
+              24.813
+            ],
+            [
+              113.6025,
+              24.8075
+            ],
+            [
+              113.595,
+              24.8055
+            ],
+            [
+              113.5905,
+              24.8095
+            ],
+            [
+              113.5925,
+              24.8135
+            ]
+          ]
+        ]
+      },
+      "status": "active",
+      "failCount": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T06:10:12.113Z"
+    },
+    {
+      "id": "ss_expired",
+      "parentId": "p1",
+      "schoolId": "s1",
+      "studentAlias": "小北",
+      "personalCodeHash": "scrypt$e0007f47d0a5cf4baf98182bad255054$508ecec2bc700fcc6080859d270b068ed7e35c00c54eec9ddf68851147fd3373",
+      "validFrom": "2026-12-07T12:10:11.993Z",
+      "validTo": "2026-12-08T16:00:00.000Z",
+      "perTxLimit": 20,
+      "totalLimit": 50,
+      "maxTx": 5,
+      "usedCount": 0,
+      "usedAmount": 0,
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.5925,
+              24.8135
+            ],
+            [
+              113.6015,
+              24.813
+            ],
+            [
+              113.6025,
+              24.8075
+            ],
+            [
+              113.595,
+              24.8055
+            ],
+            [
+              113.5905,
+              24.8095
+            ],
+            [
+              113.5925,
+              24.8135
+            ]
+          ]
+        ]
+      },
+      "status": "active",
+      "failCount": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-07T12:10:11.993Z"
+    },
+    {
+      "id": "ss_exhausted",
+      "parentId": "p1",
+      "schoolId": "s1",
+      "studentAlias": "小北",
+      "personalCodeHash": "scrypt$5fc8c29f55f292e047548af8406f42d5$96e6a292cf1e77d1083d7168800010c811d095e2c70b48dedbc2bfad10dddbdc",
+      "validFrom": "2026-12-09T16:00:00.000Z",
+      "validTo": "2026-12-10T15:59:59.999Z",
+      "perTxLimit": 20,
+      "totalLimit": 30,
+      "maxTx": 2,
+      "usedCount": 2,
+      "usedAmount": 30,
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.5925,
+              24.8135
+            ],
+            [
+              113.6015,
+              24.813
+            ],
+            [
+              113.6025,
+              24.8075
+            ],
+            [
+              113.595,
+              24.8055
+            ],
+            [
+              113.5905,
+              24.8095
+            ],
+            [
+              113.5925,
+              24.8135
+            ]
+          ]
+        ]
+      },
+      "status": "active",
+      "failCount": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T07:10:12.113Z"
+    },
+    {
+      "id": "ss_revoked",
+      "parentId": "p1",
+      "schoolId": "s1",
+      "studentAlias": "小北",
+      "personalCodeHash": "scrypt$0c5971682f06926378677c93b00708c6$265e16c989537fd35bc3057da078b27bcb2127b2058c767a137813f48df08188",
+      "validFrom": "2026-12-09T16:00:00.000Z",
+      "validTo": "2026-12-10T15:59:59.999Z",
+      "perTxLimit": 20,
+      "totalLimit": 50,
+      "maxTx": 5,
+      "usedCount": 0,
+      "usedAmount": 0,
+      "polygon": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.5925,
+              24.8135
+            ],
+            [
+              113.6015,
+              24.813
+            ],
+            [
+              113.6025,
+              24.8075
+            ],
+            [
+              113.595,
+              24.8055
+            ],
+            [
+              113.5905,
+              24.8095
+            ],
+            [
+              113.5925,
+              24.8135
+            ]
+          ]
+        ]
+      },
+      "status": "revoked",
+      "revokedAt": "2026-12-10T08:10:12.113Z",
+      "failCount": 0,
+      "lockedUntil": null,
+      "createdAt": "2026-12-10T04:10:12.113Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_010",
+      "requestId": "seed_req_010",
+      "sessionId": "ss_demo",
+      "merchantId": "m2",
+      "amount": 30,
+      "status": "failed",
+      "reason": "LIMIT_EXCEEDED",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-04T04:05:00.000Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_009",
+      "requestId": "seed_req_009",
+      "sessionId": "ss_demo",
+      "merchantId": "m1",
+      "amount": 4,
+      "status": "failed",
+      "reason": "SCENE_INVALID",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-05T01:30:00.000Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_008",
+      "requestId": "seed_req_008",
+      "sessionId": "ss_demo",
+      "merchantId": "m2",
+      "amount": 9,
+      "status": "failed",
+      "reason": "CODE_MISMATCH",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-06T07:20:00.000Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_007",
+      "requestId": "seed_req_007",
+      "sessionId": "ss_exhausted",
+      "merchantId": "m1",
+      "amount": 6,
+      "status": "failed",
+      "reason": "SESSION_EXHAUSTED",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-07T03:10:00.000Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_005",
+      "requestId": "seed_req_005",
+      "sessionId": "ss_expired",
+      "merchantId": "m1",
+      "amount": 3,
+      "status": "failed",
+      "reason": "SESSION_EXPIRED",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-08T02:15:00.000Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_006",
+      "requestId": "seed_req_006",
+      "sessionId": "ss_revoked",
+      "merchantId": "m2",
+      "amount": 4,
+      "status": "failed",
+      "reason": "SESSION_REVOKED",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-08T05:45:00.000Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_004",
+      "requestId": "seed_req_004",
+      "sessionId": "ss_demo",
+      "merchantId": "m3",
+      "amount": 5,
+      "status": "failed",
+      "reason": "MERCHANT_OUTSIDE",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-09T10:10:12.113Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_001",
+      "requestId": "seed_req_001",
+      "sessionId": "ss_demo",
+      "merchantId": "m1",
+      "amount": 8.5,
+      "status": "success",
+      "reason": null,
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-10T09:10:12.113Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_002",
+      "requestId": "seed_req_002",
+      "sessionId": "ss_demo",
+      "merchantId": "m1",
+      "amount": 25,
+      "status": "failed",
+      "reason": "LIMIT_EXCEEDED",
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-10T09:40:12.113Z",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "tx_003",
+      "requestId": "seed_req_003",
+      "sessionId": "ss_demo",
+      "merchantId": "m2",
+      "amount": 7,
+      "status": "success",
+      "reason": null,
+      "sceneCodeMasked": "***",
+      "drill": false,
+      "createdAt": "2026-12-10T11:10:12.113Z",
+      "ip": "127.0.0.1"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "audit_5f02878c1923",
+      "actor": "user:a1",
+      "action": "login.success",
+      "detail": "role=admin",
+      "createdAt": "2026-12-10T12:29:00.715Z"
+    },
+    {
+      "id": "audit_376a7a625527",
+      "actor": "user:t1",
+      "action": "login.success",
+      "detail": "role=teacher",
+      "createdAt": "2026-12-10T12:28:31.943Z"
+    },
+    {
+      "id": "audit_4408d339ab45",
+      "actor": "user:t1",
+      "action": "login.success",
+      "detail": "role=teacher",
+      "createdAt": "2026-12-10T12:28:07.944Z"
+    },
+    {
+      "id": "audit_14a2e606dbb6",
+      "actor": "user:t1",
+      "action": "login.success",
+      "detail": "role=teacher",
+      "createdAt": "2026-12-10T12:27:44.263Z"
+    },
+    {
+      "id": "audit_e4819f78d1f6",
+      "actor": "user:a1",
+      "action": "login.success",
+      "detail": "role=admin",
+      "createdAt": "2026-12-10T12:21:09.194Z"
+    },
+    {
+      "id": "audit_15c599a2c829",
+      "actor": "user:a1",
+      "action": "login.success",
+      "detail": "role=admin",
+      "createdAt": "2026-12-10T12:12:38.754Z"
+    },
+    {
+      "id": "audit_11a96ca27abb",
+      "actor": "user:a1",
+      "action": "demo.reset",
+      "detail": "演示数据已恢复种子状态",
+      "createdAt": "2026-12-10T12:10:12.114Z"
+    },
+    {
+      "id": "audit_004",
+      "actor": "merchant:m1",
+      "action": "redeem.success",
+      "detail": "session=ss_demo amount=8.5 request=seed_req_001",
+      "createdAt": "2026-12-10T09:10:12.113Z"
+    },
+    {
+      "id": "audit_003",
+      "actor": "merchant:m1",
+      "action": "redeem.failed",
+      "detail": "reason=LIMIT_EXCEEDED session=ss_demo amount=25",
+      "createdAt": "2026-12-10T09:40:12.113Z"
+    },
+    {
+      "id": "audit_002",
+      "actor": "user:p1",
+      "action": "session.revoked",
+      "detail": "session=ss_revoked",
+      "createdAt": "2026-12-10T08:10:12.113Z"
+    },
+    {
+      "id": "audit_001",
+      "actor": "user:a1",
+      "action": "login.success",
+      "detail": "role=admin",
+      "createdAt": "2026-12-10T12:10:11.993Z"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "al_003",
+      "type": "rate_limited",
+      "message": "会话 ss_demo 曾连续密语错误，已触发 10 分钟锁定",
+      "sessionId": "ss_demo",
+      "createdAt": "2026-12-10T07:40:12.113Z",
+      "resolved": true
+    },
+    {
+      "id": "al_002",
+      "type": "merchant_outside",
+      "message": "校外便利店（围栏外）尝试核销会话 ss_demo，被围栏校验拦截",
+      "sessionId": "ss_demo",
+      "createdAt": "2026-12-09T10:10:12.113Z",
+      "resolved": false
+    },
+    {
+      "id": "al_001",
+      "type": "limit_exceeded",
+      "message": "会话 ss_demo 出现超限额核销尝试（¥25.00，单笔上限 ¥20.00）",
+      "sessionId": "ss_demo",
+      "createdAt": "2026-12-10T09:40:12.113Z",
+      "resolved": false
+    }
+  ],
+  "aiPapers": [
+    {
+      "id": "paper_e019c5fdf43e",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:29:00.727Z",
+      "params": {
+        "subject": "数学",
+        "grade": "高一",
+        "topics": [
+          "函数的单调性与最值"
+        ],
+        "count": 6,
+        "difficulty": "中等",
+        "types": [
+          "single",
+          "short"
+        ],
+        "requirements": "贴近广东新高考，基础与综合各半"
+      },
+      "paper": {
+        "title": "高一数学阶段测评卷（本地演示样卷）",
+        "totalScore": 100,
+        "subject": "数学",
+        "grade": "高一",
+        "difficulty": "中等",
+        "topics": [
+          "函数的单调性与最值"
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "stem": "函数 f(x)=x²-4x+3 的单调递增区间是（ ）",
+            "options": [
+              "A. (-∞,2]",
+              "B. [2,+∞)",
+              "C. (-∞,-2]",
+              "D. [-2,+∞)"
+            ],
+            "answer": "B",
+            "analysis": "二次函数图象开口向上，对称轴为 x=2，因此在 [2,+∞) 上单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q2",
+            "type": "single",
+            "stem": "下列函数中，在 (0,+∞) 上单调递减的是（ ）",
+            "options": [
+              "A. y=x²",
+              "B. y=1/x",
+              "C. y=x³",
+              "D. y=2x"
+            ],
+            "answer": "B",
+            "analysis": "y=1/x 在 (0,+∞) 上单调递减；其余三个函数在 (0,+∞) 上均单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q3",
+            "type": "single",
+            "stem": "若 f′(x)>0 在区间 (a,b) 内恒成立，则 f(x) 在 (a,b) 内（ ）",
+            "options": [
+              "A. 单调递增",
+              "B. 单调递减",
+              "C. 先增后减",
+              "D. 无法确定"
+            ],
+            "answer": "A",
+            "analysis": "导数符号刻画函数单调性：导数恒正，函数在该区间上单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q4",
+            "type": "single",
+            "stem": "已知 f(x)=x³-3x，则 f′(1) 的值为（ ）",
+            "options": [
+              "A. 0",
+              "B. 3",
+              "C. -3",
+              "D. 6"
+            ],
+            "answer": "A",
+            "analysis": "f′(x)=3x²-3，代入 x=1 得 f′(1)=0。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q5",
+            "type": "short",
+            "stem": "讨论函数 f(x)=x³-3x 的单调性，并求其极值。",
+            "options": [],
+            "answer": "f′(x)=3x²-3=3(x-1)(x+1)。当 x<-1 或 x>1 时 f′(x)>0，函数单调递增；当 -1<x<1 时 f′(x)<0，函数单调递减。极大值为 f(-1)=2，极小值为 f(1)=-2。",
+            "analysis": "按“求导—解方程—列表判号—写结论”的步骤完成，注意极值点与单调区间的对应关系。",
+            "knowledge": "函数的单调性与最值",
+            "score": 16
+          },
+          {
+            "id": "q6",
+            "type": "short",
+            "stem": "已知函数 f(x)=x²-2ax+3 在区间 [1,2] 上单调递增，求实数 a 的取值范围。",
+            "options": [],
+            "answer": "二次函数对称轴为 x=a。要在 [1,2] 上单调递增，需 a≤1，故 a 的取值范围是 (-∞,1]。",
+            "analysis": "结合图象可知，区间应位于对称轴右侧，即 a≤1。",
+            "knowledge": "函数的单调性与最值",
+            "score": 16
+          }
+        ],
+        "createdAt": "2026-12-10T12:29:00.726Z"
+      },
+      "meta": {
+        "model": "本地演示题库",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试",
+        "search": null
+      }
+    },
+    {
+      "id": "paper_356d6f7c4420",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:21:09.204Z",
+      "params": {
+        "subject": "数学",
+        "grade": "高一",
+        "topics": [
+          "函数的单调性与最值"
+        ],
+        "count": 6,
+        "difficulty": "中等",
+        "types": [
+          "single",
+          "short"
+        ],
+        "requirements": "贴近广东新高考，基础与综合各半"
+      },
+      "paper": {
+        "title": "高一数学阶段测评卷（本地演示样卷）",
+        "totalScore": 100,
+        "subject": "数学",
+        "grade": "高一",
+        "difficulty": "中等",
+        "topics": [
+          "函数的单调性与最值"
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "stem": "函数 f(x)=x²-4x+3 的单调递增区间是（ ）",
+            "options": [
+              "A. (-∞,2]",
+              "B. [2,+∞)",
+              "C. (-∞,-2]",
+              "D. [-2,+∞)"
+            ],
+            "answer": "B",
+            "analysis": "二次函数图象开口向上，对称轴为 x=2，因此在 [2,+∞) 上单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q2",
+            "type": "single",
+            "stem": "下列函数中，在 (0,+∞) 上单调递减的是（ ）",
+            "options": [
+              "A. y=x²",
+              "B. y=1/x",
+              "C. y=x³",
+              "D. y=2x"
+            ],
+            "answer": "B",
+            "analysis": "y=1/x 在 (0,+∞) 上单调递减；其余三个函数在 (0,+∞) 上均单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q3",
+            "type": "single",
+            "stem": "若 f′(x)>0 在区间 (a,b) 内恒成立，则 f(x) 在 (a,b) 内（ ）",
+            "options": [
+              "A. 单调递增",
+              "B. 单调递减",
+              "C. 先增后减",
+              "D. 无法确定"
+            ],
+            "answer": "A",
+            "analysis": "导数符号刻画函数单调性：导数恒正，函数在该区间上单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q4",
+            "type": "single",
+            "stem": "已知 f(x)=x³-3x，则 f′(1) 的值为（ ）",
+            "options": [
+              "A. 0",
+              "B. 3",
+              "C. -3",
+              "D. 6"
+            ],
+            "answer": "A",
+            "analysis": "f′(x)=3x²-3，代入 x=1 得 f′(1)=0。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q5",
+            "type": "short",
+            "stem": "讨论函数 f(x)=x³-3x 的单调性，并求其极值。",
+            "options": [],
+            "answer": "f′(x)=3x²-3=3(x-1)(x+1)。当 x<-1 或 x>1 时 f′(x)>0，函数单调递增；当 -1<x<1 时 f′(x)<0，函数单调递减。极大值为 f(-1)=2，极小值为 f(1)=-2。",
+            "analysis": "按“求导—解方程—列表判号—写结论”的步骤完成，注意极值点与单调区间的对应关系。",
+            "knowledge": "函数的单调性与最值",
+            "score": 16
+          },
+          {
+            "id": "q6",
+            "type": "short",
+            "stem": "已知函数 f(x)=x²-2ax+3 在区间 [1,2] 上单调递增，求实数 a 的取值范围。",
+            "options": [],
+            "answer": "二次函数对称轴为 x=a。要在 [1,2] 上单调递增，需 a≤1，故 a 的取值范围是 (-∞,1]。",
+            "analysis": "结合图象可知，区间应位于对称轴右侧，即 a≤1。",
+            "knowledge": "函数的单调性与最值",
+            "score": 16
+          }
+        ],
+        "createdAt": "2026-12-10T12:21:09.204Z"
+      },
+      "meta": {
+        "model": "本地演示题库",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试",
+        "search": null
+      }
+    },
+    {
+      "id": "paper_fbbfae828710",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:13:17.377Z",
+      "params": {
+        "subject": "数学",
+        "grade": "高一",
+        "topics": [
+          "函数单调性"
+        ],
+        "count": 4,
+        "difficulty": "中等",
+        "types": [
+          "single",
+          "fill",
+          "short"
+        ],
+        "requirements": ""
+      },
+      "paper": {
+        "title": "高一数学阶段测评卷（本地演示样卷）",
+        "totalScore": 100,
+        "subject": "数学",
+        "grade": "高一",
+        "difficulty": "中等",
+        "topics": [
+          "函数单调性"
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "stem": "函数 f(x)=x²-4x+3 的单调递增区间是（ ）",
+            "options": [
+              "A. (-∞,2]",
+              "B. [2,+∞)",
+              "C. (-∞,-2]",
+              "D. [-2,+∞)"
+            ],
+            "answer": "B",
+            "analysis": "二次函数图象开口向上，对称轴为 x=2，因此在 [2,+∞) 上单调递增。",
+            "knowledge": "函数单调性",
+            "score": 25
+          },
+          {
+            "id": "q2",
+            "type": "single",
+            "stem": "下列函数中，在 (0,+∞) 上单调递减的是（ ）",
+            "options": [
+              "A. y=x²",
+              "B. y=1/x",
+              "C. y=x³",
+              "D. y=2x"
+            ],
+            "answer": "B",
+            "analysis": "y=1/x 在 (0,+∞) 上单调递减；其余三个函数在 (0,+∞) 上均单调递增。",
+            "knowledge": "函数单调性",
+            "score": 25
+          },
+          {
+            "id": "q3",
+            "type": "fill",
+            "stem": "函数 f(x)=x²-2x 的单调递增区间是 ____。",
+            "options": [],
+            "answer": "[1,+∞)",
+            "analysis": "对称轴为 x=1，开口向上，故递增区间为 [1,+∞)。",
+            "knowledge": "函数单调性",
+            "score": 25
+          },
+          {
+            "id": "q4",
+            "type": "short",
+            "stem": "讨论函数 f(x)=x³-3x 的单调性，并求其极值。",
+            "options": [],
+            "answer": "f′(x)=3x²-3=3(x-1)(x+1)。当 x<-1 或 x>1 时 f′(x)>0，函数单调递增；当 -1<x<1 时 f′(x)<0，函数单调递减。极大值为 f(-1)=2，极小值为 f(1)=-2。",
+            "analysis": "按“求导—解方程—列表判号—写结论”的步骤完成，注意极值点与单调区间的对应关系。",
+            "knowledge": "函数单调性",
+            "score": 25
+          }
+        ],
+        "createdAt": "2026-12-10T12:13:17.377Z"
+      },
+      "meta": {
+        "model": "本地演示题库",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试",
+        "search": {
+          "provider": "duckduckgo",
+          "query": "高一 数学 函数单调性 历年真题 考点 题型",
+          "resultCount": 0,
+          "fallback": true,
+          "reason": "fetch failed",
+          "latency": 10609,
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "paper_e60cb64b89ea",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:12:38.765Z",
+      "params": {
+        "subject": "数学",
+        "grade": "高一",
+        "topics": [
+          "函数的单调性与最值"
+        ],
+        "count": 6,
+        "difficulty": "中等",
+        "types": [
+          "single",
+          "short"
+        ],
+        "requirements": "贴近广东新高考，基础与综合各半"
+      },
+      "paper": {
+        "title": "高一数学阶段测评卷（本地演示样卷）",
+        "totalScore": 100,
+        "subject": "数学",
+        "grade": "高一",
+        "difficulty": "中等",
+        "topics": [
+          "函数的单调性与最值"
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "single",
+            "stem": "函数 f(x)=x²-4x+3 的单调递增区间是（ ）",
+            "options": [
+              "A. (-∞,2]",
+              "B. [2,+∞)",
+              "C. (-∞,-2]",
+              "D. [-2,+∞)"
+            ],
+            "answer": "B",
+            "analysis": "二次函数图象开口向上，对称轴为 x=2，因此在 [2,+∞) 上单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q2",
+            "type": "single",
+            "stem": "下列函数中，在 (0,+∞) 上单调递减的是（ ）",
+            "options": [
+              "A. y=x²",
+              "B. y=1/x",
+              "C. y=x³",
+              "D. y=2x"
+            ],
+            "answer": "B",
+            "analysis": "y=1/x 在 (0,+∞) 上单调递减；其余三个函数在 (0,+∞) 上均单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q3",
+            "type": "single",
+            "stem": "若 f′(x)>0 在区间 (a,b) 内恒成立，则 f(x) 在 (a,b) 内（ ）",
+            "options": [
+              "A. 单调递增",
+              "B. 单调递减",
+              "C. 先增后减",
+              "D. 无法确定"
+            ],
+            "answer": "A",
+            "analysis": "导数符号刻画函数单调性：导数恒正，函数在该区间上单调递增。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q4",
+            "type": "single",
+            "stem": "已知 f(x)=x³-3x，则 f′(1) 的值为（ ）",
+            "options": [
+              "A. 0",
+              "B. 3",
+              "C. -3",
+              "D. 6"
+            ],
+            "answer": "A",
+            "analysis": "f′(x)=3x²-3，代入 x=1 得 f′(1)=0。",
+            "knowledge": "函数的单调性与最值",
+            "score": 17
+          },
+          {
+            "id": "q5",
+            "type": "short",
+            "stem": "讨论函数 f(x)=x³-3x 的单调性，并求其极值。",
+            "options": [],
+            "answer": "f′(x)=3x²-3=3(x-1)(x+1)。当 x<-1 或 x>1 时 f′(x)>0，函数单调递增；当 -1<x<1 时 f′(x)<0，函数单调递减。极大值为 f(-1)=2，极小值为 f(1)=-2。",
+            "analysis": "按“求导—解方程—列表判号—写结论”的步骤完成，注意极值点与单调区间的对应关系。",
+            "knowledge": "函数的单调性与最值",
+            "score": 16
+          },
+          {
+            "id": "q6",
+            "type": "short",
+            "stem": "已知函数 f(x)=x²-2ax+3 在区间 [1,2] 上单调递增，求实数 a 的取值范围。",
+            "options": [],
+            "answer": "二次函数对称轴为 x=a。要在 [1,2] 上单调递增，需 a≤1，故 a 的取值范围是 (-∞,1]。",
+            "analysis": "结合图象可知，区间应位于对称轴右侧，即 a≤1。",
+            "knowledge": "函数的单调性与最值",
+            "score": 16
+          }
+        ],
+        "createdAt": "2026-12-10T12:12:38.765Z"
+      },
+      "meta": {
+        "model": "本地演示题库",
+        "latency": 1,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试",
+        "search": null
+      }
+    }
+  ],
+  "aiGradings": [
+    {
+      "id": "grading_b99da67926f0",
+      "paperId": null,
+      "paperTitle": "高一数学阶段测评卷（本地演示样卷）",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:29:00.732Z",
+      "model": "未调用模型",
+      "latency": 2,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "results": [
+        {
+          "name": "小北",
+          "total": 71.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        },
+        {
+          "name": "小南",
+          "total": 54.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 0,
+              "max": 17,
+              "reason": "答案与标准答案不一致",
+              "comment": "标准答案：B"
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        },
+        {
+          "name": "小东",
+          "total": 71.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        }
+      ],
+      "summary": {
+        "average": 66.3,
+        "distribution": [
+          {
+            "range": "0-59",
+            "count": 1
+          },
+          {
+            "range": "60-69",
+            "count": 0
+          },
+          {
+            "range": "70-79",
+            "count": 2
+          },
+          {
+            "range": "80-89",
+            "count": 0
+          },
+          {
+            "range": "90-100",
+            "count": 0
+          }
+        ],
+        "questionAccuracy": [
+          {
+            "qid": "q1",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q2",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 66.67,
+            "correctRate": 66.67
+          },
+          {
+            "qid": "q3",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q4",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q5",
+            "type": "short",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 9.13,
+            "correctRate": null
+          },
+          {
+            "qid": "q6",
+            "type": "short",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 15.69,
+            "correctRate": null
+          }
+        ],
+        "knowledgeMastery": [
+          {
+            "knowledge": "函数的单调性与最值",
+            "mastery": 66.3,
+            "questionCount": 6
+          }
+        ]
+      },
+      "warning": "AI 未配置/失败：尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试；主观题已用本地要点匹配预评分，建议教师复核，客观题已按标准答案判分"
+    },
+    {
+      "id": "grading_dc5b8e57d162",
+      "paperId": null,
+      "paperTitle": "高一数学阶段测评卷（本地演示样卷）",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:21:09.208Z",
+      "model": "未调用模型",
+      "latency": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "results": [
+        {
+          "name": "小北",
+          "total": 71.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        },
+        {
+          "name": "小南",
+          "total": 54.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 0,
+              "max": 17,
+              "reason": "答案与标准答案不一致",
+              "comment": "标准答案：B"
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        },
+        {
+          "name": "小东",
+          "total": 71.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        }
+      ],
+      "summary": {
+        "average": 66.3,
+        "distribution": [
+          {
+            "range": "0-59",
+            "count": 1
+          },
+          {
+            "range": "60-69",
+            "count": 0
+          },
+          {
+            "range": "70-79",
+            "count": 2
+          },
+          {
+            "range": "80-89",
+            "count": 0
+          },
+          {
+            "range": "90-100",
+            "count": 0
+          }
+        ],
+        "questionAccuracy": [
+          {
+            "qid": "q1",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q2",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 66.67,
+            "correctRate": 66.67
+          },
+          {
+            "qid": "q3",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q4",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q5",
+            "type": "short",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 9.13,
+            "correctRate": null
+          },
+          {
+            "qid": "q6",
+            "type": "short",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 15.69,
+            "correctRate": null
+          }
+        ],
+        "knowledgeMastery": [
+          {
+            "knowledge": "函数的单调性与最值",
+            "mastery": 66.3,
+            "questionCount": 6
+          }
+        ]
+      },
+      "warning": "AI 未配置/失败：尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试；主观题已用本地要点匹配预评分，建议教师复核，客观题已按标准答案判分"
+    },
+    {
+      "id": "grading_13047f4aaa19",
+      "paperId": null,
+      "paperTitle": "高一数学阶段测评卷（本地演示样卷）",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:12:38.770Z",
+      "model": "未调用模型",
+      "latency": 1,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "results": [
+        {
+          "name": "小北",
+          "total": 71.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        },
+        {
+          "name": "小南",
+          "total": 54.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 0,
+              "max": 17,
+              "reason": "答案与标准答案不一致",
+              "comment": "标准答案：B"
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        },
+        {
+          "name": "小东",
+          "total": 71.97,
+          "max": 100,
+          "items": [
+            {
+              "qid": "q1",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q2",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q3",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q4",
+              "type": "single",
+              "knowledge": "函数的单调性与最值",
+              "score": 17,
+              "max": 17,
+              "reason": "答案正确",
+              "comment": ""
+            },
+            {
+              "qid": "q5",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 1.46,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 12%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            },
+            {
+              "qid": "q6",
+              "type": "short",
+              "knowledge": "函数的单调性与最值",
+              "score": 2.51,
+              "max": 16,
+              "reason": "本地预评分（AI 未配置）：覆盖参考答案要点约 14%",
+              "comment": "未接入大模型，主观题按要点覆盖度预评分，建议教师复核表述与步骤。"
+            }
+          ],
+          "weakPoints": [
+            "函数的单调性与最值"
+          ]
+        }
+      ],
+      "summary": {
+        "average": 66.3,
+        "distribution": [
+          {
+            "range": "0-59",
+            "count": 1
+          },
+          {
+            "range": "60-69",
+            "count": 0
+          },
+          {
+            "range": "70-79",
+            "count": 2
+          },
+          {
+            "range": "80-89",
+            "count": 0
+          },
+          {
+            "range": "90-100",
+            "count": 0
+          }
+        ],
+        "questionAccuracy": [
+          {
+            "qid": "q1",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q2",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 66.67,
+            "correctRate": 66.67
+          },
+          {
+            "qid": "q3",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q4",
+            "type": "single",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 100,
+            "correctRate": 100
+          },
+          {
+            "qid": "q5",
+            "type": "short",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 9.13,
+            "correctRate": null
+          },
+          {
+            "qid": "q6",
+            "type": "short",
+            "knowledge": "函数的单调性与最值",
+            "accuracy": 15.69,
+            "correctRate": null
+          }
+        ],
+        "knowledgeMastery": [
+          {
+            "knowledge": "函数的单调性与最值",
+            "mastery": 66.3,
+            "questionCount": 6
+          }
+        ]
+      },
+      "warning": "AI 未配置/失败：尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试；主观题已用本地要点匹配预评分，建议教师复核，客观题已按标准答案判分"
+    }
+  ],
+  "aiSpeaking": [
+    {
+      "id": "speaking_f80b43c97126",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:29:00.737Z",
+      "prompt": "请用英语介绍你的学校生活，时长约一分钟。",
+      "transcript": "My school life is busy but interesting. I usually get up at six thirty and go to school by bike. We have eight classes every day. My favourite subject is English because I like reading stories. After class I play basketball with my classmates.",
+      "transcriptSource": "text",
+      "result": {
+        "total": 82,
+        "max": 100,
+        "dimensions": [
+          {
+            "key": "content",
+            "label": "内容完整度",
+            "score": 20,
+            "max": 25,
+            "comment": "要点基本覆盖，可补充细节与例子。"
+          },
+          {
+            "key": "accuracy",
+            "label": "语言准确性",
+            "score": 24,
+            "max": 25,
+            "comment": "句式基本正确，注意时态与单复数一致。"
+          },
+          {
+            "key": "fluency",
+            "label": "流利度",
+            "score": 18,
+            "max": 25,
+            "comment": "表达较连贯，可适当使用连接词。"
+          },
+          {
+            "key": "pronunciation",
+            "label": "发音可懂度",
+            "score": 20,
+            "max": 25,
+            "comment": "吐字清晰，注意重音与连读。"
+          }
+        ],
+        "comment": "本结果为本地演示评分，用于展示测评流程；接入大模型后将按真实语音转写进行四维评分。",
+        "reference": "建议围绕题目先总述观点，再给出两个具体理由，最后用一句话总结。"
+      },
+      "model": "本地演示评分",
+      "latency": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "fallback": true,
+      "warning": "未接入大模型（尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试），已使用本地演示评分，建议教师复核。",
+      "audio": null
+    },
+    {
+      "id": "speaking_c35a83d26ad4",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:21:09.213Z",
+      "prompt": "请用英语介绍你的学校生活，时长约一分钟。",
+      "transcript": "My school life is busy but interesting. I usually get up at six thirty and go to school by bike. We have eight classes every day. My favourite subject is English because I like reading stories. After class I play basketball with my classmates.",
+      "transcriptSource": "text",
+      "result": {
+        "total": 82,
+        "max": 100,
+        "dimensions": [
+          {
+            "key": "content",
+            "label": "内容完整度",
+            "score": 20,
+            "max": 25,
+            "comment": "要点基本覆盖，可补充细节与例子。"
+          },
+          {
+            "key": "accuracy",
+            "label": "语言准确性",
+            "score": 24,
+            "max": 25,
+            "comment": "句式基本正确，注意时态与单复数一致。"
+          },
+          {
+            "key": "fluency",
+            "label": "流利度",
+            "score": 18,
+            "max": 25,
+            "comment": "表达较连贯，可适当使用连接词。"
+          },
+          {
+            "key": "pronunciation",
+            "label": "发音可懂度",
+            "score": 20,
+            "max": 25,
+            "comment": "吐字清晰，注意重音与连读。"
+          }
+        ],
+        "comment": "本结果为本地演示评分，用于展示测评流程；接入大模型后将按真实语音转写进行四维评分。",
+        "reference": "建议围绕题目先总述观点，再给出两个具体理由，最后用一句话总结。"
+      },
+      "model": "本地演示评分",
+      "latency": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "fallback": true,
+      "warning": "未接入大模型（尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试），已使用本地演示评分，建议教师复核。",
+      "audio": null
+    },
+    {
+      "id": "speaking_540dfeccbe97",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:12:38.777Z",
+      "prompt": "请用英语介绍你的学校生活，时长约一分钟。",
+      "transcript": "My school life is busy but interesting. I usually get up at six thirty and go to school by bike. We have eight classes every day. My favourite subject is English because I like reading stories. After class I play basketball with my classmates.",
+      "transcriptSource": "text",
+      "result": {
+        "total": 82,
+        "max": 100,
+        "dimensions": [
+          {
+            "key": "content",
+            "label": "内容完整度",
+            "score": 20,
+            "max": 25,
+            "comment": "要点基本覆盖，可补充细节与例子。"
+          },
+          {
+            "key": "accuracy",
+            "label": "语言准确性",
+            "score": 24,
+            "max": 25,
+            "comment": "句式基本正确，注意时态与单复数一致。"
+          },
+          {
+            "key": "fluency",
+            "label": "流利度",
+            "score": 18,
+            "max": 25,
+            "comment": "表达较连贯，可适当使用连接词。"
+          },
+          {
+            "key": "pronunciation",
+            "label": "发音可懂度",
+            "score": 20,
+            "max": 25,
+            "comment": "吐字清晰，注意重音与连读。"
+          }
+        ],
+        "comment": "本结果为本地演示评分，用于展示测评流程；接入大模型后将按真实语音转写进行四维评分。",
+        "reference": "建议围绕题目先总述观点，再给出两个具体理由，最后用一句话总结。"
+      },
+      "model": "本地演示评分",
+      "latency": 0,
+      "usage": {
+        "prompt": 0,
+        "completion": 0,
+        "total": 0
+      },
+      "fallback": true,
+      "warning": "未接入大模型（尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试），已使用本地演示评分，建议教师复核。",
+      "audio": null
+    }
+  ],
+  "aiVideos": [
+    {
+      "id": "video_50e0d85f3743",
+      "ownerId": "t1",
+      "ownerName": "教师01",
+      "createdAt": "2026-12-10T12:28:32.629Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_75f3f8dfd8f2",
+      "ownerId": "t1",
+      "ownerName": "教师01",
+      "createdAt": "2026-12-10T12:28:08.640Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_094e9452fdae",
+      "ownerId": "t1",
+      "ownerName": "教师01",
+      "createdAt": "2026-12-10T12:27:44.959Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_d1949a9ac4f6",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:18:28.900Z",
+      "prompt": "给高一学生讲函数单调性",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_47f983e183d8",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:17:23.424Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_01b414a72f51",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:16:44.598Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_74867928ae52",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:16:19.963Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_9849cdcad43f",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:15:48.952Z",
+      "prompt": "给高一学生讲函数单调性，重点讲导数判断单调区间的步骤和易错点",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_cecd5e9879d2",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:14:17.316Z",
+      "prompt": "给高一学生讲函数单调性",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_dbe9b92899ba",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:14:13.614Z",
+      "prompt": "给高一学生讲函数单调性",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    },
+    {
+      "id": "video_86dec4deabaa",
+      "ownerId": "a1",
+      "ownerName": "管理员",
+      "createdAt": "2026-12-10T12:13:02.039Z",
+      "prompt": "给高一学生讲函数单调性",
+      "subject": "数学",
+      "grade": "高一",
+      "topic": "函数单调性",
+      "paperId": null,
+      "script": {
+        "title": "函数单调性 · 微课讲解",
+        "subject": "数学",
+        "grade": "高一",
+        "scenes": [
+          {
+            "type": "title",
+            "heading": "函数单调性",
+            "bullets": [],
+            "formula": "",
+            "narration": "欢迎来到本节微课。我们把函数单调性的核心概念、关键步骤和易错点讲清楚。",
+            "duration": 7
+          },
+          {
+            "type": "bullets",
+            "heading": "学习目标",
+            "bullets": [
+              "说清概念的定义与边界",
+              "掌握一类通用解题步骤",
+              "识别并避开常见错误"
+            ],
+            "formula": "",
+            "narration": "本节课有三个目标：先把概念说准，再掌握一套可复用的步骤，最后避开最常见的错误。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "核心概念",
+            "bullets": [
+              "它解决什么问题",
+              "关键条件有哪些",
+              "与已学知识如何连接",
+              "常见表述与符号"
+            ],
+            "formula": "",
+            "narration": "理解函数单调性，先回答它解决什么问题，再梳理关键条件，并和已经学过的知识建立连接。",
+            "duration": 12
+          },
+          {
+            "type": "steps",
+            "heading": "解题步骤",
+            "bullets": [
+              "读题圈出条件",
+              "选择对应模型",
+              "按序写出过程",
+              "回代检验结论"
+            ],
+            "formula": "",
+            "narration": "遇到同类问题时，按四步走：圈条件、选模型、写过程、做检验。步骤完整，分数才稳。",
+            "duration": 11
+          },
+          {
+            "type": "formula",
+            "heading": "关键关系",
+            "bullets": [
+              "条件与结论一一对应",
+              "每一步都要有依据"
+            ],
+            "formula": "已知条件 → 核心关系 → 推理求解 → 检验作答",
+            "narration": "把解题链路记成一条线：已知条件出发，找到核心关系，推理求解，最后检验作答。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "易错提醒",
+            "bullets": [
+              "忽略题目限定条件",
+              "跳步导致依据缺失",
+              "结论未回代检验"
+            ],
+            "formula": "",
+            "narration": "三个高频失分点：忽略限定条件、跳步丢依据、结论不回代。写完题，用这三点自查一遍。",
+            "duration": 10
+          },
+          {
+            "type": "bullets",
+            "heading": "课堂小结",
+            "bullets": [
+              "概念说准",
+              "步骤写全",
+              "检验到位",
+              "再练一题"
+            ],
+            "formula": "",
+            "narration": "小结一下：函数单调性要概念说准、步骤写全、检验到位，再用一道变式题完成迁移。",
+            "duration": 8
+          }
+        ]
+      },
+      "meta": {
+        "model": "本地分镜模板",
+        "latency": 0,
+        "usage": {
+          "prompt": 0,
+          "completion": 0,
+          "total": 0
+        },
+        "fallback": true,
+        "fallbackReason": "尚未完成 AI 服务配置（Base URL / 模型 / API Key），请在“AI 设置”中补齐后重试"
+      }
+    }
+  ],
+  "aiCalls": []
+}
