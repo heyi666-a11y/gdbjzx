@@ -241,10 +241,18 @@
 (function () {
   'use strict';
 
+  /* 密钥不再硬编码在页面里：由使用者在本机「AI 设置」页填写，仅存于自己的浏览器 */
+  var storedSettings = {};
+  try {
+    storedSettings = JSON.parse(window.localStorage.getItem('zks.ai.settings.v1') || '{}') || {};
+  } catch (error) {
+    storedSettings = {};
+  }
+
   var AI = {
-    baseUrl: 'https://api.deepseek.com',
-    model: 'deepseek-chat',
-    apiKey: 'sk-8e81bf620e034d4299a18a1c86fdb960'
+    baseUrl: storedSettings.baseUrl || 'https://api.deepseek.com',
+    model: storedSettings.model || 'deepseek-chat',
+    apiKey: storedSettings.apiKey || ''
   };
 
   var W = 1280, H = 720, FPS = 30;
@@ -1079,6 +1087,11 @@
   function generate() {
     var topic = promptInput.value.trim();
     if (!topic) { setStatus('先写下要讲的主题', 'err'); promptInput.focus(); return; }
+    if (!AI.apiKey) {
+      setStatus('尚未配置模型密钥：请先到「AI 设置」页填写，密钥只保存在你自己的浏览器', 'err');
+      window.open('/exam-settings.html', '_blank');
+      return;
+    }
     if (generateBtn.disabled) return;
     generateBtn.disabled = true;
     setStatus('正在编排分镜…');

@@ -19,7 +19,7 @@
   var DEFAULTS = {
     baseUrl: 'https://api.deepseek.com',
     model: 'deepseek-chat',
-    apiKey: 'sk-8e81bf620e034d4299a18a1c86fdb960',
+    apiKey: '',
     asrMode: 'auto',
     searchProvider: 'duckduckgo'
   };
