@@ -166,6 +166,108 @@ XMLHttpRequest.prototype.send=function(){
 
 <main id="main-content" class="portal-main portal-home">
 
+  <style>
+    .key-notice { padding: 20px 0 4px; }
+    .key-notice-card { display: flex; gap: 18px; background: linear-gradient(135deg,#fff6f6 0%,#ffffff 48%,#f2f7ff 100%); border: 1px solid #f0c9c9; border-left: 5px solid #c8102e; border-radius: 10px; padding: 24px 28px; box-shadow: 0 8px 26px rgba(11,78,162,.08); }
+    .key-notice-mark { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; background: #c8102e; color: #fff; font-size: 27px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .key-notice-body { flex: 1; min-width: 0; }
+    .key-notice-body h2 { font-size: 21px; color: #0b4ea2; margin: 0 0 12px; font-weight: 700; letter-spacing: .2px; }
+    .key-notice-body p { font-size: 14.5px; line-height: 1.9; color: #3d4a5c; margin: 0 0 9px; }
+    .key-notice-body strong { color: #0b4ea2; }
+    .key-notice-tip { color: #8a6d3b; background: #fffaf0; border: 1px dashed #f0dcb4; border-radius: 6px; padding: 9px 13px; font-size: 13px; line-height: 1.7; }
+    .key-notice-label { display: block; font-size: 13px; color: #0b4ea2; font-weight: 600; margin: 14px 0 7px; }
+    .key-notice-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .key-notice-form input { flex: 1 1 320px; min-width: 220px; height: 44px; padding: 0 14px; border: 1px solid #c9d6e6; border-radius: 8px; font-size: 14px; background: #fff; color: #1c2b3a; }
+    .key-notice-form input:focus { outline: none; border-color: #0b4ea2; box-shadow: 0 0 0 3px rgba(11,78,162,.13); }
+    .key-notice-btn { height: 44px; padding: 0 22px; border: 0; border-radius: 8px; background: #0b4ea2; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .key-notice-btn:hover { background: #0a448f; }
+    .key-notice-btn.ghost { background: #fff; color: #0b4ea2; border: 1px solid #c9d6e6; }
+    .key-notice-status { margin-top: 11px; font-size: 13px; color: #1a7f45; min-height: 19px; }
+    .key-notice-status.is-err { color: #c8102e; }
+    @media (max-width: 640px) {
+      .key-notice-card { flex-direction: column; padding: 18px; gap: 12px; }
+      .key-notice-mark { width: 36px; height: 36px; font-size: 22px; }
+      .key-notice-body h2 { font-size: 18px; }
+    }
+  </style>
+
+  <section class="key-notice" id="key-notice" aria-labelledby="key-notice-title">
+    <div class="container">
+      <div class="key-notice-card">
+        <div class="key-notice-mark" aria-hidden="true">!</div>
+        <div class="key-notice-body">
+          <h2 id="key-notice-title">关于本演示不内置 API Key 的说明</h2>
+          <p>本平台的全部 AI 能力（智能命题、智能批改、口语测评、学情分析、微课生成）均由<strong>浏览器直接调用大模型</strong>完成，平台自身没有服务器，也不保存、不代管、不中转任何密钥。</p>
+          <p>赛事演示版此前曾在页面中内置一枚公共密钥。由于网页源码对所有访客完全可见，该密钥可被任意读取并已被外部盗用，产生了一笔非本团队使用的费用。为确保赛事演示的安全与合规，该密钥<strong>现已彻底移除，本站不再提供任何公共密钥</strong>。</p>
+          <p>工作人员、评委如需体验真实 AI 生成效果，可在下方填入<strong>自己的密钥</strong>；若不填写，平台将自动进入<strong>本地演示模式</strong>——使用内置样卷与本地规则评分，从命题、批改到讲评的完整流程依然可以正常走通，不影响功能展示。</p>
+          <p class="key-notice-tip">安全说明：密钥仅保存在您自己的浏览器（localStorage）中，不会上传、不会同步、不会写入本平台的任何文件；点击“清除”或清理浏览器数据即可彻底删除。</p>
+          <label class="key-notice-label" for="site-key-input">填写你自己的 API Key（选填）</label>
+          <div class="key-notice-form">
+            <input id="site-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴你自己的 API Key，例如 sk-...">
+            <button type="button" class="key-notice-btn" id="site-key-save">保存并使用</button>
+            <button type="button" class="key-notice-btn ghost" id="site-key-clear">清除</button>
+          </div>
+          <p class="key-notice-status" id="site-key-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    var STORE_KEY = 'zks.ai.settings.v1';
+    var input = document.getElementById('site-key-input');
+    var saveBtn = document.getElementById('site-key-save');
+    var clearBtn = document.getElementById('site-key-clear');
+    var statusNode = document.getElementById('site-key-status');
+    if (!input || !saveBtn || !clearBtn || !statusNode) return;
+
+    function read() {
+      try { return JSON.parse(window.localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (error) { return {}; }
+    }
+    function write(value) {
+      try { window.localStorage.setItem(STORE_KEY, JSON.stringify(value)); } catch (error) { /* 隐私模式忽略 */ }
+    }
+    function mask(key) {
+      var value = String(key || '');
+      return value.length > 10 ? value.slice(0, 7) + '****' + value.slice(-4) : value;
+    }
+    function setStatus(text, isError) {
+      statusNode.textContent = text;
+      statusNode.className = 'key-notice-status' + (isError ? ' is-err' : '');
+    }
+
+    var current = read();
+    if (current.apiKey) {
+      input.placeholder = '已保存：' + mask(current.apiKey) + '（可粘贴新密钥覆盖）';
+      setStatus('本机已保存密钥，AI 能力可直接使用。');
+    }
+
+    saveBtn.addEventListener('click', function () {
+      var value = String(input.value || '').trim();
+      if (!value) { setStatus('请先粘贴你自己的 API Key', true); input.focus(); return; }
+      if (value.length < 20) { setStatus('密钥长度看起来不对，请检查后再试', true); return; }
+      var settings = read();
+      settings.apiKey = value;
+      if (!settings.baseUrl) settings.baseUrl = 'https://api.deepseek.com';
+      if (!settings.model) settings.model = 'deepseek-chat';
+      write(settings);
+      input.value = '';
+      input.placeholder = '已保存：' + mask(value) + '（可粘贴新密钥覆盖）';
+      setStatus('已保存到本机浏览器。命题、批改、口语、学情可立即使用；微课工坊请刷新页面后生效。');
+    });
+
+    clearBtn.addEventListener('click', function () {
+      var settings = read();
+      delete settings.apiKey;
+      write(settings);
+      input.value = '';
+      input.placeholder = '粘贴你自己的 API Key，例如 sk-...';
+      setStatus('已清除本机密钥，AI 功能将使用本地演示模式。');
+    });
+  })();
+  </script>
+
   <section class="home-docs" aria-labelledby="home-docs-title">
     <div class="container">
       <div class="home-docs-head">
